@@ -515,6 +515,7 @@ nav button svg{width:24px;height:24px}
       </div>
       <div class="qp-progress-track"><i id="qp-progress-fill" style="width:0%"></i></div>
     </div>
+    <div class="card" id="oa-box"></div>
     <div class="card"><p class="ayah" id="reader-text"></p></div>
     <div class="rowbtns"><button onclick="quranNav(-1)">‹ السورة السابقة</button><button onclick="quranNav(1)">السورة التالية ›</button></div>
   </section>
@@ -813,7 +814,7 @@ function useMyLocation(){
 
 /* ---------- Quran audio (Minshawi, murattal, streaming) ---------- */
 const MINSHAWI_BASE = 'https://cdn.islamic.network/quran/audio/128/ar.minshawi/';
-const AUDIO_NOTE = 'الصوت للشيخ محمد صديق المنشاوي (مرتل) — يحتاج إلى إنترنت';
+let AUDIO_NOTE = 'الصوت للشيخ محمد صديق المنشاوي (مرتل) — يحتاج إلى إنترنت';
 const QURAN_OFFSETS = (() => { const off = []; let t = 0; for (const s of DATA.quran){ off.push(t); t += s[3].length; } return off; })();
 function globalAyah(surah, idx){ return QURAN_OFFSETS[surah-1] + idx + 1; }
 function minshawiUrl(g){ return MINSHAWI_BASE + g + '.mp3'; }
@@ -1331,7 +1332,7 @@ renderQuranIndex();
 renderCalendar();
 setInterval(() => { if (document.getElementById('view-prayer').classList.contains('active') || document.getElementById('view-home').classList.contains('active')) renderPrayer(); }, 1000);
 </script>
-<script src="js/notifications.js"></script><script src="js/search.js"></script><script src="js/notif-ui.js"></script>
+<script src="js/offline-audio-config.js"></script><script src="js/offline-audio.js"></script><script src="js/notifications.js"></script><script src="js/search.js"></script><script src="js/notif-ui.js"></script>
 <link rel="stylesheet" href="css/fonts-base64.css"><link rel="stylesheet" href="css/motion.css"><link rel="stylesheet" href="css/theme.css"><script src="js/ui-refresh.js"></script><script>
 /* Service Worker (Workbox) لكاش الـapp shell في المتصفح فقط. الصوت لا يُكَش. */
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && !(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform())) {

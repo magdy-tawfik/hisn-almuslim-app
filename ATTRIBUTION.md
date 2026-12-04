@@ -58,3 +58,12 @@ https://github.com/GoogleChrome/workbox/blob/v7/LICENSE. التوليد: `npm ru
 ## ملاحظة
 
 أُزيلت أسطر المصادر من واجهة التطبيق بقرار صاحب المشروع، وهذا الملف هو المرجع الوحيد للنسب. المصادر التي كانت ظاهرة: حصن المسلم (الشيخ سعيد القحطاني)، نصوص الأذكار من islamic.app (sunnah.com) وملف Wisal المبني على HisnElmoslem_App، نص القرآن من AlQuran Cloud (Tanzil)، جدول أم القرى (KACST/ICU)، خوارزمية PrayTimes، ونص دلائل الخيرات من islamfacts.net وأسماء الله الحسنى من salawat.net.
+## 9. صوت الأوفلاين (الشيخ سعد الغامدي)
+
+تلاوة الشيخ سعد الغامدي (40kbps، ملف لكل آية) من مشروع «آيات» — جامعة الملك سعود
+(https://quran.ksu.edu.sa/ayat/). **ترخيص التسجيلات غير مؤكد**: وجدنا ذكر CC BY 3.0 في
+حزمة طرف ثالث (HaikuPorts) ولم نجد نصًا مكتوبًا من الجامعة نفسها. لا يُضمَّن أي صوت داخل
+التطبيق ولا في الـprecache؛ المستخدم ينزّل السورة بنفسه وتُخزَّن عنده في مخزن منفصل
+(`offline-audio-ghamadi-v1`) ويمكنه مسحها. الإعداد كله في `www/js/offline-audio-config.js`:
+`enabled:false` يقفل الميزة، وحذف الملفات الثلاثة (config وoffline-audio.js وaudio-sw.js)
+وسطور تحميلها في index.html وtools/build-sw.js يشيلها نهائيًا.
