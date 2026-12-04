@@ -129,6 +129,9 @@
   .rec-row.on{color:var(--emerald,#0d5a45);font-weight:700}
   .rec-row .rk{color:var(--emerald,#0d5a45);font-weight:700}
   .rec-empty{padding:22px;text-align:center;color:var(--muted);font-size:14px}
+  #body .ln{text-align:justify;text-align-last:center;line-height:1.95;min-height:1.75em;
+    font-family:'Amiri Quran',serif;font-size:clamp(16px,4.4vw,23px);margin:0 2px}
+  #body .ln:empty{min-height:1.75em}
   #status{text-align:center;color:var(--muted);padding:40px 20px;font-size:14px;line-height:1.9}
 </style>
 <link rel="stylesheet" href="css/fonts-ui.css"><link rel="stylesheet" href="css/theme-mushaf.css"></head>
@@ -199,7 +202,7 @@
   const ar=n=>String(n).replace(/\d/g,d=>AR[d]);
   const $=id=>document.getElementById(id);
   const TOTAL_PAGES=604;
-  let pages=null, cur=1, NAMES={};
+  let pages=null, cur=1, NAMES={}, AYAHS={}, LAYOUT=null;
 
   function applyTheme(){
     const dark=window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -219,6 +222,10 @@
     return await (await fetch('data/page-index.json')).json();
   }
 
+  async function loadLayout(){
+    return await (await fetch('data/layout-1405.json')).json();
+  }
+
   function buildPages(quran, index){
     const byPage=new Map();
     quran.forEach(s=>{
@@ -235,17 +242,20 @@
   }
 
   function render(){
-    const ayat=pages.get(cur)||[];
+    const lines=LAYOUT.pages[cur-1]||[];
     const label=$('page-label'), pn=$('pagenum');
     label.textContent='صفحة '+ar(cur);
     pn.textContent=ar(cur);
-    let html='', lastSurah=null;
-    ayat.forEach(x=>{
-      if(x.s!==lastSurah){
-        html+='<div class="surah-head"><div class="name">'+x.name+'</div></div>';
-        lastSurah=x.s;
+    let html='';
+    lines.forEach(ln=>{
+      if(!ln){ html+='<div class="ln"></div>'; return; }
+      if(ln.charAt(0)==='@'){
+        const n=parseInt(ln.slice(1),10);
+        html+='<div class="surah-head"><div class="name">'+NAMES[n]+'</div></div>';
+        return;
       }
-      html+='<span class="ayah" data-s="'+x.s+'" data-a="'+x.a+'">'+x.text+' <span class="num">'+ar(x.a)+'</span> </span>';
+      if(ln==='~'){ html+='<div class="basmala">'+LAYOUT.b+'</div>'; return; }
+      html+='<div class="ln">'+ln+'</div>';
     });
     $('body').innerHTML='<div class="ayat">'+html+'</div>';
     $('leaf').hidden=false;
@@ -254,19 +264,78 @@
     $('next').disabled=$('next2').disabled=cur>=TOTAL_PAGES;
     window.scrollTo(0,0);
     try{ localStorage.setItem('mushaf_page',String(cur)); }catch(e){}
-    if(window.__onPage){ const a=ayat[0]; window.__onPage(a?a.s:null); }
+    if(window.__onPage) window.__onPage(pageSurah(cur));
+    fitPage();
+  }
+
+  function applySize(ay, size){
+    const els=ay.querySelectorAll('.ln, .basmala');
+    for(let i=0;i<els.length;i++) els[i].style.fontSize=size+'px';
+    ay.style.fontSize=size+'px';
+  }
+
+  function fitPage(){
+    const ay=$('body').querySelector('.ayat');
+    if(!ay) return;
+    const lns=Array.prototype.slice.call(ay.querySelectorAll('.ln'));
+    if(!lns.length) return;
+    let size=parseFloat(getComputedStyle(lns[0]).fontSize)||22;
+    const base=size, min=9;
+    const widthOf=el=>{
+      const r=document.createRange();
+      r.selectNodeContents(el);
+      return r.getBoundingClientRect().width;
+    };
+    const worst=()=>{
+      let ratio=1;
+      for(let i=0;i<lns.length;i++){
+        const el=lns[i];
+        if(!el.textContent.trim()) continue;
+        const cs=getComputedStyle(ay);
+        const avail=ay.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+        const w=widthOf(el);
+        if(w>avail && avail>0) ratio=Math.max(ratio, w/avail);
+      }
+      return ratio;
+    };
+    let guard=0, r=worst();
+    while(r>1 && size>min && guard++<30){
+      size=Math.max(min, size*(1/r)*0.985);
+      applySize(ay, size);
+      r=worst();
+    }
+    applySize(ay, size);
+    window.__fit={page:cur, base:base, size:Math.round(size*10)/10, shrunk:size<base-0.05, ratio:Math.round(r*1000)/1000};
+  }
+
+  function pageSurah(p){
+    const lines=(LAYOUT&&LAYOUT.pages[p-1])||[];
+    for(let i=0;i<lines.length;i++){
+      const ln=lines[i];
+      if(!ln) continue;
+      if(ln.charAt(0)==='@') return parseInt(ln.slice(1),10);
+      const m=ln.match(/data-s="(\d+)"/);
+      if(m) return parseInt(m[1],10);
+    }
+    return 1;
   }
 
   function go(p){
     cur=Math.min(TOTAL_PAGES,Math.max(1,p));
-    if(pages && pages.size) render();
+    render();
   }
 
-  function buildSurahIndex(quran,index){
-    return quran.map(s=>{
-      const [num,name,kind,ayat]=s;
-      return {num, name, count:ayat.length, page:index[num+':1']||1};
+  function buildSurahIndex(layout){
+    const start={};
+    layout.pages.forEach((lines,i)=>{
+      lines.forEach(ln=>{
+        if(ln && ln.charAt(0)==='@'){
+          const n=parseInt(ln.slice(1),10);
+          if(!start[n]) start[n]=i+1;
+        }
+      });
     });
+    return Object.keys(start).map(k=>({num:+k, name:NAMES[+k]||'', page:start[k], count:AYAHS[+k]||0})).sort((a,b)=>a.num-b.num);
   }
 
   function renderSurahList(list){
@@ -440,17 +509,17 @@
 
   (async function init(){
     try{
-      const [quran,index]=await Promise.all([loadQuran(),loadIndex()]);
-      quran.forEach(s=>{NAMES[s[0]]=s[1];});
-      window.__mushaf={page:()=>cur, surah:()=>{const a=pages.get(cur)||[];return a.length?a[0].s:1;}, name:n=>NAMES[n]||''};
-      pages=buildPages(quran,index);
+      const [quran,index,layout]=await Promise.all([loadQuran(),loadIndex(),loadLayout()]);
+      quran.forEach(s=>{NAMES[s[0]]=s[1]; AYAHS[s[0]]=(s[3]&&s[3].length)||0;});
+      LAYOUT=layout;
+      window.__mushaf={page:()=>cur, go:p=>go(p), surah:()=>pageSurah(cur), name:n=>NAMES[n]||''};
       let start=1;
       const qp=new URLSearchParams(location.search).get('page');
       if(qp){ start=parseInt(qp,10)||1; }
       else { try{ start=parseInt(localStorage.getItem('mushaf_page')||'1',10)||1; }catch(e){} }
       cur=Math.min(TOTAL_PAGES,Math.max(1,start));
       render();
-      renderSurahList(buildSurahIndex(quran,index));
+      renderSurahList(buildSurahIndex(layout));
       $('index-btn').onclick=()=>{
         $('sheet').classList.add('open');
         const active=$('surah-list').querySelector('.surah-row');
@@ -488,5 +557,17 @@
 })();
 </script>
 <script src="js/reciters.js"></script>
-<script src="js/theme-mushaf.js"></script></body>
+<script src="js/theme-mushaf.js"></script><style>
+@font-face{font-family:'KFGQPC Hafs';src:url('fonts/kfgqpc-hafs.woff2') format('woff2');font-display:swap}
+/* تخطيط ١٤٠٥: ١٥ سطر داخل الورقة */
+#body .ayat{font-size:15px !important;line-height:1.55 !important;padding:0 !important}
+#body .ln{line-height:1.5 !important;min-height:0 !important;margin:0 !important;
+  text-align:justify;text-align-last:center;font-family:'KFGQPC Hafs','Amiri Quran',serif;white-space:nowrap;overflow:hidden}
+#body .ln:empty{height:1.55em}
+#body .surah-head{margin:3px 0 6px !important;padding:5px 8px !important}
+#body .surah-head .name{font-size:15px !important}
+#body .basmala{margin:0 !important;line-height:1.5 !important;font-family:'KFGQPC Hafs','Amiri Quran',serif}
+#body .ayah .num{font-size:.6em !important}
+</style>
+</body>
 </html>
