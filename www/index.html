@@ -155,7 +155,8 @@ header .sub{color:var(--muted)}
 .tile{display:block;width:100%;border:none;border-radius:12px;color:#fff;font-weight:800;text-align:center;cursor:pointer;padding:0;position:relative;overflow:hidden;margin:0 0 12px;box-shadow:0 4px 14px rgba(0,0,0,.10)}
 .tile .tile-in{position:relative;z-index:1;display:block;padding:26px 14px;font-size:22px;line-height:1.5}
 .tile::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle at 22% 28%,rgba(255,255,255,.16) 0 2px,transparent 3px),radial-gradient(circle at 78% 72%,rgba(255,255,255,.12) 0 2px,transparent 3px),repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0 1px,transparent 1px 26px);background-size:70px 70px,90px 90px,60px 60px}
-.tile-teal{background:#1f9e8f}.tile-navy{background:#1e3f7a}.tile-brown{background:#c08a3e}.tile-mauve{background:#b3a3ad}
+.tile-teal{background:#1f9e8f}
+.tile-emerald{background:linear-gradient(135deg,#0f6b4f,#0b5340)}.tile-navy{background:#1e3f7a}.tile-brown{background:#c08a3e}.tile-mauve{background:#b3a3ad}
 .tile .tile-sub{display:block;font-size:13px;font-weight:600;opacity:.93;margin-top:5px;line-height:1.6}
 .tile-bar{height:6px;border-radius:6px;background:rgba(255,255,255,.35);margin:10px auto 0;max-width:180px;overflow:hidden}
 .tile-bar i{display:block;height:100%;background:#fff;border-radius:6px}
@@ -367,7 +368,8 @@ header .sub{color:var(--muted)}
 .tile{display:block;width:100%;border:none;border-radius:12px;color:#fff;font-weight:800;text-align:center;cursor:pointer;padding:0;position:relative;overflow:hidden;margin:0 0 12px;box-shadow:0 4px 14px rgba(0,0,0,.10)}
 .tile .tile-in{position:relative;z-index:1;display:block;padding:26px 14px;font-size:22px;line-height:1.5}
 .tile::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle at 22% 28%,rgba(255,255,255,.16) 0 2px,transparent 3px),radial-gradient(circle at 78% 72%,rgba(255,255,255,.12) 0 2px,transparent 3px),repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0 1px,transparent 1px 26px);background-size:70px 70px,90px 90px,60px 60px}
-.tile-teal{background:#1f9e8f}.tile-navy{background:#1e3f7a}.tile-brown{background:#c08a3e}.tile-mauve{background:#b3a3ad}
+.tile-teal{background:#1f9e8f}
+.tile-emerald{background:linear-gradient(135deg,#0f6b4f,#0b5340)}.tile-navy{background:#1e3f7a}.tile-brown{background:#c08a3e}.tile-mauve{background:#b3a3ad}
 .tile .tile-sub{display:block;font-size:13px;font-weight:600;opacity:.93;margin-top:5px;line-height:1.6}
 .tile-bar{height:6px;border-radius:6px;background:rgba(255,255,255,.35);margin:10px auto 0;max-width:180px;overflow:hidden}
 .tile-bar i{display:block;height:100%;background:#fff;border-radius:6px}
@@ -442,6 +444,7 @@ nav button svg{width:24px;height:24px}
       <div class="ds" id="home-prayer-card"><h3>الصلاة القادمة: الفجر</h3><div class="countdown">01:59:01</div><div class="muted" style="text-align:center">موعدها 5:04 ص — القاهرة</div></div>
     </div>
     <button class="tile tile-teal" onclick="showView('quran')"><span class="tile-in">القرآن الكريم<span class="tile-sub">١١٤ سورة — ٦٢٣٦ آية — نص عثماني كامل</span></span></button>
+    <button class="tile tile-emerald" onclick="location.href='mushaf.html'"><span class="tile-in">المصحف — ٦٠٤ صفحات<span class="tile-sub">مصحف المدينة بخط عثماني — يعمل بدون إنترنت</span></span></button>
     <button class="tile tile-navy" onclick="showView('hisn')"><span class="tile-in">أذكار اليوم والليلة<span class="tile-sub">حصن المسلم — ١٣٢ باباً — ٢٦٨ ذكراً</span></span></button>
     <button class="tile tile-brown" onclick="openSection('morning')"><span class="tile-in">أذكار الصباح<span class="tile-sub" id="prog-morning">أكملت 0 من 24 أذكار</span><span class="tile-bar"><i id="bar-morning" style="width: 0%;"></i></span></span></button>
     <button class="tile tile-mauve" onclick="openSection('salawat')"><span class="tile-in">الصلوات على النبي ﷺ<span class="tile-sub">الصلاة الإبراهيمية وصيغ مشهورة</span></span></button>
@@ -1314,7 +1317,7 @@ renderHisn();
 renderQuranIndex();
 renderCalendar();
 setInterval(() => { if (document.getElementById('view-prayer').classList.contains('active') || document.getElementById('view-home').classList.contains('active')) renderPrayer(); }, 1000);
-</script
+</script>
 <script src="js/notifications.js"></script>
 </body>
 </html>
