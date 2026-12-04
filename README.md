@@ -63,3 +63,13 @@ docs/PLAN.md                ما تم إنجازه وما تبقّى
 ## حالة النشر
 
 الريبو هو مخرج النشر الوحيد المتفق عليه. لا يوجد نشر على Google Play ولا أي مدفوعات.
+
+## تحميل وتجربة
+
+- **APK جاهز للتثبيت (debug):** https://github.com/magdy-tawfik/hisn-almuslim-app/releases/tag/apk-latest
+  نزّل `app-debug.apk` من الموبايل وافتحه (لازم تسمح بالتثبيت من مصدر غير معروف).
+  موقّع بمفتاح debug الافتراضي، فمينفعش يترفع على Google Play.
+- **تجربة في المتصفح:** https://magdy-tawfik.github.io/hisn-almuslim-app/www/index.html
+- **البناء:** `.github/workflows/android.yml` بيبني الـAPK على GitHub Actions عند كل push على `main`
+  (Capacitor + Gradle، `assembleDebug`) وبينشره في Releases تحت الوسم `apk-latest`.
+
