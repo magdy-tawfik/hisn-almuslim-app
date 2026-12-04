@@ -197,14 +197,40 @@
 </div>
 
 <div id="player" hidden>
-  <button id="p-play" aria-label="تشغيل">▶</button>
-  <div class="pi">
-    <div class="pt"><span id="p-surah">—</span><span>·</span><button id="p-rec">اختر القارئ</button></div>
+  <div class="mp-av" id="p-av">ق</div>
+  <div class="mp-mid">
+    <div class="mp-line"><b id="p-surah">—</b><button id="p-rec" type="button">اختر القارئ</button></div>
+    <div class="mp-bar" id="p-bar" role="slider" aria-label="شريط التقدم" tabindex="0"><i id="p-fill"></i><span id="p-knob"></span></div>
+    <div class="mp-times"><span id="p-cur">٠:٠٠</span><span id="p-dur">٠:٠٠</span></div>
     <span id="p-status" hidden></span>
-    <div id="p-bar"><i id="p-fill"></i></div>
   </div>
-  <span id="p-time">٠:٠٠</span>
-  <button id="p-retry" hidden>إعادة</button>
+  <button id="p-play" type="button" aria-label="تشغيل">▶</button>
+  <button id="p-expand" type="button" aria-label="فتح المشغل">⌃</button>
+  <button id="p-retry" type="button" hidden>إعادة</button>
+</div>
+
+<div id="psheet" role="dialog" aria-label="المشغل">
+  <div class="panel">
+    <div class="ph"><button class="close" id="ps-close" aria-label="إغلاق">⌄</button><h2>المشغل</h2><button class="close" id="ps-rec" aria-label="اختيار القارئ">☰</button></div>
+    <div class="ps-top">
+      <div class="ps-av" id="ps-av">ق</div>
+      <div class="ps-meta"><b id="ps-surah">—</b><span id="ps-rec-name">—</span></div>
+    </div>
+    <div class="ps-bar" id="ps-bar"><i id="ps-fill"></i></div>
+    <div class="ps-times"><span id="ps-cur">٠:٠٠</span><span id="ps-dur">٠:٠٠</span></div>
+    <div class="ps-ctl">
+      <button id="ps-prev" aria-label="السابق">⏮</button>
+      <button id="ps-play" class="main" aria-label="تشغيل">▶</button>
+      <button id="ps-next" aria-label="التالي">⏭</button>
+    </div>
+    <div class="ps-chips">
+      <button id="ps-speed" class="chip">السرعة ١×</button>
+      <button id="ps-loop" class="chip">تكرار السورة</button>
+      <button id="ps-ab" class="chip">تكرار مقطع</button>
+      <button id="ps-sleep" class="chip">مؤقت نوم</button>
+      <button id="ps-share" class="chip">مشاركة</button>
+    </div>
+  </div>
 </div>
 
 <div id="rec-sheet" role="dialog" aria-label="اختيار القارئ">
@@ -793,6 +819,65 @@ html .leaf{padding-left:24px!important;padding-right:24px!important}
 html[data-scroll=v] body{overflow-y:auto;-webkit-overflow-scrolling:touch;scroll-snap-type:y mandatory}
 html[data-scroll=v] .leaf{scroll-snap-align:start;padding-bottom:150px!important}
 html[data-scroll=h] .leaf{padding-bottom:150px!important}
+</style>
+<style>
+/* ===== mini player ===== */
+#player{position:fixed!important;left:10px!important;right:10px!important;bottom:96px!important;display:flex;align-items:center;gap:10px;z-index:40;
+  background:rgba(255,255,255,.80);backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);
+  border:1px solid rgba(0,0,0,.06);border-radius:20px;padding:10px 12px;
+  box-shadow:0 10px 30px rgba(20,40,30,.16);transition:transform .18s ease}
+#player[hidden]{display:none}
+html[data-bg=night] #player{background:rgba(26,30,26,.86);border-color:rgba(255,255,255,.09);box-shadow:0 12px 34px rgba(0,0,0,.55)}
+#player .mp-av{width:44px;height:44px;flex:0 0 44px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-family:'Amiri Quran',serif;font-size:20px;color:#fff;background:linear-gradient(150deg,var(--emerald),var(--emerald-dark))}
+#player .mp-mid{flex:1;min-width:0}
+#player .mp-line{display:flex;align-items:baseline;gap:8px;overflow:hidden}
+#player .mp-line b{font-size:13.5px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#player .mp-line #p-rec{font-size:11.5px;color:var(--muted);background:none;border:0;padding:0;font:inherit;
+  font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:55%}
+#player .mp-bar{position:relative;height:4px;background:rgba(0,0,0,.10);border-radius:99px;margin:7px 0 5px;cursor:pointer}
+html[data-bg=night] #player .mp-bar{background:rgba(255,255,255,.15)}
+#player .mp-bar i{display:block;height:100%;width:0;background:var(--emerald);border-radius:99px}
+#player .mp-bar span{position:absolute;top:50%;left:0;width:9px;height:9px;margin-left:-4px;margin-top:-4.5px;border-radius:50%;
+  background:var(--emerald);opacity:0;transition:opacity .15s}
+#player .mp-bar:active span,#player .mp-bar:hover span{opacity:1}
+#player .mp-times{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+#player #p-play{width:46px;height:46px;flex:0 0 46px;border-radius:50%;border:0;background:var(--emerald);color:#fff;
+  font-size:15px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(13,90,69,.34)}
+#player #p-expand{width:24px;height:46px;border:0;background:none;color:var(--muted);font-size:15px}
+#p-status{display:block;font-size:10.5px;color:var(--muted);margin-top:3px;line-height:1.4}
+#p-status[hidden]{display:none}
+/* ===== المشغل الكامل ===== */
+#psheet{position:fixed;inset:0;z-index:80;background:rgba(10,25,20,.45);display:none}
+#psheet.open{display:block}
+#psheet .panel{position:absolute;inset:auto 0 0 0;background:var(--leaf-bg);border-radius:24px 24px 0 0;
+  padding:12px 16px calc(18px + env(safe-area-inset-bottom));font-family:'Readex Pro',system-ui,sans-serif;
+  transform:translateY(12px);opacity:0;transition:transform .22s ease,opacity .22s ease}
+#psheet.open .panel{transform:translateY(0);opacity:1}
+#psheet .ph{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+#psheet h2{font-size:15px;margin:0;color:var(--muted);font-weight:600}
+#psheet .close{background:none;border:0;font-size:20px;color:var(--muted)}
+#psheet .ps-top{display:flex;align-items:center;gap:12px;margin:6px 0 14px}
+#psheet .ps-av{width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-family:'Amiri Quran',serif;font-size:26px;color:#fff;background:linear-gradient(150deg,var(--emerald),var(--emerald-dark))}
+#psheet .ps-meta b{display:block;font-size:17px;color:var(--ink)}
+#psheet .ps-meta span{font-size:12.5px;color:var(--muted)}
+#psheet .ps-bar{height:6px;background:rgba(0,0,0,.10);border-radius:99px;overflow:hidden}
+html[data-bg=night] #psheet .ps-bar{background:rgba(255,255,255,.15)}
+#psheet .ps-bar i{display:block;height:100%;width:0;background:var(--emerald)}
+#psheet .ps-times{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin:6px 0 12px;font-variant-numeric:tabular-nums}
+#psheet .ps-ctl{display:flex;align-items:center;justify-content:center;gap:26px;margin:6px 0 16px}
+#psheet .ps-ctl button{border:0;background:rgba(0,0,0,.06);color:var(--ink);width:46px;height:46px;border-radius:50%;font-size:16px}
+html[data-bg=night] #psheet .ps-ctl button{background:rgba(255,255,255,.10);color:#e9e3d2}
+#psheet .ps-ctl button.main{width:62px;height:62px;background:var(--emerald);color:#fff;font-size:20px}
+#psheet .ps-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+#psheet .chip{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:99px;
+  padding:9px 13px;font:inherit;font-size:12px}
+#psheet .chip.on{border-color:var(--emerald);color:var(--emerald);font-weight:700}
+</style>
+<style>
+body.has-player #pill{bottom:172px}
+body.has-player .leaf{padding-bottom:190px!important}
 </style>
 </body>
 </html>
