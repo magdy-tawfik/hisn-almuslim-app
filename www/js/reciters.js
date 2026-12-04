@@ -54,11 +54,18 @@
     if (!list) return;
     var sName = surahName(pSurah), rName = reciterName(), ini = initial(rName);
     $('p-surah').textContent = sName;
-    $('p-rec').textContent = rName;
-    var av=$('p-av'); if(av){ var slug=(list&&list[idx])?list[idx].d:''; av.textContent=ini;
+    var rt=$('p-rec-in')||$('p-rec'); if(rt) rt.textContent = rName;
+    var av=$('p-av');
+    if(av){
+      var slug=(list&&list[idx]&&list[idx].p)||'';
       av.innerHTML=''; av.textContent=ini;
-      if(slug){ var ph=new Image(); ph.alt=''; ph.onload=function(){ av.textContent=''; av.appendChild(ph); };
-        ph.src='img/reciters/'+slug+'.jpg'; } }
+      if(slug){
+        var ph=new Image(); ph.alt='';
+        ph.onload=function(){ av.innerHTML=''; av.appendChild(ph); };
+        ph.onerror=function(){ av.textContent=ini; };
+        ph.src='img/reciters/'+slug+'.jpg';
+      }
+    }
     $('ps-surah').textContent = sName;
     $('ps-rec-name').textContent = rName;
     $('ps-av').textContent = ini;

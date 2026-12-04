@@ -193,10 +193,29 @@
       <button class="mode" data-mode="h">▮▮ تمرير أفقي</button>
       <button class="mode" data-mode="v">↓ تمرير عمودي</button>
     </div>
+    <button id="set-lic" type="button">المصادر والتراخيص</button>
     <button id="set-apply">تطبيق</button>
   </div>
 </div>
 
+
+<div id="lic-sheet" role="dialog" aria-label="المصادر والتراخيص">
+  <div class="panel">
+    <div class="sh"><button class="close" id="lic-close" aria-label="إغلاق">✕</button><h2>المصادر والتراخيص</h2></div>
+    <p class="note">صور القراء من ويكيميديا كومنز، وكل صورة معاها ترخيصها. لو الترخيص بيلزم ذكر المصدر، المصدر هو ملف الصورة على كومنز (لينك «الملف» جنب كل اسم).</p>
+    <div class="lbl">صور القراء — ١٩ صورة</div>
+    <div id="lic-list"></div>
+    <div class="lbl">مصادر التطبيق</div>
+    <div class="srcs">
+      <a href="https://tanzil.net" target="_blank" rel="noopener">نص المصحف — Tanzil<span>tanzil.net</span></a>
+      <a href="https://quran.com" target="_blank" rel="noopener">توقيتات الآيات — Quran.com API v4<span>quran.com</span></a>
+      <a href="https://quran.tv" target="_blank" rel="noopener">التلاوات الصوتية — Quran.tv<span>quran.tv</span></a>
+      <a href="https://qul.tarteel.ai" target="_blank" rel="noopener">خطوط وصفحات المصحف — QUL<span>qul.tarteel.ai</span></a>
+      <a href="https://github.com/magdy-tawfik/hisn-almuslim-app" target="_blank" rel="noopener">كود التطبيق<span>GitHub</span></a>
+    </div>
+    <p class="note" style="margin-top:12px">خطوط QCF V1 وصفحات مصحف المدينة ١٤٠٥ من مجمع الملك فهد عبر QUL — ترخيصها لسه مش مؤكد كتابةً، ومسجّل كده في الريبو.</p>
+  </div>
+</div>
 
 <div id="psheet" role="dialog" aria-label="المشغل">
   <div class="panel">
@@ -242,7 +261,7 @@
   <button id="p-stop" class="pc" aria-label="إغلاق المشغل">✕</button>
   <div id="player" hidden>
     <div class="mp-mid">
-      <div class="mp-line"><button id="p-rec" type="button">اختر القارئ</button></div>
+      <div class="mp-line"><button id="p-rec" type="button"><span id="p-rec-in">اختر القارئ</span></button></div>
       <b id="p-surah">—</b>
       <div class="mp-bar" id="p-bar"><i id="p-fill"></i><span id="p-knob"></span></div>
       <div class="mp-times"><span id="p-cur">٠:٠٠</span><span id="p-dur">٠:٠٠</span></div>
@@ -1082,6 +1101,33 @@ footer.amf #aa-btn{font-size:13px!important;font-weight:700;letter-spacing:-.5px
   bottom:calc(4px + env(safe-area-inset-bottom))!important;background:var(--g-l)!important;border:1.2px solid var(--g)!important;
   color:var(--g)!important;font-weight:700!important;border-radius:9px 2px 9px 2px!important;padding:1px 11px!important;font-size:12px!important}
 [data-bg=night] #pg-num{background:#16241c!important;color:#8fd3ae!important;border-color:#2f7d5f!important}
+/* ---------- المصادر والتراخيص ---------- */
+#set-lic{width:100%;margin-top:10px;border:1px solid var(--line);background:transparent;border-radius:14px;
+  padding:12px;font:inherit;font-size:13px;color:var(--emerald);font-weight:600;cursor:pointer}
+[data-theme=dark] #set-lic{color:#8fd3ae}
+#lic-sheet{position:fixed;inset:0;z-index:80;background:rgba(10,30,22,.42);display:none}
+#lic-sheet.open{display:block}
+#lic-sheet .panel{position:absolute;inset:auto 0 0 0;max-height:88vh;overflow:auto;background:var(--leaf-bg);
+  border-radius:22px 22px 0 0;padding:14px 16px calc(18px + env(safe-area-inset-bottom));
+  font-family:'Readex Pro',system-ui,sans-serif}
+#lic-sheet .sh{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-bottom:6px}
+#lic-sheet h2{font-size:17px;margin:0;color:var(--emerald)}
+[data-theme=dark] #lic-sheet h2{color:#e8c46a}
+#lic-sheet .close{background:none;border:0;font-size:20px;color:var(--muted);cursor:pointer}
+#lic-sheet .lbl{font-size:12.5px;color:var(--muted);margin:14px 2px 6px;font-weight:600}
+#lic-sheet .note{font-size:11.5px;color:var(--muted);line-height:1.65;margin:2px 0 0}
+#lic-sheet .row{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+#lic-sheet .row img{width:34px;height:34px;border-radius:50%;object-fit:cover;flex:0 0 34px;
+  border:1px solid rgba(47,125,95,.18);background:#e8f2e6}
+#lic-sheet .row .nm{flex:1;min-width:0;font-size:13px;color:var(--ink);line-height:1.25}
+#lic-sheet .row .lc{display:block;font-size:10.5px;color:var(--muted);margin-top:1px}
+#lic-sheet .row a{font-size:11px;color:var(--emerald);text-decoration:none;border:1px solid var(--line);
+  border-radius:9px;padding:4px 9px;white-space:nowrap;flex:0 0 auto}
+[data-theme=dark] #lic-sheet .row a{color:#8fd3ae}
+#lic-sheet .srcs a{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:9px 0;
+  border-bottom:1px solid var(--line);font-size:12.5px;color:var(--ink);text-decoration:none}
+#lic-sheet .srcs a span{color:var(--muted);font-size:10.5px;flex:0 0 auto}
+#lic-sheet .panel{padding-bottom:calc(26px + env(safe-area-inset-bottom))}
 </style>
 <style>
 /* تظليل الآية الجارية */
@@ -1093,21 +1139,21 @@ footer.amf #aa-btn{font-size:13px!important;font-weight:700;letter-spacing:-.5px
 /* ===== شريط المشغل العايم (شكل مرجع مجدي) ===== */
 #pill{display:none!important}
 footer.amf{position:fixed!important;left:0!important;right:0!important;bottom:calc(8px + env(safe-area-inset-bottom))!important;
-  display:flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;
-  padding:0 10px!important;background:none!important;border:0!important;box-shadow:none!important;z-index:35!important;direction:ltr!important}
-footer.amf .pc{width:52px;height:52px;border-radius:50%;background:#fff!important;color:#1d2a24!important;border:0!important;
-  box-shadow:0 6px 18px rgba(20,40,30,.16);font-size:21px;display:flex!important;align-items:center!important;
-  justify-content:center!important;flex:0 0 52px;line-height:1}
+  display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;
+  padding:0 8px!important;background:none!important;border:0!important;box-shadow:none!important;z-index:35!important;direction:ltr!important}
+footer.amf .pc{width:46px;height:46px;border-radius:50%;background:#fff!important;color:#1d2a24!important;border:0!important;
+  box-shadow:0 6px 18px rgba(20,40,30,.16);font-size:19px;display:flex!important;align-items:center!important;
+  justify-content:center!important;flex:0 0 46px;line-height:1}
 footer.amf #aa-btn{font-size:15px!important;font-weight:700;letter-spacing:-.5px}
 footer.amf .navarrow{display:none!important}
 #player{position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;margin:0!important;
-  display:flex!important;align-items:center!important;gap:8px!important;flex:1 1 auto!important;min-width:0;max-width:62vw;
+  display:flex!important;align-items:center!important;gap:7px!important;flex:1 1 auto!important;min-width:0;max-width:none;
   background:#fff!important;border:0!important;border-radius:999px!important;
-  padding:7px 10px 7px 7px!important;box-shadow:0 6px 18px rgba(20,40,30,.16)!important;direction:rtl!important}
+  padding:6px 9px 6px 6px!important;box-shadow:0 6px 18px rgba(20,40,30,.16)!important;direction:rtl!important}
 #player[hidden]{display:none!important}
-#player #p-play{order:3;width:44px!important;height:44px!important;flex:0 0 44px;border-radius:50%;
+#player #p-play{order:3;width:40px!important;height:40px!important;flex:0 0 40px;border-radius:50%;
   background:transparent!important;color:#1d2a24!important;font-size:17px!important;display:flex;align-items:center;justify-content:center;box-shadow:none!important}
-#player .mp-av{order:2;width:44px;height:44px;flex:0 0 44px;border-radius:50%;
+#player .mp-av{order:2;width:40px;height:40px;flex:0 0 40px;border-radius:50%;
   background-color:#e8f2e6!important;background-image:none!important;
   background-position:center;background-size:cover;background-repeat:no-repeat;
   color:#2f7d5f!important;display:flex;align-items:center;justify-content:center;
@@ -1115,9 +1161,11 @@ footer.amf .navarrow{display:none!important}
 #player .mp-av img{width:100%;height:100%;object-fit:cover;display:block}
 #player .mp-mid{order:1;flex:1 1 auto;min-width:46px;text-align:right;overflow:hidden}
 #player .mp-line{display:block;overflow:hidden}
-#player #p-rec{font-family:'Readex Pro',system-ui,sans-serif;font-size:12px;font-weight:600;color:#1d2a24;
-  background:none;border:0;padding:0;width:100%;max-width:100%!important;white-space:normal;line-height:1.22;text-align:right;
-  display:block;max-height:2.44em;overflow:hidden;font-size:12.5px!important}
+#player #p-rec{font-family:'Readex Pro',system-ui,sans-serif;font-weight:600;color:#1d2a24;
+  background:none;border:0;padding:0;width:100%;max-width:100%!important;white-space:normal;line-height:1.2;text-align:right;
+  display:block!important;overflow:hidden;font-size:12px!important}
+#player #p-rec-in{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;
+  white-space:normal;line-height:1.2;max-height:2.4em}
 #player #p-surah{display:none}
 #player .mp-bar,#player .mp-times,#player #p-expand{display:none!important}
 #player #p-status{display:block;font-size:10px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1131,6 +1179,60 @@ footer.amf .navarrow{display:none!important}
 [data-bg=night] #player #p-rec,[data-bg=night] #player #p-play{color:#dcefe2!important}
 [data-bg=night] #player .mp-av{background-color:#123024!important;color:#a9e0c0!important;border-color:rgba(143,211,174,.25)}
 [data-bg=night] #pg-num{background:#16241c!important;color:#8fd3ae!important;border-color:#2f7d5f!important}
+/* شاشات ضيقة (٣٦٠dp): نوسّع مكان اسم القارئ في البيل */
+@media (max-width:400px){
+  footer.amf{gap:6px!important;padding:0 6px!important}
+  footer.amf .pc{width:42px;height:42px;flex:0 0 42px;font-size:17px}
+  #player{padding:5px 8px 5px 5px!important;gap:6px!important}
+  #player .mp-av{width:36px;height:36px;flex:0 0 36px}
+  #player #p-play{width:36px!important;height:36px!important;flex:0 0 36px;font-size:15px!important}
+  #player #p-rec{font-size:11px!important;line-height:1.22}
+}
 </style>
+<script>
+(function(){
+  'use strict';
+  var L=[
+    ['sudais','عبد الرحمن السديس','GODL-India','Abdul Rahman Al-Sudais'],
+    ['muaiqly','ماهر المعيقلي','CC BY / CC BY-SA','Maher Al Muaiqly'],
+    ['shuraim','سعود الشريم','CC BY / CC BY-SA','Saud Al-Shuraim'],
+    ['ghamdi','سعد الغامدي','CC BY / CC BY-SA','Saad Al-Ghamdi'],
+    ['dosari','ياسر الدوسري','CC BY / CC BY-SA','Yasser Al-Dosari'],
+    ['ajmi','أحمد بن علي العجمي','CC BY / CC BY-SA','Ahmed Al-Ajmi'],
+    ['abdulbasit','عبد الباسط عبد الصمد','CC BY / CC BY-SA','Abdul Basit Abdus Samad'],
+    ['minshawi','محمد صديق المنشاوي','CC BY / CC BY-SA','Mohamed Siddiq El-Minshawi'],
+    ['husary','محمود خليل الحصري','CC BY / CC BY-SA','Mahmoud Khalil Al-Husary'],
+    ['afasy','مشاري راشد العفاسي','copyrighted free use','Mishary Rashid Alafasy'],
+    ['hudhaify','علي الحذيفي','CC BY / CC BY-SA','Ali Al-Hudhaify'],
+    ['balushi','البلوشي','CC BY / CC BY-SA','Balushi'],
+    ['kurdi','رعد محمد الكردي','CC BY / CC BY-SA','Raad Muhammad Al-Kurdi'],
+    ['mustafa_ismail','مصطفى إسماعيل','CC BY / CC BY-SA','Mustafa Ismail'],
+    ['buhtimi','البهتيمي','CC BY / CC BY-SA','Al-Buhtimi'],
+    ['nainaa','النعينع','CC BY / CC BY-SA','Al-Nainaa'],
+    ['juhani','عبدالله عواد الجهني','CC BY / CC BY-SA','Abdullah Al-Juhany'],
+    ['baleela','بليلة','CC BY / CC BY-SA','Baleela'],
+    ['rifai','هاني الرفاعي','CC BY / CC BY-SA','Hani Al-Rifai']
+  ];
+  function link(q){
+    return 'https://commons.wikimedia.org/w/index.php?title=Special:MediaSearch&type=image&search='+encodeURIComponent(q);
+  }
+  var host=document.getElementById('lic-list');
+  if(host){
+    var h='';
+    for(var i=0;i<L.length;i++){
+      var r=L[i];
+      h+='<div class="row"><img src="img/reciters/'+r[0]+'.jpg" alt="" loading="lazy">'
+        +'<div class="nm">'+r[1]+'<span class="lc">'+r[2]+'</span></div>'
+        +'<a href="'+link(r[3])+'" target="_blank" rel="noopener">الملف ↗</a></div>';
+    }
+    host.innerHTML=h;
+  }
+  var sh=document.getElementById('lic-sheet'), op=document.getElementById('set-lic'),
+      cl=document.getElementById('lic-close'), st=document.getElementById('set-sheet');
+  if(op) op.onclick=function(){ if(st) st.classList.remove('open'); if(sh) sh.classList.add('open'); };
+  if(cl) cl.onclick=function(){ sh.classList.remove('open'); };
+  if(sh) sh.onclick=function(e){ if(e.target===sh) sh.classList.remove('open'); };
+})();
+</script>
 </body>
 </html>
