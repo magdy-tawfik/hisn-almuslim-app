@@ -77,3 +77,9 @@ html[data-look="kindah"] #view-home>#d1-home{display:block!important}
 .c2-word{display:inline-block;background:#fff0d9;color:#e8730a;font-weight:800;font-size:20px;border-radius:999px;padding:4px 18px;margin-bottom:8px}
 .c2-ayah{font-family:'Scheherazade New',serif;font-size:24px;line-height:2.1;text-align:center;margin:6px 0;color:#3a2108}
 .c2-mean{background:#fff7e8;border-radius:14px;padding:10px 14px;color:#4a2c0a;font-weight:600}
+
+/* زر «اقرأ الحديث»: الكارت مقفول افتراضيًا ويفتح على المتن */
+.c2-btn{margin:2px 0 0;background:#fff0d9;color:#c2620a;border:1px solid #f6c98a;border-radius:999px;padding:6px 18px;font-family:Cairo,sans-serif;font-size:13px;font-weight:700;cursor:pointer}
+.c2-btn:active{transform:scale(.97)}
+.c2-body{margin-top:10px}
+.c2-body[hidden]{display:none}
