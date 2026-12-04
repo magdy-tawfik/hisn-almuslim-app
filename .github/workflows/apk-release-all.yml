@@ -45,6 +45,7 @@ jobs:
       - name: معلومات الملف
         run: |
           ls -lh android/app/build/outputs/apk/debug/
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs android/app/build/outputs/apk/debug/app-debug.apk || "$(ls -d $ANDROID_HOME/build-tools/*/ | tail -1)apksigner" verify --print-certs android/app/build/outputs/apk/debug/app-debug.apk
           sha256sum android/app/build/outputs/apk/debug/app-debug.apk
 
       - name: نشر Release (prerelease، تاج منفصل)
