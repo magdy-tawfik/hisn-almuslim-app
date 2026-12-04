@@ -402,6 +402,36 @@ html[data-bg=white] .mz .lbl,html[data-bg=sepia] .mz .lbl,html[data-bg=gray] .mz
     fitPage();
   }
 
+  var _normCache={key:'',val:0};
+  function typicalSize(wAvail){
+    var key=Math.round(wAvail)+'|'+(getComputedStyle(document.body).fontFamily||'');
+    if(_normCache.key===key && _normCache.val) return _normCache.val;
+    var L=LAYOUT&&LAYOUT.pages;
+    if(!L||!L.length) return 18;
+    var probe=document.createElement('div');
+    probe.style.cssText='position:absolute;left:-99999px;top:0;visibility:hidden;white-space:nowrap;font-size:100px;';
+    probe.style.fontFamily="'KFGQPC Hafs','Amiri Quran',serif";
+    document.body.appendChild(probe);
+    var step=Math.max(1,Math.floor(L.length/12)), sizes=[];
+    for(var i=0;i<L.length;i+=step){
+      var lines=L[i]||[], best=0;
+      for(var j=0;j<lines.length;j++){
+        var ln=lines[j];
+        if(!ln||ln.charAt(0)==='@'||ln==='~') continue;
+        probe.textContent=ln.replace(/<[^>]*>/g,'');
+        var w=probe.getBoundingClientRect().width;
+        if(w>best) best=w;
+      }
+      if(best>0) sizes.push(Math.floor(100*(wAvail/best)*0.90));
+    }
+    probe.remove();
+    sizes.sort(function(a,b){return a-b;});
+    var med=sizes.length?sizes[Math.floor(sizes.length/2)]:18;
+    med=Math.max(12,Math.min(38,med));
+    _normCache={key:key,val:med};
+    return med;
+  }
+
   function fixedLayout(){
     const ay=$('body').querySelector('.ayat'); if(!ay) return;
     const leaf=$('leaf');
@@ -429,28 +459,39 @@ html[data-bg=white] .mz .lbl,html[data-bg=sepia] .mz .lbl,html[data-bg=gray] .mz
     const scrollMode=new URLSearchParams(location.search).get('scroll')||(function(){try{return localStorage.getItem('mushaf_scroll')||'v'}catch(e){return 'v'}})();
     const chromeH2=document.querySelector('header.am').offsetHeight+(document.querySelector('nav.amtools')||{offsetHeight:0}).offsetHeight;
     const hFit=window.innerHeight-chromeH2-118;
-    let size=Math.max(10,Math.floor(REF*(wAvail/maxW)*0.90));
-    if(scrollMode!=='v'){ size=Math.min(size, Math.max(10,Math.floor(hFit/ (lns.length*1.55)) )); }
+    const norm=typicalSize(wAvail);
+    const capSize=Math.round(norm*1.8);
+    let sizeW=Math.max(10,Math.floor(REF*(wAvail/maxW)*0.90));
+    if(scrollMode!=='v'){ sizeW=Math.min(sizeW, Math.max(10,Math.floor(hFit/(lns.length*1.55)))); }
     // توحيد المقاس بين الصفحات: الصفحات القصيرة ما تكبرش عن ٣٨px
     let fscale=1; try{ fscale=parseFloat(localStorage.getItem('mushaf_font_scale')||'1')||1; }catch(e){}
-    size=Math.max(26, Math.min(size, 38));
-    size=Math.max(18, Math.min(46, Math.round(size*fscale)));
-    const apply=sz=>{
-      lns.forEach(function(el){ el.style.fontSize=sz+'px'; });
-      ay.style.fontSize=sz+'px';
-    };
+    sizeW=Math.max(26, Math.min(sizeW, 38));
+    sizeW=Math.max(18, Math.min(46, Math.round(sizeW*fscale)));
+    const heads=Array.prototype.slice.call(ay.querySelectorAll('.surah-head,.basmala'));
+    const contentLines=lns.filter(function(el){ return el.textContent.trim()!==''; });
+    const slotsC=contentLines.length+heads.length;
+    const sizeFill=Math.max(10, Math.floor(hFit/(Math.max(slotsC,1)*1.55)));
+    const short=sizeFill>sizeW;
+    // الصفحة القصيرة: نخفي السطور الفاضية (حشو المطبوع) عشان النص يملأ الصفحة
+    lns.forEach(function(el){ el.style.display=(short && el.textContent.trim()==='')?'none':''; });
+    let size=Math.max(sizeW, Math.min(sizeFill, capSize));
+    const apply=sz=>{ lns.forEach(function(el){ el.style.fontSize=sz+'px'; }); heads.forEach(function(el){ el.style.fontSize=sz+'px'; }); ay.style.fontSize=sz+'px'; };
     apply(size);
-    const over=()=>{ for(let i=0;i<lns.length;i++){ if(lns[i].scrollWidth>lns[i].clientWidth+1) return true; } return false; };
+    const over=()=>{ for(let i=0;i<lns.length;i++){ if(lns[i].display==='none') continue; if(lns[i].scrollWidth>lns[i].clientWidth+1) return true; } return false; };
     let guard=0;
     while(over() && size>10 && guard++<40){ size-=1; apply(size); }
     const lh=Math.round(size*1.55);
-    const slots=lns.length+ay.querySelectorAll('.surah-head,.basmala').length;
-    const lhFill=Math.floor(hFit/Math.max(slots,1));
-    const lhUse=Math.max(lh, lhFill);           // تباعد أسطر طباعي مقروء
+    const lhFill=Math.floor(hFit/Math.max(slotsC,1));
+    const lhUse=(sizeFill<=capSize)?Math.max(lh, lhFill):lh;
     lns.forEach(function(el){ el.style.fontSize=size+'px'; el.style.lineHeight=lhUse+'px'; el.style.height=lhUse+'px'; });
     ay.querySelectorAll('.surah-head').forEach(function(el){ el.style.fontSize=size+'px'; el.style.height=lhUse+'px'; el.style.lineHeight=lhUse+'px'; });
     ay.style.fontSize=size+'px'; ay.style.lineHeight=lhUse+'px';
-    window.__fit={mode:'perpage',size:size,lineH:lhUse,lines:lns.length,maxW:Math.round(maxW),wAvail:Math.round(wAvail),pageH:Math.round(lh*lns.length)};
+    // لو لسه في فراغ بعد السقف: توسيط رأسي
+    ay.style.paddingTop='0';
+    let bt=1e9, bb=-1e9; for(const c of ay.children){const r=c.getBoundingClientRect(); if(r.height>0){if(r.top<bt)bt=r.top; if(r.bottom>bb)bb=r.bottom;}}
+    const blockH=(bb>bt)?Math.round(bb-bt):0;
+    ay.style.paddingTop=(sizeFill>capSize && blockH<hFit)?Math.round((hFit-blockH)/2)+'px':'0';
+    window.__fit={mode:'perpage',size:size,lineH:lhUse,lines:lns.length,slotsC:slotsC,norm:norm,cap:capSize,sizeFill:sizeFill,short:short,blockH:blockH,hFit:Math.round(hFit),maxW:Math.round(maxW),wAvail:Math.round(wAvail),pageH:Math.round(lh*lns.length)};
   }
 
   function applySize(ay, size){
@@ -807,7 +848,7 @@ html[data-bg=white] .mz .lbl,html[data-bg=sepia] .mz .lbl,html[data-bg=gray] .mz
 <script src="js/theme-mushaf.js"></script><style>
 @font-face{font-family:'KFGQPC Hafs';src:url('fonts/kfgqpc-hafs.woff2') format('woff2');font-display:swap}
 /* تخطيط ١٤٠٥: ١٥ سطر داخل الورقة */
-#body .ayat{padding:0 !important}
+#body .ayat{padding:0}
 #body .ln{margin:0 !important;
   text-align:justify;text-align-last:center;font-family:'KFGQPC Hafs','Amiri Quran',serif;white-space:nowrap;overflow:hidden}
 #body .ln:empty{height:1.55em}
