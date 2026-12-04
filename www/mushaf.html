@@ -136,10 +136,15 @@
   #status{text-align:center;color:var(--muted);padding:40px 20px;font-size:14px;line-height:1.9}
 </style>
 <link rel="stylesheet" href="css/fonts-ui.css"><link rel="stylesheet" href="css/theme-mushaf.css"><style id="mz-css">
-.mz{position:fixed;bottom:76px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;z-index:80;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);border-radius:16px;padding:6px 8px}
-.mz button{width:44px;height:44px;border-radius:12px;border:1.5px solid rgba(255,255,255,.7);background:transparent;color:#fff;font-size:22px;font-weight:700;line-height:1;padding:0}
+.mz{position:fixed;bottom:162px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:6px;z-index:80;background:rgba(20,26,22,.74);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:5px 7px;box-shadow:0 8px 22px rgba(0,0,0,.28);opacity:0;pointer-events:none;transition:opacity .18s ease}
+.mz.show{opacity:1;pointer-events:auto}
+.mz button{width:40px;height:40px;border-radius:11px;border:1px solid rgba(255,255,255,.40);background:rgba(255,255,255,.10);color:#f2efe4;font-size:20px;font-weight:700;line-height:1;padding:0}
+.mz button:active{background:rgba(255,255,255,.24)}
 .mz button:disabled{opacity:.35}
-.mz .lbl{color:#fff;font-size:12px;min-width:44px;text-align:center;opacity:.85}
+.mz .lbl{color:#f2efe4;font-size:12px;min-width:42px;text-align:center;opacity:.92}
+html[data-bg=white] .mz,html[data-bg=sepia] .mz,html[data-bg=gray] .mz,html[data-bg=calm] .mz,html[data-bg=comfort] .mz{background:rgba(255,255,255,.94);border-color:rgba(0,0,0,.10);box-shadow:0 8px 22px rgba(0,0,0,.16)}
+html[data-bg=white] .mz button,html[data-bg=sepia] .mz button,html[data-bg=gray] .mz button,html[data-bg=calm] .mz button,html[data-bg=comfort] .mz button{border-color:rgba(15,107,79,.35);background:rgba(15,107,79,.06);color:#0f6b4f}
+html[data-bg=white] .mz .lbl,html[data-bg=sepia] .mz .lbl,html[data-bg=gray] .mz .lbl,html[data-bg=calm] .mz .lbl,html[data-bg=comfort] .mz .lbl{color:#4a554e}
 </style>
 </head>
 <body>
@@ -913,10 +918,7 @@ footer.amf .circ:disabled{opacity:.3}
     if(ap) ap.onclick=function(){ set(K_BG,bgRaw); set(K_MODE,mode); close(); };
     var tc=document.getElementById('t-continue'); if(tc) tc.onclick=function(){ document.getElementById('tafsir').classList.remove('open'); };
     var ab=document.getElementById('aa-btn');
-    if(ab) ab.onclick=function(){ var sc=1; try{ sc=parseFloat(localStorage.getItem('mushaf_font_scale')||'1')||1; }catch(e){}
-      sc = sc>=1.2 ? 0.9 : (sc>=1.1 ? 1.2 : (sc>=1.0 ? 1.1 : 1.0));
-      try{ localStorage.setItem('mushaf_font_scale',String(sc)); }catch(e){}
-      var f=window.__refit; if(f) f(); };
+    if(ab) ab.onclick=function(){ if(window.mushafZoomShow) window.mushafZoomShow(); };
     var pb=document.getElementById('play-btn'); if(pb) pb.onclick=function(){ var p=document.getElementById('p-play'); if(p) p.click(); };
     var sbtn=document.getElementById('search-btn');
     if(sbtn) sbtn.onclick=function(){ var i=document.getElementById('index-btn'); if(i) i.click(); };
@@ -1241,6 +1243,16 @@ footer.amf .navarrow{display:none!important}
   }
   window.mushafZoomStep=function(d){ apply(getZ()+d*STEP); };
   window.mushafZoomInit=function(){ apply(getZ()); };
+  var mzEl=document.getElementById('mz'), hideT=null;
+  function arm(){ clearTimeout(hideT); hideT=setTimeout(function(){ if(mzEl) mzEl.classList.remove('show'); },2000); }
+  window.mushafZoomShow=function(){ if(!mzEl) return; mzEl.classList.add('show'); arm(); };
+  if(mzEl){
+    mzEl.addEventListener('pointerdown',function(){ clearTimeout(hideT); });
+    mzEl.addEventListener('pointerup',arm);
+    mzEl.addEventListener('pointercancel',arm);
+    mzEl.addEventListener('pointerleave',arm);
+    mzEl.addEventListener('mouseleave',arm);
+  }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',window.mushafZoomInit); else window.mushafZoomInit();
 })();
 </script>
