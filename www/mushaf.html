@@ -197,18 +197,6 @@
   </div>
 </div>
 
-<div id="player" hidden>
-  <div class="mp-av" id="p-av">ق</div>
-  <div class="mp-mid">
-    <div class="mp-line"><b id="p-surah">—</b><button id="p-rec" type="button">اختر القارئ</button></div>
-    <div class="mp-bar" id="p-bar" role="slider" aria-label="شريط التقدم" tabindex="0"><i id="p-fill"></i><span id="p-knob"></span></div>
-    <div class="mp-times"><span id="p-cur">٠:٠٠</span><span id="p-dur">٠:٠٠</span></div>
-    <span id="p-status" hidden></span>
-  </div>
-  <button id="p-play" type="button" aria-label="تشغيل">▶</button>
-  <button id="p-expand" type="button" aria-label="فتح المشغل">⌃</button>
-  <button id="p-retry" type="button" hidden>إعادة</button>
-</div>
 
 <div id="psheet" role="dialog" aria-label="المشغل">
   <div class="panel">
@@ -250,11 +238,24 @@
 </div>
 
 <footer class="amf">
-  <button id="prev" class="circ" aria-label="السابق">›</button>
-  <button id="search-btn" class="circ" aria-label="بحث">⌕</button>
-  <button id="play-btn" class="circ big" aria-label="تشغيل">▶</button>
-  <button id="aa-btn" class="circ" aria-label="حجم الخط">AA</button>
-  <button id="next" class="circ" aria-label="التالي">‹</button>
+  <button id="search-btn" class="pc" aria-label="بحث">⌕</button>
+  <button id="p-stop" class="pc" aria-label="إغلاق المشغل">✕</button>
+  <div id="player" hidden>
+    <div class="mp-mid">
+      <div class="mp-line"><button id="p-rec" type="button">اختر القارئ</button></div>
+      <b id="p-surah">—</b>
+      <div class="mp-bar" id="p-bar"><i id="p-fill"></i><span id="p-knob"></span></div>
+      <div class="mp-times"><span id="p-cur">٠:٠٠</span><span id="p-dur">٠:٠٠</span></div>
+      <span id="p-status" hidden></span>
+    </div>
+    <div class="mp-av" id="p-av">ق</div>
+    <button id="p-play" type="button" aria-label="تشغيل">▶</button>
+    <button id="p-expand" type="button" aria-label="فتح المشغل">⌃</button>
+    <button id="p-retry" type="button" hidden>إعادة</button>
+  </div>
+  <button id="aa-btn" class="pc" aria-label="حجم الخط">AA</button>
+  <button id="prev" class="navarrow" aria-label="السابق">›</button>
+  <button id="next" class="navarrow" aria-label="التالي">‹</button>
   <span id="pg-num" aria-label="رقم الصفحة">١</span>
 </footer>
 
@@ -1087,6 +1088,49 @@ footer.amf #aa-btn{font-size:13px!important;font-weight:700;letter-spacing:-.5px
 .ayah.playing{background:rgba(47,125,95,.14)!important;border-radius:7px;
   box-shadow:0 0 0 2px rgba(47,125,95,.22),0 2px 8px rgba(47,125,95,.12);transition:background .15s ease}
 [data-bg=night] .ayah.playing{background:rgba(143,211,174,.18)!important;box-shadow:0 0 0 2px rgba(143,211,174,.28)}
+</style>
+<style>
+/* ===== شريط المشغل العايم (شكل مرجع مجدي) ===== */
+#pill{display:none!important}
+footer.amf{position:fixed!important;left:0!important;right:0!important;bottom:calc(8px + env(safe-area-inset-bottom))!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;
+  padding:0 10px!important;background:none!important;border:0!important;box-shadow:none!important;z-index:35!important;direction:ltr!important}
+footer.amf .pc{width:52px;height:52px;border-radius:50%;background:#fff!important;color:#1d2a24!important;border:0!important;
+  box-shadow:0 6px 18px rgba(20,40,30,.16);font-size:21px;display:flex!important;align-items:center!important;
+  justify-content:center!important;flex:0 0 52px;line-height:1}
+footer.amf #aa-btn{font-size:15px!important;font-weight:700;letter-spacing:-.5px}
+footer.amf .navarrow{display:none!important}
+#player{position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;margin:0!important;
+  display:flex!important;align-items:center!important;gap:8px!important;flex:1 1 auto!important;min-width:0;max-width:62vw;
+  background:#fff!important;border:0!important;border-radius:999px!important;
+  padding:7px 10px 7px 7px!important;box-shadow:0 6px 18px rgba(20,40,30,.16)!important;direction:rtl!important}
+#player[hidden]{display:none!important}
+#player #p-play{order:3;width:44px!important;height:44px!important;flex:0 0 44px;border-radius:50%;
+  background:transparent!important;color:#1d2a24!important;font-size:17px!important;display:flex;align-items:center;justify-content:center;box-shadow:none!important}
+#player .mp-av{order:2;width:44px;height:44px;flex:0 0 44px;border-radius:50%;
+  background-color:#e8f2e6!important;background-image:none!important;
+  background-position:center;background-size:cover;background-repeat:no-repeat;
+  color:#2f7d5f!important;display:flex;align-items:center;justify-content:center;
+  font-family:'Amiri Quran',serif;font-size:18px;border:1px solid rgba(47,125,95,.18);overflow:hidden}
+#player .mp-av img{width:100%;height:100%;object-fit:cover;display:block}
+#player .mp-mid{order:1;flex:1 1 auto;min-width:46px;text-align:right;overflow:hidden}
+#player .mp-line{display:block;overflow:hidden}
+#player #p-rec{font-family:'Readex Pro',system-ui,sans-serif;font-size:12px;font-weight:600;color:#1d2a24;
+  background:none;border:0;padding:0;width:100%;max-width:100%!important;white-space:normal;line-height:1.22;text-align:right;
+  display:block;max-height:2.44em;overflow:hidden;font-size:12.5px!important}
+#player #p-surah{display:none}
+#player .mp-bar,#player .mp-times,#player #p-expand{display:none!important}
+#player #p-status{display:block;font-size:10px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#player #p-status[hidden]{display:none!important}
+#player #p-retry{margin-top:2px;font-size:10px;border:0;background:#e8f2e6;color:#245c46;border-radius:99px;padding:1px 8px}
+#pg-num{position:fixed!important;left:auto!important;right:14px!important;bottom:calc(70px + env(safe-area-inset-bottom))!important;
+  transform:none!important;background:#eef5e8!important;border:1.2px solid var(--g)!important;color:var(--g)!important;
+  font-weight:700!important;border-radius:9px 2px 9px 2px!important;padding:1px 11px!important;font-size:12px!important}
+[data-bg=night] footer.amf .pc{background:#16201a!important;color:#dcefe2!important}
+[data-bg=night] #player{background:#16201a!important}
+[data-bg=night] #player #p-rec,[data-bg=night] #player #p-play{color:#dcefe2!important}
+[data-bg=night] #player .mp-av{background-color:#123024!important;color:#a9e0c0!important;border-color:rgba(143,211,174,.25)}
+[data-bg=night] #pg-num{background:#16241c!important;color:#8fd3ae!important;border-color:#2f7d5f!important}
 </style>
 </body>
 </html>

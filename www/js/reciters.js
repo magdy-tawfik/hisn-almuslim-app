@@ -55,7 +55,10 @@
     var sName = surahName(pSurah), rName = reciterName(), ini = initial(rName);
     $('p-surah').textContent = sName;
     $('p-rec').textContent = rName;
-    $('p-av').textContent = ini;
+    var av=$('p-av'); if(av){ var slug=(list&&list[idx])?list[idx].d:''; av.textContent=ini;
+      av.innerHTML=''; av.textContent=ini;
+      if(slug){ var ph=new Image(); ph.alt=''; ph.onload=function(){ av.textContent=''; av.appendChild(ph); };
+        ph.src='img/reciters/'+slug+'.jpg'; } }
     $('ps-surah').textContent = sName;
     $('ps-rec-name').textContent = rName;
     $('ps-av').textContent = ini;
@@ -223,6 +226,9 @@
     $('ps-play').onclick = toggle;
     $('p-retry').onclick = function () { curSrc = ''; play(); };
     $('p-expand').onclick = function () { paintTime(); paintChips(); $('psheet').classList.add('open'); };
+    var stop=document.getElementById('p-stop');
+    if(stop) stop.onclick=function(){ try{ if(audio){ audio.pause(); audio.currentTime=0; } }catch(e){} clearHl();
+      $('player').hidden=true; document.body.classList.remove('has-player'); save('audio_pos','0'); setStatus(''); };
     $('ps-close').onclick = function () { $('psheet').classList.remove('open'); };
     $('psheet').onclick = function (e) { if (e.target === $('psheet')) $('psheet').classList.remove('open'); };
     $('ps-prev').onclick = function () { goSurah(-1); };
