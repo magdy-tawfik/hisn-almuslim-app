@@ -393,6 +393,8 @@
     const hFit=window.innerHeight-chromeH2-118;
     let size=Math.max(10,Math.floor(REF*(wAvail/maxW)*0.90));
     if(scrollMode!=='v'){ size=Math.min(size, Math.max(10,Math.floor(hFit/ (lns.length*1.55)) )); }
+    // توحيد المقاس بين الصفحات: الصفحات القصيرة ما تكبرش عن ٣٨px
+    size=Math.max(26, Math.min(size, 38));
     const apply=sz=>{
       lns.forEach(function(el){ el.style.fontSize=sz+'px'; });
       ay.style.fontSize=sz+'px';
@@ -401,10 +403,13 @@
     const over=()=>{ for(let i=0;i<lns.length;i++){ if(lns[i].scrollWidth>lns[i].clientWidth+1) return true; } return false; };
     let guard=0;
     while(over() && size>10 && guard++<40){ size-=1; apply(size); }
-    const lh=Math.round(size*1.55);           // تباعد أسطر طباعي مقروء
-    lns.forEach(function(el){ el.style.fontSize=size+'px'; el.style.lineHeight=lh+'px'; el.style.height=lh+'px'; });
-    ay.style.fontSize=size+'px'; ay.style.lineHeight=lh+'px';
-    window.__fit={mode:'perpage',size:size,lineH:lh,lines:lns.length,maxW:Math.round(maxW),wAvail:Math.round(wAvail),pageH:Math.round(lh*lns.length)};
+    const lh=Math.round(size*1.55);
+    const slots=lns.length+ay.querySelectorAll('.surah-head,.basmala').length;
+    const lhFill=Math.floor(hFit/Math.max(slots,1));
+    const lhUse=Math.max(lh, lhFill);           // تباعد أسطر طباعي مقروء
+    lns.forEach(function(el){ el.style.fontSize=size+'px'; el.style.lineHeight=lhUse+'px'; el.style.height=lhUse+'px'; });
+    ay.style.fontSize=size+'px'; ay.style.lineHeight=lhUse+'px';
+    window.__fit={mode:'perpage',size:size,lineH:lhUse,lines:lns.length,maxW:Math.round(maxW),wAvail:Math.round(wAvail),pageH:Math.round(lh*lns.length)};
   }
 
   function applySize(ay, size){
@@ -889,6 +894,13 @@ html[data-bg=night] #psheet .ps-ctl button{background:rgba(255,255,255,.10);colo
 <style>
 body.has-player #pill{bottom:172px}
 body.has-player .leaf{padding-bottom:190px!important}
+</style>
+<style>
+@font-face{font-family:'QCF_BSML';src:url('fonts/qpc-v1/QCF_BSML.woff2') format('woff2');font-display:swap}
+.ayat.v1 .basmala{font-family:'QCF_BSML',serif!important}
+.ayat.v1 .surah-head{border:0!important;background:none!important;box-shadow:none!important;padding:4px 0!important}
+.ayat.v1 .surah-head::before,.ayat.v1 .surah-head::after{display:none!important}
+.ayat.v1 .surah-head .name{border:0!important;background:none!important;color:var(--ink)!important;font-family:'Amiri Quran',serif!important;font-size:.95em!important}
 </style>
 </body>
 </html>
