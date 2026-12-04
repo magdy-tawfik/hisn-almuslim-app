@@ -39,10 +39,10 @@ stap "^المصحف" index; sleep 4; shot quranlist
 adb shell input tap 268 438; sleep 12; shot mushafpage
 adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1; adb pull /sdcard/u.xml ui-mushafpage.xml >/dev/null 2>&1
 tap "^القراء|اختيار القارئ" recs; sleep 2; shot recsheet
-tap "العفاسي|مشاري" reciter; sleep 3; shot reciter
-tap "^تشغيل" play; sleep 14; shot playing
-tap "فتح المشغل" expand; sleep 2; shot expanded
-sleep 6; shot expanded2
+tap "^أحمد بن علي العجمي" reciter; sleep 3; shot reciter
+adb shell input tap 133 573; sleep 12; shot playing
+sleep 6; shot playing2
+sleep 6; shot playing3
 adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1; adb pull /sdcard/u.xml ui-last.xml >/dev/null 2>&1
 adb logcat -d > logcat.txt
 echo "pid: $(adb shell pidof $PKG)"
