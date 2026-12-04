@@ -334,19 +334,34 @@
   function fixedLayout(){
     const ay=$('body').querySelector('.ayat'); if(!ay) return;
     const leaf=$('leaf');
-    const padTop=parseFloat(getComputedStyle(leaf).paddingTop)||0, padBot=parseFloat(getComputedStyle(leaf).paddingBottom)||0;
+    const cs=getComputedStyle(leaf);
     const chromeH=document.querySelector('header.am').offsetHeight+(document.querySelector('nav.amtools')||{offsetHeight:0}).offsetHeight;
-    const bottomH=118; // بيل + فوتر
-    const h=window.innerHeight-chromeH-padTop-padBot-bottomH;
-    const lns=ay.querySelectorAll('.ln');
+    const hAvail=window.innerHeight-chromeH-118;
+    const wAvail=leaf.clientWidth-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0);
+    const lns=Array.prototype.slice.call(ay.querySelectorAll('.ln'));
     const n=lns.length||15;
-    let size=Math.max(8,Math.floor(h/n));
-    const setAll=sz=>{ for(let i=0;i<lns.length;i++){ lns[i].style.fontSize=sz+'px'; lns[i].style.lineHeight='1'; lns[i].style.margin='0'; }
-      ay.style.fontSize=sz+'px'; ay.style.lineHeight='1'; };
-    setAll(size);
-    let guard=0;
-    while(ay.scrollHeight>h && size>8 && guard++<40){ size-=1; setAll(size); }
-    window.__fit={mode:'perpage',size:size,lines:n,fit:ay.scrollHeight<=h};
+    lns.forEach(function(el){ el.style.whiteSpace='nowrap'; el.style.lineHeight='1'; el.style.margin='0'; el.style.height=''; });
+    ay.style.lineHeight='1'; ay.style.overflow='visible';
+    function fits(sz){
+      for(let i=0;i<lns.length;i++) lns[i].style.fontSize=sz+'px';
+      ay.style.fontSize=sz+'px';
+      // يقيس العرض الفعلي لكل سطر
+      for(let i=0;i<lns.length;i++){
+        const el=lns[i];
+        if(!el.textContent.trim()) continue;
+        if(el.scrollWidth>wAvail+1) return false;
+      }
+      return ay.scrollHeight<=hAvail+1;
+    }
+    let lo=8, hi=64, best=8;
+    while(lo<=hi){
+      const mid=Math.floor((lo+hi)/2);
+      if(fits(mid)){ best=mid; lo=mid+1; } else { hi=mid-1; }
+    }
+    const lh=Math.max(best+2,Math.floor(hAvail/n));
+    for(let i=0;i<lns.length;i++){ lns[i].style.fontSize=best+'px'; lns[i].style.lineHeight=lh+'px'; lns[i].style.height=lh+'px'; }
+    ay.style.fontSize=best+'px'; ay.style.lineHeight=lh+'px'; ay.style.overflow='hidden';
+    window.__fit={mode:'perpage',size:best,lineH:lh,lines:n,wAvail:Math.round(wAvail),hAvail:Math.round(hAvail)};
   }
 
   function applySize(ay, size){
