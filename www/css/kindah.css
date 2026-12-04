@@ -1,0 +1,108 @@
+/* لوك Kindah: كريمي/أبيض، هيدر برتقالي، كروت بيضاء. يتفعّل بـ html[data-look="kindah"] */
+html[data-look="kindah"]{
+  --bg:#fff7e8; --card:#fff; --card2:#fff7ea; --text:#3a2a16; --muted:#8a7a68; --line:#f3e3c8; --gold-line:#f3e3c8;
+  --gold:#f08a1c; --green:#f08a1c; --green-soft:#ffb020; --green-bg:#fff0d9; --gold-soft:#ffe9c7; --btn:#f08a1c; --accent:#f08a1c;
+  --shadow-sm:0 6px 20px rgba(255,138,0,.12); --shadow:0 8px 26px rgba(255,138,0,.12);
+  --glass-bg:#fff7e8;
+}
+html[data-look="kindah"],html[data-look="kindah"] body{background:#fff7e8!important;color:var(--text)}
+html[data-look="kindah"] .card,html[data-look="kindah"] .bigbtn,html[data-look="kindah"] .listrow,html[data-look="kindah"] .dhikr,html[data-look="kindah"] .date-strip,html[data-look="kindah"] .tile{
+  background:#fff!important;-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid #f6e8d0;border-radius:20px;box-shadow:var(--shadow-sm);color:var(--text)}
+html[data-look="kindah"] .tile .tile-in,html[data-look="kindah"] .card h2,html[data-look="kindah"] .card h3,html[data-look="kindah"] .page-title{color:#3a2a16}
+html[data-look="kindah"] .tile .tile-sub,html[data-look="kindah"] .muted,html[data-look="kindah"] .meta,html[data-look="kindah"] .sub{color:#8a7a68!important}
+html[data-look="kindah"] .tile .ic,html[data-look="kindah"] .bigbtn .menu-ic{background:#fff0d9;color:#f08a1c;border:0}
+html[data-look="kindah"] #view-home>button.tile:first-of-type{background:linear-gradient(135deg,#ffb020,#ff8a00)!important;border:0;color:#fff;box-shadow:0 10px 24px rgba(236,122,26,.35)}
+html[data-look="kindah"] #view-home>button.tile:first-of-type .tile-in,html[data-look="kindah"] #view-home>button.tile:first-of-type .tile-sub{color:#fff!important}
+html[data-look="kindah"] #view-home>button.tile:first-of-type .ic{background:rgba(255,255,255,.25);color:#fff}
+html[data-look="kindah"] .listrow .num{background:linear-gradient(135deg,#ffb020,#ff8a00);color:#fff}
+html[data-look="kindah"] .countdown,html[data-look="kindah"] .an{color:#ff8a00}
+html[data-look="kindah"] .chip,html[data-look="kindah"] .dhikr .count{background:#fff0d9;color:#ff8a00;border:1px solid #fbd9a6}
+html[data-look="kindah"] header{background:linear-gradient(135deg,#ffb020,#ff8a00)!important;-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom:0;box-shadow:0 8px 24px rgba(236,122,26,.3)}
+html[data-look="kindah"] header h1,html[data-look="kindah"] header .sub,html[data-look="kindah"] header *{color:#fff}
+html[data-look="kindah"] header .iconbtn,html[data-look="kindah"] .iconbtn{background:rgba(255,255,255,.22);border:0;color:#fff}
+html[data-look="kindah"] nav.nav5{background:#fff!important;border:1px solid #f6e8d0;box-shadow:0 8px 28px rgba(214,138,40,.22);-webkit-backdrop-filter:none;backdrop-filter:none}
+html[data-look="kindah"] nav.nav5 button{color:#a89884}
+html[data-look="kindah"] nav.nav5 button.on{color:#ff8a00}
+html[data-look="kindah"] nav.nav5 .nav-pill{background:#fff0d9;border:0;box-shadow:none}
+html[data-look="kindah"] button.bigbtn,html[data-look="kindah"] .btn,html[data-look="kindah"] button.primary{background:linear-gradient(135deg,#ffb020,#ff8a00);color:#fff;border:0}
+html[data-look="kindah"] .qhr-switch-track{background:#e9dfd0;border-color:#e9dfd0}
+html[data-look="kindah"] .qhr-switch-thumb{background:#fff}
+html[data-look="kindah"] .qhr-switch-input:checked+.qhr-switch-track{background:#f08a1c;border-color:#f08a1c}
+html[data-look="kindah"] .qhr-input{background:#fff;border-color:#f3e3c8;color:#3a2a16}
+html[data-look="kindah"] .donut{--c:#f08a1c}
+html[data-look="kindah"] .donut b{color:#3a2a16}
+html[data-look="kindah"] .dhikr{color:#3a2a16}
+html[data-look="kindah"] .donut{background:conic-gradient(#f08a1c calc(var(--p)*1%),#fde7c6 0)}
+html[data-look="kindah"] .donut::before{background:#fff}
+html[data-look="kindah"] .donut-cap{color:#8a7a68}
+html[data-look="kindah"] .frappe-chart .line-graph-path{stroke:#f08a1c!important}
+html[data-look="kindah"] .frappe-chart text,html[data-look="kindah"] .chart-legend text{fill:#8a7a68!important}
+html[data-look="kindah"] .frappe-chart .y.axis line,html[data-look="kindah"] .frappe-chart .x.axis line{stroke:#f3e3c8!important}
+html[data-look="kindah"] header{background:linear-gradient(135deg,#ffb020,#ff8a00)!important;border-radius:0 0 32px 32px!important}
+html[data-look="kindah"] .tile::after{border-color:#ff8a00}
+html[data-look="kindah"] #onb{background:linear-gradient(160deg,#ffb020,#ff8a00)}
+html[data-look="kindah"] .onb-ic{background:rgba(255,255,255,.22);border:0;color:#fff;box-shadow:none}
+html[data-look="kindah"] .onb-card h2{color:#fff}
+html[data-look="kindah"] .onb-dots i{background:rgba(255,255,255,.45)}
+html[data-look="kindah"] .onb-dots i.on{background:#fff}
+html[data-look="kindah"] .onb-btn{background:#fff;color:#ff8a00;box-shadow:0 10px 24px rgba(160,80,0,.3);border-radius:999px}
+html[data-look="kindah"] #hd-drawer{background:#fff7e8;color:#3a2a16}
+html[data-look="kindah"] #hd-drawer .tile{box-shadow:var(--shadow-sm)}
+html[data-look="kindah"] h2,html[data-look="kindah"] h3,html[data-look="kindah"] label,html[data-look="kindah"] p{color:inherit}
+html[data-look="kindah"] button.bigbtn{border-radius:20px}
+html[data-look="kindah"] input,html[data-look="kindah"] select,html[data-look="kindah"] textarea{background:#fff;color:#3a2a16;border-color:#f3e3c8}
+html[data-look="kindah"] .pt-row.next,html[data-look="kindah"] .prayer-row.next{background:linear-gradient(135deg,#ffb020,#ff8a00)!important;color:#fff}
+html[data-look="kindah"] #hd-backdrop{background:rgba(58,42,22,.35)}
+/* الرئيسية بتكوين Kindah */
+#kh-home{display:none}
+html[data-look="kindah"] #kh-home{display:block}
+html[data-look="kindah"] #view-home>:not(.date-strip):not(#kh-home){display:none!important}
+html[data-look="kindah"] .date-strip{margin-top:-18px;position:relative;z-index:2;border-radius:22px}
+.kh-row{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:14px 0}
+.kh-t{border:0;background:#fff;border-radius:18px;padding:10px 2px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;font:inherit;font-size:10.5px;font-weight:700;color:#3a2a16;box-shadow:0 6px 20px rgba(255,138,0,.12)}
+.kh-ic{width:44px;height:44px;border-radius:50%;background:#fff0d9;color:#ff8a00;display:flex;align-items:center;justify-content:center;flex:none}
+.kh-ic.big{width:64px;height:64px;border-radius:18px}.kh-ic.sm{width:38px;height:38px}
+.kh-dhikr{background:#fff;border-radius:22px;padding:18px;margin-bottom:14px;box-shadow:0 6px 20px rgba(255,138,0,.12);text-align:center}
+.kh-lbl{font-size:12px;color:#8a7a68;margin-bottom:8px;text-align:start}
+.kh-ar{font-family:'Scheherazade New',serif;font-size:26px;line-height:2;color:#2b2b2b;margin-bottom:12px}
+.kh-btn{border:0;border-radius:999px;background:linear-gradient(135deg,#ffb020,#ff8a00);color:#fff;font:inherit;font-weight:800;padding:11px 26px;box-shadow:0 8px 18px rgba(232,137,12,.35)}
+.kh-art{background:#fff;border-radius:22px;padding:14px;display:flex;gap:14px;align-items:center;margin-bottom:14px;box-shadow:0 6px 20px rgba(255,138,0,.12);color:#2b2b2b}
+.kh-art b{display:block;font-size:15px}.kh-art small{color:#8a7a68;font-size:12px}
+.kh-sec{font-weight:800;margin:6px 4px 10px;color:#2b2b2b}
+.kh-li{width:100%;display:flex;align-items:center;gap:12px;background:#fff;border:0;border-radius:18px;padding:10px 12px;margin-bottom:8px;font:inherit;font-weight:700;color:#2b2b2b;box-shadow:0 6px 20px rgba(255,138,0,.12)}
+.kh-li span:nth-child(2){flex:1;text-align:start}.kh-li i{color:#ff8a00;font-style:normal;font-size:20px}
+/* المواقيت */
+html[data-look="kindah"] #view-prayer.active{display:flex;flex-direction:column}
+html[data-look="kindah"] #view-prayer>*{order:2}
+html[data-look="kindah"] #view-prayer>.page-title{order:0}
+html[data-look="kindah"] #view-prayer>.card:last-child{order:1;background:transparent!important;box-shadow:none;border:0;padding:0}
+html[data-look="kindah"] #prayer-countdown{background:linear-gradient(135deg,#ffb020,#ff8a00);color:#fff!important;border-radius:24px;padding:22px 12px;font-size:22px;font-weight:800;text-align:center;box-shadow:0 10px 24px rgba(232,137,12,.35);margin:6px 0 14px}
+html[data-look="kindah"] #prayer-date{margin-bottom:6px}
+html[data-look="kindah"] .prayer-row{background:#fff;border-radius:16px;padding:14px 16px;margin-bottom:8px;box-shadow:0 6px 20px rgba(255,138,0,.12);color:#2b2b2b;border:0;display:flex;justify-content:space-between}
+html[data-look="kindah"] .prayer-row.next{background:linear-gradient(135deg,#fff0d9,#ffe2b3)!important;color:#b25f00;font-weight:800}
+html[data-look="kindah"] .prayer-row .t{color:#ff8a00;font-weight:800}
+/* تباين عام */
+html[data-look="kindah"] .iconbtn:not(header .iconbtn){background:#fff0d9;color:#ff8a00;border:0}
+html[data-look="kindah"] .hd-sec h4{color:#8a7a68}
+html[data-look="kindah"] .hd-x{background:#fff0d9;color:#ff8a00;border:0}
+html[data-look="kindah"] #hd-drawer h3,html[data-look="kindah"] #hd-drawer .hd-title{color:#2b2b2b}
+html[data-look="kindah"] .mp-toggle button{color:#8a7a68!important}
+html[data-look="kindah"] .mp-toggle button.on{background:linear-gradient(135deg,#ffb020,#ff8a00)!important;color:#fff!important}
+html[data-look="kindah"] .rowbtns button,html[data-look="kindah"] button.ghost,html[data-look="kindah"] .hd-row button,html[data-look="kindah"] .hd-search{background:#fff0d9;color:#b25f00;border:0;border-radius:999px}
+html[data-look="kindah"] input,html[data-look="kindah"] select,html[data-look="kindah"] textarea{background:#fff!important;color:#2b2b2b!important;border:1px solid #f3e3c8!important}
+html[data-look="kindah"] .page-title{color:#2b2b2b}
+html[data-look="kindah"] .sec-title,html[data-look="kindah"] label{color:#2b2b2b}
+html[data-look="kindah"] .date-strip .countdown{color:#ff8a00!important}
+html[data-look="kindah"] .date-strip b,html[data-look="kindah"] .date-strip h3{color:#2b2b2b}
+/* المزيد: شبكة 3×3 */
+html[data-look="kindah"] #hd-drawer .hd-sec{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+html[data-look="kindah"] #hd-drawer .hd-sec h4{grid-column:1/-1;margin:10px 4px 2px}
+html[data-look="kindah"] #hd-drawer .hd-sec .tile{flex-direction:column;text-align:center;padding:12px 4px;margin:0;min-height:96px;justify-content:center}
+html[data-look="kindah"] #hd-drawer .hd-sec .tile .tile-sub{display:none}
+html[data-look="kindah"] #hd-drawer .hd-sec .tile .tile-in{font-size:11.5px;white-space:normal}
+html[data-look="kindah"] #hd-drawer .hd-sec .hd-row{grid-column:1/-1}
+html[data-look="kindah"] #hd-drawer .tile::after{display:none}
+html[data-look="kindah"] #hd-drawer>:first-child,html[data-look="kindah"] #hd-drawer .hd-head,html[data-look="kindah"] #hd-drawer .hd-head *{color:#2b2b2b!important}
+html[data-look="kindah"] nav.nav5{border-radius:24px}
+html[data-look="kindah"] nav.nav5 button.on::after{content:"";position:absolute;bottom:2px;width:4px;height:4px;border-radius:50%;background:#ff8a00}
+html[data-look="kindah"] .donut{background:conic-gradient(#ff8a00 calc(var(--p)*1%),#f3e7d3 0)}

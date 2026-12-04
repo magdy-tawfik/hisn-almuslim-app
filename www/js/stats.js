@@ -16,7 +16,7 @@
   function cu(){ try { if (!window.countUp) return; el.querySelectorAll('.cu').forEach(function(n){ var v = +n.getAttribute('data-n') || 0; if (!v) return; var c = new countUp.CountUp(n, v, { duration: 1.1, formattingFn: ar }); c.start(); }); } catch(e){} }
   function FR(){ return window.frappe || window['frappe-charts'] || null; }
   function chart(vals){ try { var h = document.getElementById('st-chart'); if (!h || !FR()) return; var v = vals.slice().reverse();
-    new (FR().Chart)(h, { type: 'line', height: 170, colors: ['#f6d98c'], lineOptions: { regionFill: 1, hideDots: 0, dotSize: 4 }, data: { labels: v.map(function(x){ return x[0]; }), datasets: [{ name: 'أذكار', values: v.map(function(x){ return x[1]; }) }] },
+    new (FR().Chart)(h, { type: 'line', height: 170, colors: [document.documentElement.getAttribute("data-look")==="kindah" ? "#f08a1c" : "#f6d98c"], lineOptions: { regionFill: 1, hideDots: 0, dotSize: 4 }, data: { labels: v.map(function(x){ return x[0]; }), datasets: [{ name: 'أذكار', values: v.map(function(x){ return x[1]; }) }] },
       axisOptions: { xIsSeries: true, yAxisMode: 'tick' }, tooltipOptions: { formatTooltipY: function(d){ return ar(d); } } }); } catch(e){} }
   function render(){
     load(); var W = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'], max = 1, bars = '';
