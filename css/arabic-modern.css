@@ -1,0 +1,104 @@
+/* «عربي حديث»: أخضر وذهبي، بطاقات بحدود ذهبية، زخرفة خفيفة، شريط سفلي أخضر. يُحمَّل بعد theme.css. */
+:root{
+  --bg:#f7f3e8; --card:#fffdf7; --card2:#faf5e6; --text:#14231b; --muted:#5d6b62;
+  --line:#e6d9b5; --gold:#c49a2e; --gold-line:#d6b25a; --green:#0d5a45; --green-soft:#12795c;
+  --green-bg:#e3f0e8; --gold-soft:#f8eed2;
+  --shadow-sm:0 2px 10px rgba(80,60,10,.08); --shadow:0 12px 28px rgba(60,50,10,.12);
+}
+html[data-theme="dark"]{
+  --bg:#09130f; --card:#10211a; --card2:#0d1c16; --text:#f1efe2; --muted:#a9bbb0;
+  --line:#3b3a22; --gold:#e0bc62; --gold-line:#a98a3a; --green:#8fd4ae; --green-soft:#4caf83;
+  --green-bg:#173528; --gold-soft:#3a2f14; --btn:#1d7a55;
+  --shadow-sm:0 4px 14px rgba(0,0,0,.4); --shadow:0 12px 30px rgba(0,0,0,.5);
+}
+body{background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M32 14l4 10 10-4-4 10 10 4-10 4 4 10-10-4-4 10-4-10-10 4 4-10-10-4 10-4-4-10 10 4z' fill='none' stroke='%23c49a2e' stroke-opacity='.10'/%3E%3C/svg%3E");color:var(--text)}
+html[data-theme="dark"] body{background-color:var(--bg)}
+
+/* بطاقات وقوائم: حد ذهبي */
+.card,.bigbtn,.listrow,.dhikr,.date-strip{background:var(--card);border:1.5px solid var(--gold-line);border-radius:18px;box-shadow:var(--shadow-sm)}
+.card h2,.card h3{color:var(--green)}
+.page-title{color:var(--green);display:flex;align-items:center;gap:10px}
+.page-title::after{display:none}
+.page-title::before{content:"";order:2;flex:1;height:1px;background:linear-gradient(90deg,var(--gold-line),transparent)}
+.listrow .num{background:linear-gradient(150deg,#0d5a45,#12795c);color:#f2d98a;border:1.5px solid var(--gold-line)}
+.bigbtn .menu-ic{background:var(--green-bg);color:var(--green);border:1px solid var(--gold-line)}
+input,select{background:var(--card2);border:1.5px solid var(--line);color:var(--text)}
+.rowbtns button,.iconbtn{background:var(--card);border:1.5px solid var(--gold-line);color:var(--green)}
+header .iconbtn{background:rgba(255,255,255,.13);border:1px solid rgba(232,201,119,.5);color:#fff}
+.muted,.meta{color:var(--muted)}
+.chev,.bigbtn .chev{color:var(--gold)}
+hr{border:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold-line),transparent)}
+
+/* الرأس: أخضر عميق وخط ذهبي */
+header{background:linear-gradient(158deg,#06281e 0%,#0d5a45 60%,#12795c 100%);border-bottom:2px solid #c49a2e}
+header h1{color:#f6e9bd}
+
+/* البلاطات: كلها بطاقات بحد ذهبي بدل الألوان المتعددة؛ الأيقونة خضراء */
+.tile,.tile-teal,.tile-navy,.tile-brown,.tile-mauve,.tile-emerald,.tile-gold,.tile-slate,
+.tile:not(.tile-teal):not(.tile-navy):not(.tile-brown):not(.tile-mauve):not(.tile-emerald):not(.tile-gold):not(.tile-slate){
+  background:var(--card);color:var(--text);border:1.5px solid var(--gold-line);border-radius:18px;
+  box-shadow:var(--shadow-sm);position:relative;overflow:hidden}
+.tile::before{display:block!important;content:"";position:absolute;inset-inline-end:-18px;top:-18px;width:70px;height:70px;border-radius:50%;
+  background:radial-gradient(circle,rgba(196,154,46,.14),transparent 70%)}
+.tile .tile-in{color:var(--green);font-weight:800}
+.tile .tile-sub{color:var(--muted)}
+.tile .ic{background:var(--green-bg);color:var(--green);border:1px solid var(--gold-line)}
+.tile::after{border-inline-start-color:var(--gold);border-block-end-color:var(--gold)}
+.tile-bar{background:rgba(196,154,46,.25)}.tile-bar i{background:var(--gold)}
+/* بلاطة الرئيسية الأولى (القرآن): بطاقة خضراء مميزة */
+#view-home>button.tile:first-of-type{background:linear-gradient(135deg,#06281e,#0d5a45 85%);border:1.5px solid #d6b25a}
+#view-home>button.tile:first-of-type .tile-in{color:#f6e9bd}
+#view-home>button.tile:first-of-type .tile-sub{color:rgba(255,255,255,.82)}
+#view-home>button.tile:first-of-type .ic{background:rgba(255,255,255,.14);color:#f2d98a;border-color:rgba(232,201,119,.5)}
+.countdown{color:var(--green)}
+
+/* الشريط السفلي: أخضر والتبويب النشط ذهبي */
+nav{background:linear-gradient(160deg,#06281e,#0d5a45);border:1.5px solid #c49a2e;border-radius:22px;box-shadow:0 12px 28px rgba(6,40,30,.4)}
+nav button{color:rgba(255,255,255,.72)}
+nav button.on{background:rgba(232,201,119,.16);color:#f2d98a;box-shadow:inset 0 0 0 1.2px rgba(232,201,119,.65)}
+
+/* الآيات: ظل خفيف للوضوح، وإطار ذهبي ناعم للآية المشغّلة */
+.ayah,.dhikr-text{color:var(--text)}
+.an{color:var(--gold)}
+html[data-theme="dark"] .ayah .ay.playing{background:rgba(224,188,98,.16);border-color:var(--gold)}
+.chip,.dhikr .count{background:var(--gold-soft);color:#7a5c10;border:1px solid var(--gold-line)}
+html[data-theme="dark"] .chip,html[data-theme="dark"] .dhikr .count{color:#f0d68c}
+button.bigbtn:active,.tile:active,.listrow:active{transform:scale(.985)}
+html[data-theme="dark"] .mp-toggle{background:#10211a}
+html[data-theme="dark"] .mp-toggle button{color:#8fd4ae}
+html[data-theme="dark"] .mp-toggle button.on{background:#12795c;color:#fff}
+.qplayer.card{background:linear-gradient(158deg,#06281e 0%,#0d5a45 58%,#14765a 100%);border:1.5px solid #d6b25a}
+.qplayer.card h2,.qplayer.card h3{color:#f6e9bd}
+/* وضع الليل الدافئ فوق الشكل الجديد */
+html[data-night="1"]{--bg:#15100a;--card:#211910;--card2:#1b150d;--text:#f2e0c0;--muted:#b9a27c;--line:#3b2d1b;--gold-line:#8a6a2c;--green:#e0b070;--green-bg:#2d2112;--gold:#e6b866;--gold-soft:#3a2b14}
+html[data-night="1"] nav{background:#1b150d;border-color:#8a6a2c}
+
+/* الدرج الجانبي */
+#hd-backdrop{position:fixed;inset:0;background:rgba(6,20,15,.5);opacity:0;pointer-events:none;transition:opacity .22s;z-index:90}
+#hd-backdrop.open{opacity:1;pointer-events:auto}
+#hd-drawer{position:fixed;top:0;bottom:0;right:0;width:min(86vw,330px);background:var(--bg);border-inline-start:2px solid var(--gold-line);z-index:100;transform:translateX(105%);transition:transform .25s ease;display:flex;flex-direction:column;box-shadow:-14px 0 40px rgba(0,0,0,.28);touch-action:pan-y}
+#hd-drawer.open{transform:none}
+.hd-head{display:flex;align-items:center;justify-content:space-between;padding:16px 16px 12px;background:linear-gradient(158deg,#06281e,#0d5a45);color:#f6e9bd;border-bottom:2px solid #c49a2e}
+.hd-head b{font-size:18px}
+.hd-x{background:rgba(255,255,255,.12);border:1px solid rgba(232,201,119,.5);color:#fff;width:36px;height:36px;border-radius:50%;font-size:16px}
+.hd-body{overflow-y:auto;padding:12px 12px 30px;flex:1}
+.hd-search{width:100%;text-align:right;padding:12px 14px;border:1.5px solid var(--gold-line);background:var(--card);color:var(--text);border-radius:14px;font:inherit;margin-bottom:6px}
+.hd-sec h4{margin:16px 4px 8px;font-size:13px;color:var(--gold);letter-spacing:.3px}
+#hd-drawer .tile{padding:10px 12px;margin:0 0 8px;border-radius:14px;gap:10px;min-height:0}
+#hd-drawer .tile .tile-in{font-size:14.5px}
+#hd-drawer .tile .tile-sub{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px;display:block}
+#hd-drawer .tile .ic{width:34px;height:34px;flex:none}
+#hd-drawer .tile-bar{display:none}
+.hd-row{display:flex;gap:8px;flex-wrap:wrap}.hd-row button{flex:1;padding:11px;border:1.5px solid var(--gold-line);background:var(--card);color:var(--green);border-radius:14px;font:inherit;font-weight:700}
+body.dr-lock{overflow:hidden}
+.hd-two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 12px}
+.hd-two .tile{margin:0}
+#menu-btn{margin-inline-end:0}
+header h1{white-space:nowrap;font-size:19px}
+header .iconbtn{width:38px;height:38px;min-width:38px}
+header{gap:8px}
+#view-home>button.tile,.hd-two .tile{padding:11px 14px}
+#view-home>button.tile{margin-bottom:9px}
+#view-home .tile-sub{font-size:10.5px}
+.date-strip{margin-bottom:12px}
+.hd-two .tile .tile-sub{display:none}

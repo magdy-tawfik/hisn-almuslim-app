@@ -57,7 +57,7 @@
       openSurah(a);
       setTimeout(function(){
         var el=document.querySelector('#reader-text .ay[data-i="'+i+'"]');
-        if(el){ el.scrollIntoView({block:'center'}); el.style.background='#fdf0c2'; setTimeout(function(){el.style.background=''},3000); }
+        if(el){ el.scrollIntoView({block:'center'}); el.classList.add('tf-on'); setTimeout(function(){el.classList.remove('tf-on')},3500); }
       },80);
     } else { openSection('ch'+a); }
   });
