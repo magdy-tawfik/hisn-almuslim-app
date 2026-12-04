@@ -14,7 +14,7 @@
     el.innerHTML = '<button class="iconbtn" onclick="showView(\'home\')">‹ رجوع</button>' +
       '<div class="card" style="text-align:center"><h2>عداد التسبيح</h2>' +
       '<p class="dhikr-text" style="margin:8px 0">' + DHIKR[st.d] + '</p>' +
-      '<button id="tasbih-tap" class="tapbtn" style="width:190px;height:190px;border-radius:50%;margin:10px auto;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:56px" onclick="tasbihTap()"><b id="tb-n" data-n="' + c + '" style="font-weight:inherit">' + ar(c) + '</b><span style="font-size:14px;opacity:.85">' + (tgt ? 'الهدف ' + ar(tgt) : 'بدون هدف') + '</span></button>' +
+      '<button id="tasbih-tap" class="tapbtn" style="width:190px;height:190px;border-radius:50%;margin:10px auto;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:56px" onclick="tasbihTap()"><b id="tb-n" data-n="' + c + '" style="font-weight:inherit">' + String(c) + '</b><span style="font-size:14px;opacity:.85">' + (tgt ? 'الهدف ' + ar(tgt) : 'بدون هدف') + '</span></button>' +
       (tgt ? '<div class="progress"><i style="width:' + pct + '%"></i></div>' : '') +
       '<div class="muted">إجمالي ما سبّحت: <span id="tb-tot">' + ar(st.tot) + '</span></div></div>' +
       '<div class="card"><div class="muted" style="margin-bottom:6px">اختر الذكر</div><div class="rowbtns" style="flex-wrap:wrap">' +
@@ -22,7 +22,7 @@
       '<div class="muted" style="margin:10px 0 6px">الهدف</div><div class="rowbtns">' +
       TARGETS.map(function(n){ return '<button' + (n === st.t ? ' style="outline:2px solid var(--gold-deep)"' : '') + ' onclick="tasbihTarget(' + n + ')">' + (n ? ar(n) : 'حر') + '</button>'; }).join('') + '</div>' +
       '<div class="rowbtns" style="margin-top:10px"><button onclick="tasbihVib()">الاهتزاز: ' + (st.v ? 'مفعّل' : 'متوقف') + '</button><button onclick="tasbihReset()">↺ تصفير هذا الذكر</button></div></div>';
-    try { if (window.countUp && prev !== null && c === prev + 1){ var n = document.getElementById('tb-n'); if (n) new countUp.CountUp(n, c, { startVal: prev, duration: .3, useEasing: false, formattingFn: ar }).start(); } } catch(e){}
+    try { if (window.countUp && prev !== null && c === prev + 1){ var n = document.getElementById('tb-n'); if (n) new countUp.CountUp(n, c, { startVal: prev, duration: .3, useEasing: false, formattingFn: String }).start(); } } catch(e){}
     prev = c;
   }
   window.tasbihOpen = function(){ load(); render(); showView('tasbih'); };

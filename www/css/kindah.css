@@ -141,3 +141,7 @@ html[data-look="kindah"] .qplayer,html[data-look="kindah"] .qplayer.card{backgro
 html[data-look="kindah"] .tile-bar i,html[data-look="kindah"] .progress i{background:linear-gradient(90deg,#ffb020,#ff8a00)}
 html[data-look="kindah"] .tile-bar,html[data-look="kindah"] .progress{background:#f3e7d3}
 html[data-look="kindah"] .ayah .ay.playing{background:#fff0d6;border:1.5px solid #ffb020}
+html[data-look="kindah"] header{padding-top:calc(env(safe-area-inset-top,0px) + 28px)!important}
+.donut-start{font-size:14px;font-weight:800;color:#ff8a00;display:block;text-align:center;line-height:1.4}
+html[data-look="kindah"] #tb-n{font-size:64px;line-height:1;color:#fff;font-weight:800}
+html[data-look="kindah"] .tapbtn small,html[data-look="kindah"] .tapbtn span{font-size:13px}
