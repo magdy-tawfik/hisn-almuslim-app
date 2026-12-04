@@ -88,3 +88,36 @@ html[data-look="kindah"] #view-home>#d1-home{display:block!important}
 .tj-btn{background:#fff0d9;color:#c2620a;border:1px solid #f6c98a;border-radius:999px;padding:5px 18px;font-family:Cairo,sans-serif;font-size:13px;font-weight:700;cursor:pointer}
 .tj-btn.on{background:linear-gradient(135deg,#f7a81c,#e8730a);color:#fff;border-color:#e8730a}
 .tj{font-weight:inherit}
+
+/* المشغل: شريط رفيع فوق التاب بار، ما يغطّي الآيات. الكامل يفتح بشيت. */
+#view-reader.active{padding-bottom:118px}
+#view-reader.active .qplayer{position:fixed;left:10px;right:10px;bottom:var(--qp-bot,72px);top:auto;z-index:60;padding:5px 10px 6px;border-radius:18px}
+#view-reader.active .qplayer .qp-play{width:36px;height:36px}
+#view-reader.active .qplayer .qp-play svg{width:16px;height:16px}
+#view-reader.active .qplayer .qp-line1{font-size:13px}
+#view-reader.active .qplayer .qp-progress-track{height:2px;margin-top:4px}
+#view-reader.active .qplayer .qp-status{display:none}
+#view-reader.active .qplayer .qp-btn{display:none}
+#view-reader.active .qplayer .qp-progress-track{position:static;height:3px;border-radius:3px;margin-top:6px}
+#view-reader.active .qplayer.qp-open{padding:12px 12px 10px;border-radius:24px}
+#view-reader.active .qplayer.qp-open .qp-btn{display:inline-flex}
+.qp-more{display:none;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.16);color:#fff;align-items:center;justify-content:center;padding:0;cursor:pointer;flex:0 0 auto}
+.qp-more svg{width:18px;height:18px;transition:transform .2s}
+#view-reader.active .qplayer .qp-more{display:inline-flex}
+#view-reader.active .qplayer.qp-open .qp-more svg{transform:rotate(180deg)}
+.qp-backdrop{display:none;position:fixed;inset:0;background:rgba(58,33,8,.34);z-index:55}
+.qp-backdrop.on{display:block}
+
+#view-reader.active .qp-dock{display:block;position:fixed;left:0;right:0;bottom:0;height:var(--qp-dock-h,130px);background:#fff8ec;z-index:5;pointer-events:none}
+.qp-dock{display:none}
+
+/* صف المشغل في وضع الشريط: سطر واحد، من غير لف */
+#view-reader.active .qplayer .qp-row{flex-wrap:nowrap!important;align-items:center;gap:10px}
+#view-reader.active .qplayer .qp-info{flex:1 1 auto;min-width:0}
+#view-reader.active .qplayer .qp-line1{display:flex;flex-wrap:nowrap;gap:8px;align-items:center;overflow:hidden;white-space:nowrap;margin:0}
+#view-reader.active .qplayer .qp-surah{font-size:14px;font-weight:800}
+#view-reader.active .qplayer .qp-progress-label{font-size:12px;opacity:.92}
+#view-reader.active .qplayer .qp-play{width:34px;height:34px;box-shadow:0 3px 10px rgba(0,0,0,.18)}
+#view-reader.active .qplayer .qp-play svg{width:15px;height:15px}
+#view-reader.active .qplayer .qp-more{width:30px;height:30px}
+#view-reader.active .qplayer .qp-more svg{width:15px;height:15px}
