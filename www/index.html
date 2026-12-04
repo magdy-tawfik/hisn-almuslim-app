@@ -562,6 +562,14 @@ nav button svg{width:24px;height:24px}
       <div class="rowbtns"><button onclick="useMyLocation()">📍 استخدام موقعي</button></div>
       <div class="muted" id="city-info" style="margin-top:8px">الموقع: القاهرة (30.0444، 31.2357) — المنطقة الزمنية UTC+2 — طريقة الحساب: الهيئة المصرية العامة للمساحة.</div>
     </div>
+    <div class="card" id="notif-card">
+      <h3 style="margin:0 0 6px">التنبيهات</h3>
+      <label class="notif-row"><input type="checkbox" id="nt-enabled" onchange="notifUiSave()"> <span>تفعيل التنبيهات</span></label>
+      <label class="notif-row"><input type="checkbox" id="nt-prayer" onchange="notifUiSave()"> <span>تنبيه عند دخول وقت كل صلاة</span></label>
+      <label class="notif-row"><input type="checkbox" id="nt-adhkar" onchange="notifUiSave()"> <span>تذكير أذكار الصباح (بعد الشروق بساعة) والمساء (بعد العصر بساعة)</span></label>
+      <div class="muted" id="nt-status" style="margin-top:6px"></div>
+      <div id="nt-preview"></div>
+    </div>
     <div class="card"><div class="muted" style="text-align:center" id="prayer-date">الجمعة، 4 ديسمبر 2026م — 24 جمادى الآخرة 1448هـ</div>
       <div class="countdown" id="prayer-countdown">المتبقي على صلاة الفجر: 01:59:01</div>
       <div id="prayer-list"><div class="prayer-row next"><span>الفجر ← القادمة</span><span class="t">5:04 ص</span></div><div class="prayer-row"><span>الشروق</span><span class="t">6:36 ص</span></div><div class="prayer-row"><span>الظهر</span><span class="t">11:45 ص</span></div><div class="prayer-row"><span>العصر</span><span class="t">2:36 م</span></div><div class="prayer-row"><span>المغرب</span><span class="t">4:55 م</span></div><div class="prayer-row"><span>العشاء</span><span class="t">6:17 م</span></div></div>
@@ -973,7 +981,7 @@ function showView(v){
   const el = document.getElementById('view-' + v);
   if (el) el.classList.add('active');
   document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.view === v));
-  if (v === 'prayer') renderPrayer();
+  if (v === 'prayer'){ renderPrayer(); if (window.notifUiRender) notifUiRender(); }
   if (v === 'quran') renderQuranIndex();
   if (v === 'calendar') renderCalendar();
   if (v === 'hisn') renderHisn();
@@ -1318,6 +1326,6 @@ renderQuranIndex();
 renderCalendar();
 setInterval(() => { if (document.getElementById('view-prayer').classList.contains('active') || document.getElementById('view-home').classList.contains('active')) renderPrayer(); }, 1000);
 </script>
-<script src="js/notifications.js"></script>
+<script src="js/notifications.js"></script><script src="js/notif-ui.js"></script>
 <link rel="stylesheet" href="css/fonts-base64.css"><link rel="stylesheet" href="css/motion.css"><link rel="stylesheet" href="css/theme.css"><script src="js/ui-refresh.js"></script></body>
 </html>
