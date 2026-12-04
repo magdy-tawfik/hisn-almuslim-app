@@ -335,33 +335,39 @@
     const ay=$('body').querySelector('.ayat'); if(!ay) return;
     const leaf=$('leaf');
     const cs=getComputedStyle(leaf);
-    const chromeH=document.querySelector('header.am').offsetHeight+(document.querySelector('nav.amtools')||{offsetHeight:0}).offsetHeight;
-    const hAvail=window.innerHeight-chromeH-118;
     const wAvail=leaf.clientWidth-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0);
     const lns=Array.prototype.slice.call(ay.querySelectorAll('.ln'));
-    const n=lns.length||15;
+    // في خطوط V1 رقم الآية مرسوم جوه الخط نفسه، فمنخفي أرقامنا النصية
+    ay.classList.add('v1');
     lns.forEach(function(el){ el.style.whiteSpace='nowrap'; el.style.lineHeight='1'; el.style.margin='0'; el.style.height=''; });
-    ay.style.lineHeight='1'; ay.style.overflow='visible';
-    function fits(sz){
-      for(let i=0;i<lns.length;i++) lns[i].style.fontSize=sz+'px';
+    ay.style.lineHeight='1'; ay.style.overflow='visible'; ay.style.paddingTop='0';
+    const REF=100;
+    lns.forEach(function(el){ el.style.fontSize=REF+'px'; });
+    ay.style.fontSize=REF+'px';
+    let maxW=1;
+    lns.forEach(function(el){
+      if(!el.textContent.trim()) return;
+      const prevDisp=el.style.display;
+      el.style.display='inline-block';
+      el.style.whiteSpace='nowrap';
+      const w=el.getBoundingClientRect().width;
+      el.style.display=prevDisp||'';
+      if(w>maxW) maxW=w;
+    });
+    // مقاس يخلي أطول سطر = عرض الشاشة بالظبط (بهامش أمان ٣٪)
+    let size=Math.max(10,Math.floor(REF*(wAvail/maxW)*0.90));
+    const apply=sz=>{
+      lns.forEach(function(el){ el.style.fontSize=sz+'px'; });
       ay.style.fontSize=sz+'px';
-      // يقيس العرض الفعلي لكل سطر
-      for(let i=0;i<lns.length;i++){
-        const el=lns[i];
-        if(!el.textContent.trim()) continue;
-        if(el.scrollWidth>wAvail+1) return false;
-      }
-      return ay.scrollHeight<=hAvail+1;
-    }
-    let lo=8, hi=64, best=8;
-    while(lo<=hi){
-      const mid=Math.floor((lo+hi)/2);
-      if(fits(mid)){ best=mid; lo=mid+1; } else { hi=mid-1; }
-    }
-    const lh=Math.max(best+2,Math.floor(hAvail/n));
-    for(let i=0;i<lns.length;i++){ lns[i].style.fontSize=best+'px'; lns[i].style.lineHeight=lh+'px'; lns[i].style.height=lh+'px'; }
-    ay.style.fontSize=best+'px'; ay.style.lineHeight=lh+'px'; ay.style.overflow='hidden';
-    window.__fit={mode:'perpage',size:best,lineH:lh,lines:n,wAvail:Math.round(wAvail),hAvail:Math.round(hAvail)};
+    };
+    apply(size);
+    const over=()=>{ for(let i=0;i<lns.length;i++){ if(lns[i].scrollWidth>lns[i].clientWidth+1) return true; } return false; };
+    let guard=0;
+    while(over() && size>10 && guard++<40){ size-=1; apply(size); }
+    const lh=Math.round(size*1.55);           // تباعد أسطر طباعي مقروء
+    lns.forEach(function(el){ el.style.fontSize=size+'px'; el.style.lineHeight=lh+'px'; el.style.height=lh+'px'; });
+    ay.style.fontSize=size+'px'; ay.style.lineHeight=lh+'px';
+    window.__fit={mode:'perpage',size:size,lineH:lh,lines:lns.length,maxW:Math.round(maxW),wAvail:Math.round(wAvail),pageH:Math.round(lh*lns.length)};
   }
 
   function applySize(ay, size){
@@ -781,5 +787,12 @@ html[data-bg=night] #player{background:#1f231f!important;border-color:#2c302b}
 #p-fill{background:var(--emerald)}
 </style>
 <style>#juz-chip{display:none!important}</style>
+<style>
+.ayat.v1 .an{display:none}
+html .leaf{padding-left:24px!important;padding-right:24px!important}
+html[data-scroll=v] body{overflow-y:auto;-webkit-overflow-scrolling:touch;scroll-snap-type:y mandatory}
+html[data-scroll=v] .leaf{scroll-snap-align:start;padding-bottom:150px!important}
+html[data-scroll=h] .leaf{padding-bottom:150px!important}
+</style>
 </body>
 </html>
