@@ -4,14 +4,14 @@ const { generateSW } = require('workbox-build');
 generateSW({
   globDirectory: 'www',
   globPatterns: ['**/*.{html,js,mjs,css,json,webmanifest,woff2,svg,png}'],
-  globIgnores: ['sw.js', 'workbox-*.js', '**/*.mp3', '**/*.map', 'data/tafsir/saadi/**', 'data/tafsir/ibnkathir/**'],
+  globIgnores: ['sw.js', 'workbox-*.js', '**/*.mp3', '**/*.map', 'data/tafsir/saadi/**', 'data/tafsir/ibnkathir/**', 'data/tajweed/**'],
   swDest: 'www/sw.js',
   maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
   skipWaiting: true,
   clientsClaim: true,
   cleanupOutdatedCaches: true,
   ignoreURLParametersMatching: [/^utm_/, /^fbclid$/],
-  runtimeCaching: [{ urlPattern: /\/data\/tafsir\/(saadi|ibnkathir)\//, handler: 'CacheFirst', options: { cacheName: 'tafsir-extra', cacheableResponse: { statuses: [200] } } }],
+  runtimeCaching: [{ urlPattern: /\/data\/tafsir\/(saadi|ibnkathir)\//, handler: 'CacheFirst', options: { cacheName: 'tafsir-extra', cacheableResponse: { statuses: [200] } } }, { urlPattern: /\/data\/tajweed\//, handler: 'CacheFirst', options: { cacheName: 'tajweed-extra', cacheableResponse: { statuses: [200] } } }],
   // صوت الأوفلاين: يُخدم من مخزن منفصل فقط لو نزّله المستخدم (لا precache للصوت)
   importScripts: ['js/offline-audio-config.js', 'js/audio-sw.js'],
 }).then(({ count, size, warnings }) => {

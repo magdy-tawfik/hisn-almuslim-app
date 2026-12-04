@@ -83,3 +83,8 @@ html[data-look="kindah"] #view-home>#d1-home{display:block!important}
 .c2-btn:active{transform:scale(.97)}
 .c2-body{margin-top:10px}
 .c2-body[hidden]{display:none}
+
+/* زر التجويد في القارئ */
+.tj-btn{background:#fff0d9;color:#c2620a;border:1px solid #f6c98a;border-radius:999px;padding:5px 18px;font-family:Cairo,sans-serif;font-size:13px;font-weight:700;cursor:pointer}
+.tj-btn.on{background:linear-gradient(135deg,#f7a81c,#e8730a);color:#fff;border-color:#e8730a}
+.tj{font-weight:inherit}
