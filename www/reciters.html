@@ -7,8 +7,10 @@
 <link rel="stylesheet" href="css/fonts-ui.css">
 <link rel="stylesheet" href="css/theme-mushaf.css">
 <style>
-html[data-bg=white]{--paper:#fff;--leaf-bg:#fff;--ink:#15211a;--muted:#6f7a72;--line:#e3e6e2}
-html[data-bg=night]{--paper:#101311;--leaf-bg:#191b19;--ink:#e9e3d2;--muted:#8f9389;--line:#2c302b}
+html[data-bg=white]{--paper:#fdfdfc;--leaf-bg:#fff;--ink:#15211a;--muted:#6f7a72;--line:#e3e6e2}
+html[data-bg=night]{--paper:#0e100f;--leaf-bg:#191b19;--ink:#e9e3d2;--muted:#8f9389;--line:#2c302b}
+html[data-bg=sepia]{--paper:#f1e7d0;--leaf-bg:#f7efdd;--ink:#33261a;--muted:#8a7355;--line:#e0d2b4}
+html[data-bg=gray]{--paper:#eceded;--leaf-bg:#f4f5f4;--ink:#1d2124;--muted:#6b7176;--line:#dcdfe0}
 html[data-bg=calm]{--paper:#f3f1e7;--leaf-bg:#faf8f0;--ink:#1d2620;--muted:#7a7566;--line:#e2ddca}
 html[data-bg=comfort]{--paper:#E8EFE3;--leaf-bg:#F2F6EE;--ink:#16221b;--muted:#6d7a6f;--line:#d3ddcf}
 html,body{background:var(--paper);color:var(--ink);margin:0}
@@ -70,7 +72,7 @@ body{font-family:'Readex Pro',system-ui,sans-serif;padding-bottom:90px}
   var NAMES=["الفاتحة","البقرة","آل عمران","النساء","المائدة","الأنعام","الأعراف","الأنفال","التوبة","يونس","هود","يوسف","الرعد","إبراهيم","الحجر","النحل","الإسراء","الكهف","مريم","طه","الأنبياء","الحج","المؤمنون","النور","الفرقان","الشعراء","النمل","القصص","العنكبوت","الروم","لقمان","السجدة","الأحزاب","سبأ","فاطر","يس","الصافات","ص","الزمر","غافر","فصلت","الشورى","الزخرف","الدخان","الجاثية","الأحقاف","محمد","الفتح","الحجرات","ق","الذاريات","الطور","النجم","القمر","الرحمن","الواقعة","الحديد","المجادلة","الحشر","الممتحنة","الصف","الجمعة","المنافقون","التغابن","الطلاق","التحريم","الملك","القلم","الحاقة","المعارج","نوح","الجن","المزمل","المدثر","القيامة","الإنسان","المرسلات","النبأ","النازعات","عبس","التكوير","الانفطار","المطففين","الانشقاق","البروج","الطارق","الأعلى","الغاشية","الفجر","البلد","الشمس","الليل","الضحى","الشرح","التين","العلق","القدر","البينة","الزلزلة","العاديات","القارعة","التكاثر","العصر","الهمزة","الفيل","قريش","الماعون","الكوثر","الكافرون","النصر","المسد","الإخلاص","الفلق","الناس"];
   var REC=window.RECITERS_JSON||[];
   var grid=document.getElementById('grid'), q=document.getElementById('q');
-  var bg='calm'; try{bg=localStorage.getItem('mushaf_bg')||'calm';}catch(e){}
+  var bg='white'; try{bg=localStorage.getItem('mushaf_bg')||'white';}catch(e){}
   document.documentElement.setAttribute('data-bg',bg);
 
   function initial(n){ n=(n||'').trim(); return n.charAt(0)||'ق'; }
