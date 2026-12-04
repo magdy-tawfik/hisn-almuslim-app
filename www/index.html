@@ -455,6 +455,7 @@ nav button svg{width:24px;height:24px}
       <button class="tile tile-emerald" onclick="location.href='qibla.html'"><span class="tile-in">اتجاه القبلة<span class="tile-sub">بوصلة وزاوية من موقعك</span></span></button>
       <button class="tile tile-teal" onclick="openGlobalSearch()"><span class="tile-in">بحث شامل<span class="tile-sub">في الآيات والأذكار — يتحمل الأخطاء الإملائية</span></span></button>
       <button class="tile tile-brown" onclick="showView('prayer')"><span class="tile-in">مواقيت الصلاة<span class="tile-sub">القاهرة — الهيئة المصرية</span></span></button>
+      <button class="tile tile-mauve" onclick="siraOpen()"><span class="tile-in">مواقف من السيرة<span class="tile-sub">لمحات من حياة النبي ﷺ</span></span></button>
       <button class="tile tile-navy" onclick="openDuas()"><span class="tile-in">الأدعية والتحصينات<span class="tile-sub">من حصن المسلم</span></span></button>
       <button class="tile tile-teal" onclick="openFriday()"><span class="tile-in">أوراد يوم الجمعة<span class="tile-sub">سورة الكهف والصلوات</span></span></button>
     </div>
@@ -1332,7 +1333,7 @@ renderQuranIndex();
 renderCalendar();
 setInterval(() => { if (document.getElementById('view-prayer').classList.contains('active') || document.getElementById('view-home').classList.contains('active')) renderPrayer(); }, 1000);
 </script>
-<script src="js/offline-audio-config.js"></script><script src="js/offline-audio.js"></script><script src="js/notifications.js"></script><script src="js/search.js"></script><script src="js/notif-ui.js"></script>
+<script src="js/offline-audio-config.js"></script><script src="js/offline-audio.js"></script><script src="js/sira-data.js"></script><script src="js/sira.js"></script><script src="js/notifications.js"></script><script src="js/search.js"></script><script src="js/notif-ui.js"></script>
 <link rel="stylesheet" href="css/fonts-base64.css"><link rel="stylesheet" href="css/motion.css"><link rel="stylesheet" href="css/theme.css"><script src="js/ui-refresh.js"></script><script>
 /* Service Worker (Workbox) لكاش الـapp shell في المتصفح فقط. الصوت لا يُكَش. */
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && !(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform())) {
