@@ -1,8 +1,15 @@
 node_modules/
-android/
-ios/
 .DS_Store
 *.apk
 *.aab
 *.keystore
 *.jks
+
+# أندرويد: مخرجات البناء فقط (مشروع android نفسه متتبَّع)
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.idea/
+android/capacitor-cordova-android-plugins/build/
+*.iml
