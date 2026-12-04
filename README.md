@@ -73,3 +73,11 @@ docs/PLAN.md                ما تم إنجازه وما تبقّى
 - **البناء:** `.github/workflows/android.yml` بيبني الـAPK على GitHub Actions عند كل push على `main`
   (Capacitor + Gradle، `assembleDebug`) وبينشره في Releases تحت الوسم `apk-latest`.
 
+## صفحة المصحف (معاينة أونلاين)
+
+`www/mushaf-preview.html` بتعرض 604 صفحة مصحف المدينة عبر مكتبة [mushaf.js](https://github.com/YouBar/mushaf-js) (MIT).
+
+- **محتاجة إنترنت:** بيانات الصفحات وخطوط QPC V2 بتتحمّل من `cdn.mushafjs.com` وقت التشغيل، ومش موجودة في الريبو
+  (خطوط QPC V2 ملك مجمع الملك فهد، وحجمها ~95 ميجا). باقي التطبيق أوفلاين بالكامل.
+- الصفحة مش مربوطة بالتنقل الأساسي في التطبيق؛ تتفتح من لينك مباشر:
+  https://magdy-tawfik.github.io/hisn-almuslim-app/www/mushaf-preview.html
