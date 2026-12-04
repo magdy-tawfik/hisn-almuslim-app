@@ -284,6 +284,11 @@
   async function loadLayout(){
     return await (await fetch('data/layout-1405.json')).json();
   }
+  let JUZMAP=null;
+  async function loadJuz(){
+    try{ JUZMAP=await (await fetch('data/page-juz.json')).json(); }catch(e){ JUZMAP=null; }
+    return JUZMAP;
+  }
 
   function buildPages(quran, index){
     const byPage=new Map();
@@ -320,9 +325,11 @@
     const lines=LAYOUT.pages[cur-1]||[];
     const pn=$('pagenum');
     pn.textContent=ar(cur);
-    const J=[1,22,42,62,82,102,121,142,162,182,201,222,242,262,282,302,322,342,362,382,402,422,442,462,482,502,522,542,562,582,602];
-    let juz=1; for(let i=0;i<J.length;i++) if(cur>=J[i]) juz=i+1;
-    const hizb=(juz-1)*2+(cur-J[juz-1]>=10?2:1);
+    let juz=1, hizb=1;
+    if(JUZMAP && JUZMAP[cur]){ juz=JUZMAP[cur][0]; hizb=JUZMAP[cur][1]; }
+    else { const J=[1,22,42,62,82,102,121,142,162,182,201,222,242,262,282,302,322,342,362,382,402,422,442,462,482,502,522,542,562,582,602];
+      for(let i=0;i<J.length;i++) if(cur>=J[i]) juz=i+1;
+      hizb=(juz-1)*2+(cur-J[juz-1]>=10?2:1); }
     $('juz-hizb').textContent='الجزء '+ar(juz)+' | حزب '+ar(hizb);
     const psn=pageSurah(cur), psName=NAMES[psn]||'';
     $('surah-badge').textContent='سُورَةُ '+psName.replace(/^سُورَةُ\s*/,'');
@@ -381,7 +388,11 @@
       if(w>maxW) maxW=w;
     });
     // مقاس يخلي أطول سطر = عرض الشاشة بالظبط (بهامش أمان ٣٪)
+    const scrollMode=new URLSearchParams(location.search).get('scroll')||(function(){try{return localStorage.getItem('mushaf_scroll')||'v'}catch(e){return 'v'}})();
+    const chromeH2=document.querySelector('header.am').offsetHeight+(document.querySelector('nav.amtools')||{offsetHeight:0}).offsetHeight;
+    const hFit=window.innerHeight-chromeH2-118;
     let size=Math.max(10,Math.floor(REF*(wAvail/maxW)*0.90));
+    if(scrollMode!=='v'){ size=Math.min(size, Math.max(10,Math.floor(hFit/ (lns.length*1.55)) )); }
     const apply=sz=>{
       lns.forEach(function(el){ el.style.fontSize=sz+'px'; });
       ay.style.fontSize=sz+'px';
@@ -638,7 +649,7 @@
 
   (async function init(){
     try{
-      const [quran,index,layout]=await Promise.all([loadQuran(),loadIndex(),loadLayout()]);
+      const [quran,index,layout]=await Promise.all([loadQuran(),loadIndex(),loadLayout(),loadJuz()]);
       quran.forEach(s=>{NAMES[s[0]]=s[1]; AYAHS[s[0]]=(s[3]&&s[3].length)||0;});
       LAYOUT=layout;
       window.__mushaf={page:()=>cur, go:p=>go(p), surah:()=>pageSurah(cur), name:n=>NAMES[n]||'', perpage:()=>PAGE_FONT};
@@ -773,7 +784,7 @@ footer.amf .circ:disabled{opacity:.3}
   var K_BG='mushaf_bg', K_MODE='mushaf_scroll';
   function get(k,d){try{return localStorage.getItem(k)||d}catch(e){return d}}
   function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
-  var bg=get(K_BG,'calm'), mode=get(K_MODE,'h');
+  var bg=get(K_BG,'calm'), mode=get(K_MODE,'v');
   function paint(){
     document.documentElement.setAttribute('data-bg',bg);
     document.documentElement.setAttribute('data-scroll',mode);
