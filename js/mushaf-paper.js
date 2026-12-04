@@ -23,14 +23,15 @@
     var view = document.getElementById('view-reader'), card = document.getElementById('reader-text').parentNode;
     var tg = document.createElement('div'); tg.className = 'mp-toggle'; tg.id = 'mp-toggle';
     tg.innerHTML = '<button data-m="paper">ورقي</button><button data-m="digital">رقمي</button>';
-    var tc = document.getElementById('reader-title').closest('.card'); tc.id = 'reader-title-card'; tc.parentNode.insertBefore(tg, tc.nextSibling);
+    var tc = document.getElementById('reader-title').closest('.card'); tc.id = 'reader-title-card';
+    var back = view.querySelector(':scope > button.iconbtn'); var bar = document.createElement('div'); bar.className = 'mp-bar'; back.parentNode.insertBefore(bar, back); bar.appendChild(back); bar.appendChild(tg);
     box = document.createElement('div'); box.id = 'mp-box'; box.className = 'card mp-box';
     box.innerHTML = '<div class="mp-vp" id="mp-vp"><div class="mp-stage" id="mp-stage"><div class="mp-pg" id="mp-pg"></div><svg class="mp-ov" id="mp-ov" viewBox="0 0 ' + W + ' ' + H + '"></svg></div><div class="mp-msg" id="mp-msg"></div></div>' +
       '<div class="mp-nav"><button id="mp-next" aria-label="الصفحة التالية">‹</button><span id="mp-num"></span><button id="mp-prev" aria-label="الصفحة السابقة">›</button></div>';
     card.parentNode.insertBefore(box, card);
     vp = box.querySelector('#mp-vp'); stage = box.querySelector('#mp-stage'); pgEl = box.querySelector('#mp-pg'); ovEl = box.querySelector('#mp-ov');
     var st = document.createElement('style');
-    st.textContent = '.mp-toggle{display:flex;gap:0;margin:10px 0;background:#e9efe9;border-radius:999px;padding:3px}.mp-toggle button{flex:1;border:0;background:none;padding:9px 0;border-radius:999px;font:inherit;font-weight:700;color:#0e5a49}.mp-toggle button.on{background:#0e7a63;color:#fff;box-shadow:0 2px 8px rgba(14,122,99,.35)}' +
+    st.textContent = '.mp-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 8px}.mp-bar .iconbtn{height:34px;min-width:0;font-size:13px}.mp-toggle{display:flex;gap:0;margin:0;background:#e9efe9;border-radius:999px;padding:2px;border:1px solid #d6b25a}.mp-toggle button{border:0;background:none;padding:4px 14px;border-radius:999px;font:inherit;font-size:12.5px;font-weight:700;color:#0e5a49;min-width:54px}.mp-toggle button.on{background:#0e7a63;color:#fff;box-shadow:0 2px 8px rgba(14,122,99,.35)}' +
       '[data-theme="dark"] .mp-toggle{background:#1d2a26}[data-theme="dark"] .mp-toggle button{color:#9ad7c5}' +
       '.mp-box{padding:6px;background:#fffdf6;border:1.5px solid #d9b45a}.mp-vp{position:relative;overflow:hidden;touch-action:pan-y;margin:0 auto;direction:ltr;user-select:none}.mp-stage{position:absolute;left:0;top:0;transform-origin:0 0}' +
       '.mp-pg,.mp-pg svg{width:100%;height:100%;display:block}.mp-ov{position:absolute;inset:0;width:100%;height:100%}.mp-ov polygon{fill:transparent;cursor:pointer}.mp-ov polygon.on{fill:rgba(14,122,99,.22);stroke:#d9b45a;stroke-width:.8}' +
@@ -65,7 +66,7 @@
   }
   function go(p){
     if (p < 1 || p > 604) return; page = p; sc = 1; tx = ty = 0; apply();
-    var my = ++loadSeq; document.getElementById('mp-num').textContent = 'صفحة ' + ar(p) + ' / ' + ar(604);
+    localStorage.setItem('mushaf_last_page', p); var my = ++loadSeq; document.getElementById('mp-num').textContent = 'صفحة ' + ar(p) + ' / ' + ar(604);
     var msg = document.getElementById('mp-msg'); msg.textContent = 'جارٍ تحميل الصفحة…';
     Promise.all([getRes(pad(p) + '.svg').then(function(r){ return r.text(); }), getRes(pad(p) + '.json').then(function(r){ return r.json(); })]).then(function(a){
       if (my !== loadSeq) return;
@@ -113,6 +114,7 @@
     vp.addEventListener('pointerup', up); vp.addEventListener('pointercancel', function(e){ delete ptrs[e.pointerId]; });
   }
   window.mushafOpenPage = function(p){ p = Math.max(1, Math.min(604, p || 1)); setMode('paper'); openSurah(MUSHAF_FIRST[p - 1][0]); fit(); go(p); };
+  window.quranHome = function(){ if (mode === 'paper') window.mushafOpenPage(+localStorage.getItem('mushaf_last_page') || 1); else showView('quran'); };
   var os = window.openSurah; window.openSurah = function(n){ var r = os.apply(this, arguments); if (box && mode === 'paper' && !pend){ fit(); go(pageOf(n, 1)); } return r; };
   window.addEventListener('resize', function(){ if (box && mode === 'paper') fit(); });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();

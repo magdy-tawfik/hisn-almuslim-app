@@ -102,3 +102,21 @@ header{gap:8px}
 #view-home .tile-sub{font-size:10.5px}
 .date-strip{margin-bottom:12px}
 .hd-two .tile .tile-sub{display:none}
+
+/* الرأس على ٣٦٠: العنوان والتاريخ يلتفّوا بدل ما يتقصّوا */
+header{padding:14px 12px 16px}
+.brand{min-width:0;flex:1 1 auto;gap:9px}
+.brand>div{min-width:0;flex:1 1 auto}
+.brand-mark{width:42px;height:42px;flex:none}
+header .sub{white-space:normal;overflow:visible;text-overflow:clip;font-size:10.5px;line-height:1.35;margin-top:2px}
+header h1{font-size:18px}
+header .iconbtn{flex:none}
+/* الرئيسية: ضغط بسيط عشان صف المواقيت/القبلة يبان */
+.date-strip .ds,.ds{padding:10px 10px 9px}
+.countdown{font-size:24px;padding:2px 0}
+main{padding-top:12px}
+#view-home{padding-bottom:24px}
+.hd-two .tile{display:flex;flex-direction:row-reverse;align-items:center;justify-content:space-between;min-height:0;height:auto;padding:10px 12px;gap:8px}
+.hd-two .tile .tile-in{font-size:14px;flex:1}
+.hd-two .tile .ic{width:32px;height:32px;margin:0}
+.hd-two{margin-bottom:8px}

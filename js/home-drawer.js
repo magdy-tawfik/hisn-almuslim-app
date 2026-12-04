@@ -13,11 +13,12 @@
     var home = document.getElementById('view-home'); if (!home || document.getElementById('hd-drawer')) return;
     var all = [].slice.call(home.querySelectorAll('button.tile'));
     var by = {}; all.forEach(function(b){ by[b.getAttribute('onclick')] = b; });
-    // المصحف الورقي
-    var mb = by["location.href='mushaf.html'"];
-    if (mb){ mb.setAttribute('onclick', 'mushafOpenPage(1)'); by['mushafOpenPage(1)'] = mb; delete by["location.href='mushaf.html'"];
-      var t = mb.querySelector('.tile-in'); if (t) t.innerHTML = 'المصحف الورقي<span class="tile-sub">٦٠٤ صفحة كما في المصحف المطبوع</span>'; }
-    var keep = ["showView('quran')", 'mushafOpenPage(1)', "showView('hisn')", "showView('prayer')", "location.href='qibla.html'"];
+    // بلاطة القرآن الكريم تفتح المصحف الورقي (أو آخر صفحة)؛ بلاطة المصحف القديمة تُحذف
+    var qb = by["showView('quran')"], mb = by["location.href='mushaf.html'"];
+    if (mb){ mb.remove(); delete by["location.href='mushaf.html'"]; }
+    if (qb){ qb.setAttribute('onclick', 'quranHome()'); by['quranHome()'] = qb; delete by["showView('quran')"];
+      var t = qb.querySelector('.tile-sub'); if (t) t.textContent = 'المصحف الورقي — ٦٠٤ صفحة، ويكمل من آخر صفحة'; }
+    var keep = ['quranHome()', "showView('hisn')", "showView('prayer')", "location.href='qibla.html'"];
     // شبكة صغيرة للمواقيت والقبلة
     var grid = document.createElement('div'); grid.className = 'tile-grid hd-two';
     var anchor = by["showView('hisn')"];
@@ -37,6 +38,7 @@
     var rest = all.filter(function(b){ var k = b.getAttribute('onclick'); return !used[k] && keep.indexOf(k) < 0 && k !== 'openGlobalSearch()'; });
     var gs = by['openGlobalSearch()']; if (gs) gs.style.display = 'none';
     if (rest.length){ var s2 = document.createElement('div'); s2.className = 'hd-sec'; s2.innerHTML = '<h4>أقسام أخرى</h4>'; rest.forEach(function(b){ s2.appendChild(b); }); body.appendChild(s2); }
+    var idx = document.createElement('div'); idx.className = 'hd-sec'; idx.innerHTML = '<h4>القرآن</h4><div class="hd-row"><button onclick="showView(\'quran\')">فهرس السور (٢٦٦٦ ← النص)</button></div>'.replace(' (٢٦٦٦ ← النص)', ''); body.insertBefore(idx, body.children[1]);
     var tools = document.createElement('div'); tools.className = 'hd-sec'; tools.innerHTML = '<h4>المظهر</h4><div class="hd-row"><button data-b="night-btn">🌙 وضع الليل الهادئ</button><button data-b="theme-btn">◐ فاتح / داكن</button></div>';
     body.appendChild(tools);
     document.body.appendChild(bd); document.body.appendChild(dr);
