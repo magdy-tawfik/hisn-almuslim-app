@@ -181,3 +181,5 @@ nav button.on{background:linear-gradient(135deg,#0a7d63,#0f9d8a)}
 .ayah,.dhikr-text,#reader-text{font-family:"Scheherazade New","IBM Plex Sans Arabic",serif;letter-spacing:0;word-spacing:0}
 .ayah{font-size:27px;line-height:2.2}
 .dhikr-text{font-size:25px;line-height:2.1}
+
+.ay.tf-on{background:rgba(14,122,99,.18);border-radius:6px}

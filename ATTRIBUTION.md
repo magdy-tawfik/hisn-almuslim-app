@@ -69,3 +69,5 @@ https://github.com/GoogleChrome/workbox/blob/v7/LICENSE. التوليد: `npm ru
 وسطور تحميلها في index.html وtools/build-sw.js يشيلها نهائيًا.
 
 - Scheherazade New وCairo (OFL، من google/fonts، subset بـpyftsubset): www/fonts. سجل داخلي فقط. جُرّب Amiri وAmiri Quran ولم يناسبا نص المصحف (علامات مزاحة).
+
+- الأدعية القرآنية (quranic_duaa): نص عثماني من Tanzil عبر api.alquran.cloud، المرجع في www/js/quranic-duas-data.js (حقل ref). سجل داخلي فقط.
