@@ -1,6 +1,8 @@
 name: APK نسخة release/all (Release منفصل)
 
 on:
+  push:
+    branches: [release/all]
   workflow_dispatch:
 
 permissions:
