@@ -456,6 +456,7 @@ nav button svg{width:24px;height:24px}
       <button class="tile tile-teal" onclick="openGlobalSearch()"><span class="tile-in">بحث شامل<span class="tile-sub">في الآيات والأذكار — يتحمل الأخطاء الإملائية</span></span></button>
       <button class="tile tile-brown" onclick="showView('prayer')"><span class="tile-in">مواقيت الصلاة<span class="tile-sub">القاهرة — الهيئة المصرية</span></span></button>
       <button class="tile tile-emerald" onclick="ruqyahOpen('menu')"><span class="tile-in">الرقية الشرعية<span class="tile-sub">من القرآن والسنة الصحيحة</span></span></button>
+      <button class="tile tile-mauve" onclick="tasbihOpen()"><span class="tile-in">عداد التسبيح<span class="tile-sub">عدّ محفوظ مع اهتزاز</span></span></button>
       <button class="tile tile-navy" onclick="openDuas()"><span class="tile-in">الأدعية والتحصينات<span class="tile-sub">من حصن المسلم</span></span></button>
       <button class="tile tile-teal" onclick="openFriday()"><span class="tile-in">أوراد يوم الجمعة<span class="tile-sub">سورة الكهف والصلوات</span></span></button>
     </div>
@@ -1336,6 +1337,7 @@ setInterval(() => { if (document.getElementById('view-prayer').classList.contain
 <script src="js/offline-audio-config.js"></script><script src="js/offline-audio.js"></script><script src="js/notifications.js"></script><script src="js/search.js"></script><script src="js/notif-ui.js"></script>
 <link rel="stylesheet" href="css/fonts-base64.css"><link rel="stylesheet" href="css/fonts.css"><link rel="stylesheet" href="css/motion.css"><link rel="stylesheet" href="css/theme.css"><script src="js/ui-refresh.js"></script><script>
 <script src="js/ruqyah.js"></script><script src="js/notifications.js"></script><script src="js/search.js"></script><script src="js/notif-ui.js"></script>
+<script src="js/offline-audio-config.js"></script><script src="js/offline-audio.js"></script><script src="js/tasbih.js"></script><script src="js/notifications.js"></script><script src="js/search.js"></script><script src="js/notif-ui.js"></script>
 <link rel="stylesheet" href="css/fonts-base64.css"><link rel="stylesheet" href="css/motion.css"><link rel="stylesheet" href="css/theme.css"><script src="js/ui-refresh.js"></script><script>
 /* Service Worker (Workbox) لكاش الـapp shell في المتصفح فقط. الصوت لا يُكَش. */
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && !(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform())) {
