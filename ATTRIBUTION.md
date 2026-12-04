@@ -67,3 +67,6 @@ https://github.com/GoogleChrome/workbox/blob/v7/LICENSE. التوليد: `npm ru
 (`offline-audio-ghamadi-v1`) ويمكنه مسحها. الإعداد كله في `www/js/offline-audio-config.js`:
 `enabled:false` يقفل الميزة، وحذف الملفات الثلاثة (config وoffline-audio.js وaudio-sw.js)
 وسطور تحميلها في index.html وtools/build-sw.js يشيلها نهائيًا.
+
+## أدعية المواقف
+١٤ دعاءً في js/duas-mawaqif-data.js، المرجع والدرجة في الحقل ref ولا يُعرضان. استُبعد الدعاء الذي عليه needs_review.
