@@ -53,10 +53,10 @@ jobs:
         with:
           tag_name: apk-release-all
           target_commitish: ${{ github.sha }}
-          name: حصن المسلم — نسخة 2.1 (release/all)
+          name: حصن المسلم — نسخة 2.2 (release/all)
           prerelease: true
           body: |
-            نسخة **debug** من فرع release/all (versionName 2.1، versionCode 12)، مبنية على GitHub Actions.
+            نسخة **debug** من فرع release/all (versionName 2.2، versionCode 13)، مبنية على GitHub Actions.
             موقّعة بمفتاح debug الافتراضي، ولا تُرفع على Google Play.
           files: android/app/build/outputs/apk/debug/app-debug.apk
         env:

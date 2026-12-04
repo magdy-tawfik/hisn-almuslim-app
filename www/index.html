@@ -813,15 +813,15 @@ function onCityChange(){
 }
 function applyCustomCoords(){
   const lat = parseFloat(document.getElementById('custom-lat').value), lon = parseFloat(document.getElementById('custom-lon').value);
-  if (isNaN(lat) || isNaN(lon) || lat < -90 || lat > 90 || lon < -180 || lon > 180){ alert('من فضلك أدخل خط عرض وخط طول صحيحين.'); return; }
+  if (isNaN(lat) || isNaN(lon) || lat < -90 || lat > 90 || lon < -180 || lon > 180){ toast('من فضلك أدخل خط عرض وخط طول صحيحين.'); return; }
   currentCity = {name:'إحداثيات يدوية', lat, lon, tz:'device'}; store.set('adhkar_city', currentCity); renderPrayer();
 }
 function useMyLocation(){
-  if (!navigator.geolocation){ alert('الموقع غير متاح على هذا الجهاز.'); return; }
+  if (!navigator.geolocation){ toast('الموقع غير متاح على هذا الجهاز.'); return; }
   navigator.geolocation.getCurrentPosition(pos => {
     currentCity = {name:'موقعي', lat:pos.coords.latitude, lon:pos.coords.longitude, tz:'device'};
     store.set('adhkar_city', currentCity); renderPrayer();
-  }, () => alert('تعذّر الحصول على موقعك. تأكد من تفعيل إذن الموقع.'), {timeout: 10000});
+  }, () => toast('تعذّر الحصول على موقعك. تأكد من تفعيل إذن الموقع.'), {timeout: 10000});
 }
 
 /* ---------- Quran audio (Minshawi, murattal, streaming) ---------- */
@@ -1346,7 +1346,7 @@ setInterval(() => { if (document.getElementById('view-prayer').classList.contain
 </script>
 <link rel="stylesheet" href="css/fonts-base64.css"><link rel="stylesheet" href="css/fonts.css"><link rel="stylesheet" href="css/motion.css"><link rel="stylesheet" href="css/theme.css"><link rel="stylesheet" href="css/night.css"><link rel="stylesheet" href="css/arabic-modern.css">
 <link rel="stylesheet" href="css/glass.css"><link rel="stylesheet" href="vendor/libs/frappe-charts.min.css"><script src="js/ui-refresh.js"></script>
-<script src="js/offline-audio-config.js"></script><script src="js/offline-audio.js"></script><script src="js/dexie.min.js"></script><script src="js/ts-fsrs.umd.js"></script><script src="vendor/libs/countUp.umd.js"></script><script src="vendor/libs/frappe-charts.umd.js"></script><script src="js/ruqyah.js"></script><script src="js/tasbih.js"></script><script src="js/wird.js"></script><script src="js/share-card.js"></script><script src="js/stats.js"></script><script src="js/asma-data.js"></script><script src="js/asma.js"></script><script src="js/duas-mawaqif-data.js"></script><script src="js/duas-mawaqif.js"></script><script src="js/hifz.js"></script><script src="js/sira-data.js"></script><script src="js/sira.js"></script><script src="js/situational.js"></script><script src="js/daily-verse.js"></script><script src="js/tafsir.js"></script><script src="js/night.js"></script><script src="js/quranic-duas-data.js"></script><script src="js/quranic-duas.js"></script><script src="js/after-prayer-data.js"></script><script src="js/after-prayer.js"></script><script src="js/mushaf-paper-index.js"></script><script src="js/mushaf-paper.js"></script><script src="js/home-drawer.js"></script><script src="js/notifications.js"></script><script src="js/search.js"></script><script src="js/notif-ui.js"></script>
+<script src="js/offline-audio-config.js"></script><script src="js/offline-audio.js"></script><script src="js/dexie.min.js"></script><script src="js/ts-fsrs.umd.js"></script><script src="vendor/libs/countUp.umd.js"></script><script src="vendor/libs/frappe-charts.umd.js"></script><script src="js/toast.js"></script><script src="js/ruqyah.js"></script><script src="js/tasbih.js"></script><script src="js/wird.js"></script><script src="js/share-card.js"></script><script src="js/stats.js"></script><script src="js/asma-data.js"></script><script src="js/asma.js"></script><script src="js/duas-mawaqif-data.js"></script><script src="js/duas-mawaqif.js"></script><script src="js/hifz.js"></script><script src="js/sira-data.js"></script><script src="js/sira.js"></script><script src="js/situational.js"></script><script src="js/daily-verse.js"></script><script src="js/tafsir.js"></script><script src="js/night.js"></script><script src="js/quranic-duas-data.js"></script><script src="js/quranic-duas.js"></script><script src="js/after-prayer-data.js"></script><script src="js/after-prayer.js"></script><script src="js/mushaf-paper-index.js"></script><script src="js/mushaf-paper.js"></script><script src="js/home-drawer.js"></script><script src="js/notifications.js"></script><script src="js/search.js"></script><script src="js/notif-ui.js"></script>
 <script>
 /* Service Worker (Workbox) لكاش الـapp shell في المتصفح فقط. الصوت لا يُكَش. */
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && !(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform())) {
