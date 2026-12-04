@@ -584,9 +584,9 @@ nav button svg{width:24px;height:24px}
     </div>
     <div class="card" id="notif-card">
       <h3 style="margin:0 0 6px">التنبيهات</h3>
-      <label class="notif-row"><input type="checkbox" id="nt-enabled" onchange="notifUiSave()"> <span>تفعيل التنبيهات</span></label>
-      <label class="notif-row"><input type="checkbox" id="nt-prayer" onchange="notifUiSave()"> <span>تنبيه عند دخول وقت كل صلاة</span></label>
-      <label class="notif-row"><input type="checkbox" id="nt-adhkar" onchange="notifUiSave()"> <span>تذكير أذكار الصباح (بعد الشروق بساعة) والمساء (بعد العصر بساعة)</span></label>
+      <label class="notif-row"><input type="checkbox" role="switch" id="nt-enabled" onchange="notifUiSave()"> <span>تفعيل التنبيهات</span></label>
+      <label class="notif-row"><input type="checkbox" role="switch" id="nt-prayer" onchange="notifUiSave()"> <span>تنبيه عند دخول وقت كل صلاة</span></label>
+      <label class="notif-row"><input type="checkbox" role="switch" id="nt-adhkar" onchange="notifUiSave()"> <span>تذكير أذكار الصباح (بعد الشروق بساعة) والمساء (بعد العصر بساعة)</span></label>
       <div class="muted" id="nt-status" style="margin-top:6px"></div>
       <div id="nt-preview"></div>
     </div>
