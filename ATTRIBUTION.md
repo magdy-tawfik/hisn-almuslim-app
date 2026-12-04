@@ -34,3 +34,10 @@
 
 الخوارزمية في `www/js/notifications.js` مبنية على المعادلات الفلكية القياسية
 المستخدمة في PrayTimes.org، بمعاملات الهيئة المصرية العامة للمساحة.
+
+## 6. اتجاه القبلة
+
+معادلة زاوية القبلة والمسافة في `www/vendor/qibla/qibla.js` منقولة من مكتبة
+**@acamarata/qibla** v1.3.0 (https://github.com/acamarata/qibla، commit
+94e12fe)، ترخيص MIT، حقوق Aric Camarata 2026. نص الترخيص في
+`www/vendor/qibla/LICENSE`. حُذف منها كود التتبع (telemetry).
