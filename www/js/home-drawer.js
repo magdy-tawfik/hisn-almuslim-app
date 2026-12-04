@@ -2,7 +2,7 @@
 (function(){
   var KEEP = ["showView('quran')", "location.href='mushaf.html'", "showView('hisn')", "showView('prayer')", "location.href='qibla.html'"];
   var GROUPS = [
-    ['الأذكار والعبادة', ["openSection('morning')", "openSection('evening')", "openSection('salawat')", 'afterPrayerOpen()', 'situOpen()', 'dailyVerseOpen()', 'openFriday()', 'wirdOpen()', 'tasbihOpen()']],
+    ['الأذكار والعبادة', ["openSection('morning')", "openSection('evening')", "openSection('salawat')", 'afterPrayerOpen()', 'situOpen()', 'dailyVerseOpen()', 'openFriday()', 'wirdOpen()', 'tasbihOpen()', 'comfortOpen()']],
     ['الأدعية', ['qduaOpen()', 'openDuas()', 'mawaqifOpen()', "ruqyahOpen('menu')"]],
     ['تعلّم وتابع', ['asmaOpen()', 'siraOpen()', 'hifzOpen()', "showView('dalail')", "showView('calendar')", 'statsOpen()']]
   ];
