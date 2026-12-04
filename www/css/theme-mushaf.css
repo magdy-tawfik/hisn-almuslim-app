@@ -5,10 +5,10 @@
 
 /* ---------- لوحة الورق ---------- */
 :root{
-  --emerald:#1d5c46; --emerald-dark:#123f31; --gold:#b8912f; --gold-soft:#e6cf9a;
-  --paper:#efe7d4; --ink:#241d12; --muted:#7a6c55; --line:#dccfae;
-  --leaf-bg:#fffdf6;
-  --paper-shadow:0 1px 2px rgba(60,45,20,.10), 0 14px 34px rgba(60,45,20,.16), 0 40px 60px -30px rgba(60,45,20,.22);
+  --emerald:#f08a1c; --emerald-dark:#e07a0a; --gold:#f5a623; --gold-soft:#ffe0b0;
+  --paper:#fff7e8; --ink:#3a2a16; --muted:#8a7a68; --line:#f3e3c8;
+  --leaf-bg:#fffdf7;
+  --paper-shadow:0 6px 20px rgba(236,122,26,.12), 0 18px 40px rgba(236,122,26,.10);
   --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.055'/%3E%3C/svg%3E");
   --corner:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='74' height='74' viewBox='0 0 74 74'%3E%3Cg fill='none' stroke='%23b8912f' stroke-width='1.15' stroke-linejoin='round' opacity='.8'%3E%3Cpath d='M19.00 6.50 L21.37 13.27 L27.84 10.16 L24.73 16.63 L31.50 19.00 L24.73 21.37 L27.84 27.84 L21.37 24.73 L19.00 31.50 L16.63 24.73 L10.16 27.84 L13.27 21.37 L6.50 19.00 L13.27 16.63 L10.16 10.16 L16.63 13.27 ZM3 68 V33 C3 16 16 3 33 3 h35M11 68 V35 C11 22 22 11 35 11 h33M30.00 24.80 L30.99 27.60 L33.68 26.32 L32.40 29.01 L35.20 30.00 L32.40 30.99 L33.68 33.68 L30.99 32.40 L30.00 35.20 L29.01 32.40 L26.32 33.68 L27.60 30.99 L24.80 30.00 L27.60 29.01 L26.32 26.32 L29.01 27.60 Z'/%3E%3C/g%3E%3C/svg%3E");
 }
@@ -218,3 +218,54 @@ footer button:disabled{opacity:.32;box-shadow:none}
 body.player-open{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 body.player-open main{padding-bottom:14px}
 body.player-open .leaf{min-height:calc(100dvh - 300px);padding-bottom:56px}
+
+/* ============================================================
+   لوك Kindah الأصفر — يغلب على الأخضر (2026-12)
+   كريمي + هيدر برتقالي متقوس + شرايط وأزرار برتقالية
+   ============================================================ */
+html,body{background:#fff7e8!important}
+header{background:linear-gradient(135deg,#ffb020,#ff8a00)!important;
+  border-radius:0 0 32px 32px!important;border-bottom:0!important;
+  box-shadow:0 8px 24px rgba(236,122,26,.30)!important;padding:12px 14px 14px!important}
+header button,header a{background:rgba(255,255,255,.22)!important;border:0!important;color:#fff!important}
+header h1,header *{color:#fff}
+#page-label{color:#fff!important}
+#juz-chip{color:#fff!important;border-color:rgba(255,255,255,.45)!important;background:rgba(255,255,255,.18)!important}
+main{padding:14px 12px 96px}
+.leaf{background:#fffdf7!important;border:1px solid #f6e8d0!important;border-radius:20px!important;
+  box-shadow:0 6px 20px rgba(236,122,26,.12)!important}
+.leaf::before{border-color:#f3e3c8!important}
+.leaf::after{background:linear-gradient(90deg,rgba(236,122,26,.06) 0,transparent 6%,transparent 94%,rgba(236,122,26,.04) 100%)!important}
+.surah-head{border-color:#f5a623!important;border-radius:14px!important;
+  background:linear-gradient(180deg,rgba(255,176,32,.16),rgba(255,176,32,.04)),#fffdf7!important;
+  box-shadow:inset 0 0 0 4px #fffdf7, inset 0 0 0 5px rgba(240,138,28,.35)!important}
+.surah-head::before,.surah-head::after{background:#f08a1c!important}
+.surah-head .name{color:#e07a0a!important}
+.ayat,.basmala{color:#3a2a16!important}
+.ayah .num{color:#f08a1c!important;border-color:#f5a623!important;background:#fff0d9!important}
+.ayah:active,.ayah.sel{background:rgba(240,138,28,.20)!important}
+.ayah.playing{background:rgba(240,138,28,.16)!important;border-radius:8px!important;
+  box-shadow:0 0 0 2px rgba(240,138,28,.30),0 2px 8px rgba(240,138,28,.14)!important}
+.pagenum{color:#8a7a68!important}
+.pagenum::before,.pagenum::after{background:linear-gradient(90deg,transparent,#f5a623,transparent)!important}
+footer{background:linear-gradient(0deg,#fff7e8 62%,transparent)!important}
+footer button{background:linear-gradient(135deg,#ffb020,#ff8a00)!important;border:0!important;
+  border-radius:20px!important;box-shadow:0 8px 20px rgba(236,122,26,.30)!important}
+#player{background:#fff!important;border:1px solid #f6e8d0!important;border-radius:999px!important;
+  box-shadow:0 6px 18px rgba(236,122,26,.20)!important}
+#p-play{background:linear-gradient(135deg,#ffb020,#ff8a00)!important;color:#fff!important;border:0!important}
+#p-bar{background:#f3e3c8!important}
+#p-bar i{background:linear-gradient(90deg,#ffb020,#ff8a00)!important}
+#p-rec{color:#f08a1c!important;border-bottom:1px dotted #f08a1c!important}
+#p-surah{color:#3a2a16!important}
+#p-time{color:#8a7a68!important}
+#p-retry{background:#fff0d9!important;color:#f08a1c!important;border-color:#fbd9a6!important}
+#ay-row{background:#fff!important;box-shadow:0 6px 18px rgba(236,122,26,.18)!important}
+#ay-lbl{color:#f08a1c!important}
+#ay-row button{background:#fff0d9!important;color:#3a2a16!important}
+#sheet .panel,#tafsir .tp,#rec-sheet .panel{background:#fffdf7!important;border-top-color:#f6e8d0!important}
+#sheet .panel h2,#tafsir h2,#rec-sheet .panel h2{color:#e07a0a!important}
+#rec-search{background:#fff!important;border-color:#f3e3c8!important;color:#3a2a16!important}
+.rec-row.on,.rec-row .rk{color:#f08a1c!important}
+.surah-row{border-bottom-color:#f3e3c8!important}
+.surah-row .n{border-color:#f5a623!important;color:#f08a1c!important}

@@ -2,6 +2,8 @@
 PKG=com.magdy.hisnalmuslim
 adb install -r android/app/build/outputs/apk/release/app-release.apk || exit 1
 adb logcat -c
+echo "net: $(adb shell ping -c 1 -W 3 8.8.8.8 2>&1 | tail -2 | tr '\n' ' ')"
+echo "dns: $(adb shell ping -c 1 -W 3 api.quran.com 2>&1 | tail -2 | tr '\n' ' ')"
 adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS 2>&1 | head -1
 adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1
 sleep 25
@@ -45,6 +47,7 @@ sleep 8; shot playing2
 adb shell input tap 133 573; sleep 20; shot playing3
 adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1; adb pull /sdcard/u.xml ui-last.xml >/dev/null 2>&1
 adb logcat -d > logcat.txt
+adb logcat -d -s chromium:* 2>/dev/null | tail -80 > console.txt
 echo "pid: $(adb shell pidof $PKG)"
 if grep -q "FATAL EXCEPTION" logcat.txt; then echo "FAIL: FATAL EXCEPTION"; grep -A12 "FATAL EXCEPTION" logcat.txt | head -40; exit 1; fi
 if [ -z "$(adb shell pidof $PKG)" ]; then echo "FAIL: التطبيق مش شغال"; exit 1; fi
