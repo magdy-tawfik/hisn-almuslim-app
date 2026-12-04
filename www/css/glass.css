@@ -87,3 +87,12 @@ html[data-night="1"] .mp-box{background:#241a0e!important;color:#f2e0c0}
 html[data-theme="dark"] #tf-sheet{background:#06241c!important}
 html[data-night="1"] #tf-sheet{background:#1a1209!important}
 .countdown,.date-strip .countdown{color:#f6d98c!important}
+.chart-container text,.chart-container .y.axis text,.chart-container .x.axis text{fill:rgba(255,255,255,.85)!important}
+.chart-container .chart-legend{display:none}
+.chart-container .axis line,.chart-container .dataset-units line,.chart-container line.dashed{stroke:rgba(255,255,255,.25)!important}
+.graph-svg-tip{background:#06281e!important;color:#fff!important;border:1px solid rgba(246,217,140,.5)}
+.graph-svg-tip:after{border-top-color:#06281e!important}
+.graph-svg-tip ul.data-point-list li,.graph-svg-tip strong{color:#fff!important}
+[style*="gold-deep"]{color:#f6d98c}
+#view-stats .card div[style*="font-size:30px"]{color:#f6d98c!important}
+header{-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}

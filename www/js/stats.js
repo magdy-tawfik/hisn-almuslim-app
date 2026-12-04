@@ -11,8 +11,12 @@
   function logSurah(n){ load(); var d = day(); if (d.s.indexOf(n) < 0){ d.s.push(n); save(); } }
   function sum(f){ var t = 0; Object.keys(st.days).forEach(function(k){ t += f(st.days[k]); }); return t; }
   function useStreak(){ var n = 0, i = st.days[key()] ? 0 : 1; while (st.days[key(ago(i))]){ n++; i++; } return n; }
-  function box(n, l){ return '<div style="flex:1;min-width:42%;text-align:center;padding:12px 6px"><div style="font-size:30px;font-weight:800;color:var(--gold-deep)">' + ar(n) + '</div><div class="muted">' + l + '</div></div>'; }
+  function box(n, l){ return '<div style="flex:1;min-width:42%;text-align:center;padding:12px 6px"><div style="font-size:30px;font-weight:800;color:var(--gold-deep)"><span class="cu" data-n="' + n + '">' + ar(n) + '</span></div><div class="muted">' + l + '</div></div>'; }
   function lsJSON(k){ try { return JSON.parse(localStorage.getItem(k)) || null; } catch(e){ return null; } }
+  function cu(){ try { if (!window.countUp) return; el.querySelectorAll('.cu').forEach(function(n){ var v = +n.getAttribute('data-n') || 0; if (!v) return; var c = new countUp.CountUp(n, v, { duration: 1.1, formattingFn: ar }); c.start(); }); } catch(e){} }
+  function chart(vals){ try { var h = document.getElementById('st-chart'); if (!h || !window.frappe) return; var v = vals.slice().reverse();
+    new frappe.Chart(h, { type: 'bar', height: 170, colors: ['#f6d98c'], data: { labels: v.map(function(x){ return x[0]; }), datasets: [{ name: 'أذكار', values: v.map(function(x){ return x[1]; }) }] },
+      barOptions: { spaceRatio: .45 }, axisOptions: { xIsSeries: true, yAxisMode: 'tick' }, tooltipOptions: { formatTooltipY: function(d){ return ar(d); } } }); } catch(e){} }
   function render(){
     load(); var W = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'], max = 1, bars = '';
     var vals = []; for (var i = 6; i >= 0; i--){ var d = st.days[key(ago(i))], v = d ? d.t : 0; vals.push([W[ago(i).getDay()], v]); if (v > max) max = v; }
@@ -24,7 +28,8 @@
     el.innerHTML = '<button class="iconbtn" onclick="showView(\'home\')">‹ رجوع</button>' +
       '<div class="card"><h2>إحصائياتي</h2><div class="muted">تُحسب على جهازك فقط</div><div style="display:flex;flex-wrap:wrap;margin-top:6px">' +
       box(day().t, 'ذكر اليوم') + box(sum(function(d){ return d.t; }), 'إجمالي الأذكار') + box(useStreak(), 'أيام متتالية بالتطبيق') + box(Object.keys(surahs).length, 'سورة فتحتها من ١١٤') + extra + '</div></div>' +
-      '<div class="card"><h2 style="font-size:17px">أذكار آخر ٧ أيام</h2><div style="display:flex;gap:4px;margin-top:8px">' + bars + '</div></div>';
+      '<div class="card"><h2 style="font-size:17px">أذكار آخر ٧ أيام</h2><div id="st-chart" style="direction:ltr;margin-top:6px">' + (window.frappe ? '' : '<div style="display:flex;gap:4px;margin-top:8px">' + bars + '</div>') + '</div></div>';
+    cu(); chart(vals);
   }
   window.statsOpen = function(){ render(); showView('stats'); };
   function wrapFn(name, f){ var o = window[name]; if (typeof o === 'function'){ var w = function(){ try { f.apply(null, arguments); } catch(e){} return o.apply(this, arguments); }; window[name] = w; try { (0, eval)(name + ' = window.' + name); } catch(e){} } }
