@@ -274,7 +274,7 @@
     return byPage;
   }
 
-  const PAGE_FONT = new URLSearchParams(location.search).get('font')!=='single';
+  const PAGE_FONT = new URLSearchParams(location.search).get('font')!=='single';  // V1 افتراضي؛ ?font=single للخط الواحد
   const loaded={};
   function pageFont(p){
     return 'QCF_P'+('00'+p).slice(-3);
