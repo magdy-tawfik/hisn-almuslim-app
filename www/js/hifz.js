@@ -1,6 +1,7 @@
 /* وضع الحفظ: اختر سورة ومدى آيات، وأخفِ نسبة من الكلمات، واضغط على المخفي لتراجع نفسك. التقدم محفوظ في IndexedDB عبر Dexie ويعمل دون إنترنت. */
 (function(){
-  var db = new Dexie('hisn-almuslim'); db.version(1).stores({ hifz: 'surah' });
+  var db = new Dexie('hisn-almuslim'); db.version(1).stores({ hifz: 'surah' }); db.version(2).stores({ hifz: 'surah', cards: '[surah+ayah], due' });
+  var F = window.FSRS, sched = F ? F.fsrs(F.generatorParameters({ enable_fuzz: true })) : null;
   var LEVELS = [0, 25, 50, 75, 100], el, cur = null;
   function ar(n){ return String(n).replace(/\d/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; }); }
   function sname(n){ return DATA.quran[n - 1][1]; }
@@ -18,7 +19,30 @@
     document.getElementById('hf-s').value = '112'; document.getElementById('hf-s').onchange = function(){ var n = DATA.quran[this.value - 1][3].length; document.getElementById('hf-a').value = 1; document.getElementById('hf-b').value = Math.min(3, n); };
     document.getElementById('hf-b').value = Math.min(3, DATA.quran[111][3].length);
   }
-  window.hifzOpen = function(){ db.hifz.toArray().then(function(r){ setup(r); showView('hifz'); }); };
+  function ensureCards(rows){
+    var ops = [];
+    rows.forEach(function(r){ if (!r.done) return; for (var a = r.from; a <= r.to; a++) (function(a){ ops.push(db.cards.get([r.surah, a]).then(function(c){ if (!c) return db.cards.put({ surah: r.surah, ayah: a, card: F.createEmptyCard(new Date()), due: new Date() }); })); })(a); });
+    return Promise.all(ops);
+  }
+  window.hifzOpen = function(){ db.hifz.toArray().then(function(r){ return (sched ? ensureCards(r) : Promise.resolve()).then(function(){ return db.cards.where('due').belowOrEqual(new Date()).count(); }).then(function(n){ setup(r); var b = document.createElement('div'); b.className = 'card'; b.innerHTML = '<button class="bigbtn" onclick="hifzReview()"><span class="menu-body"><b>راجع النهاردة</b><span class="muted">' + (n ? ar(n) + ' آية مستحقة للمراجعة' : 'مفيش مراجعة مستحقة دلوقتي') + '</span></span><span class="chev">‹</span></button>'; el.insertBefore(b, el.children[1]); showView('hifz'); }); }); };
+  var queue = [], qi = 0;
+  window.hifzReview = function(){ db.cards.where('due').belowOrEqual(new Date()).toArray().then(function(c){ queue = c.sort(function(a, b){ return a.due - b.due; }); qi = 0; reviewStep(); showView('hifz'); }); };
+  function reviewStep(){
+    if (qi >= queue.length){ el.innerHTML = '<button class="iconbtn" onclick="hifzOpen()">‹ رجوع</button><div class="card"><h2>' + (queue.length ? 'خلصت مراجعة النهاردة ✓' : 'مفيش مراجعة مستحقة دلوقتي') + '</h2><div class="muted">' + (queue.length ? 'راجعت ' + ar(queue.length) + ' آية، ربنا يتقبل' : 'ارجع بعد ما تحفظ آيات جديدة أو بعد موعد المراجعة') + '</div></div>'; return; }
+    var c = queue[qi], t = DATA.quran[c.surah - 1][3][c.ayah - 1], si = 0;
+    var txt = t.split(/\s+/).map(function(w){ si++; return hidden(si, w.length, 75) ? '<span class="hw" onclick="this.classList.toggle(\'rev\')">' + w + '</span>' : w; }).join(' ');
+    var iv = sched.repeat(c.card, new Date());
+    function lab(rt){ var d = (iv[rt].card.due - Date.now()) / 864e5; if (d < 1) return 'النهاردة'; var n = Math.round(d); return 'بعد ' + (n === 1 ? 'يوم' : n === 2 ? 'يومين' : n <= 10 ? ar(n) + ' أيام' : ar(n) + ' يوم'); }
+    el.innerHTML = '<button class="iconbtn" onclick="hifzOpen()">‹ رجوع</button>' +
+      '<div class="card"><h2>' + sname(c.surah) + ' — آية ' + ar(c.ayah) + '</h2><div class="muted">' + ar(qi + 1) + ' من ' + ar(queue.length) + '</div><div class="progress"><i style="width:' + (qi / queue.length * 100) + '%"></i></div></div>' +
+      '<div class="card"><p class="ayah">' + txt + ' <span style="color:var(--gold-deep)">﴿' + ar(c.ayah) + '﴾</span></p><div class="muted">اتذكّر الآية، واضغط على الكلمة المخفية لتراها، وبعدين قيّم نفسك</div></div>' +
+      '<div class="rowbtns"><button onclick="hifzGrade(1)">نسيتها<br><small>' + lab(F.Rating.Again) + '</small></button><button onclick="hifzGrade(2)">صعبة<br><small>' + lab(F.Rating.Hard) + '</small></button><button onclick="hifzGrade(3)">سهلة<br><small>' + lab(F.Rating.Easy) + '</small></button></div>';
+  }
+  window.hifzGrade = function(g){
+    var c = queue[qi], rating = g === 1 ? F.Rating.Again : g === 2 ? F.Rating.Hard : F.Rating.Easy;
+    var res = sched.next(c.card, new Date(), rating);
+    db.cards.put({ surah: c.surah, ayah: c.ayah, card: res.card, due: res.card.due, last: { grade: g, at: new Date() } }).then(function(){ if (rating === F.Rating.Again) queue.push({ surah: c.surah, ayah: c.ayah, card: res.card, due: res.card.due }); qi++; reviewStep(); });
+  };
   window.hifzGo = function(){
     var s = +document.getElementById('hf-s').value, n = DATA.quran[s - 1][3].length;
     var a = Math.max(1, Math.min(n, +document.getElementById('hf-a').value || 1)), b = Math.max(a, Math.min(n, +document.getElementById('hf-b').value || a));
@@ -39,7 +63,7 @@
   function persist(){ return db.hifz.put({ surah: cur.surah, from: cur.from, to: cur.to, level: cur.level, done: !!cur.done, updated: Date.now() }); }
   window.hifzStart = function(s, a, b, lv){ cur = { surah: s, from: a, to: b, level: lv || 0 }; practice(); showView('hifz'); persist(); };
   window.hifzLevel = function(d){ cur.level = Math.max(0, Math.min(LEVELS.length - 1, cur.level + d)); cur.done = false; practice(); persist(); };
-  window.hifzDone = function(){ cur.level = LEVELS.length - 1; cur.done = true; persist().then(hifzOpen); };
+  window.hifzDone = function(){ cur.level = LEVELS.length - 1; cur.done = true; persist().then(function(){ return db.hifz.toArray(); }).then(function(r){ return sched ? ensureCards(r) : 0; }).then(hifzOpen); };
   function mk(){ el = document.createElement('section'); el.className = 'view'; el.id = 'view-hifz'; document.getElementById('view-home').parentNode.appendChild(el); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mk); else mk();
 })();

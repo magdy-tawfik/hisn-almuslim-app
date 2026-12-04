@@ -1333,7 +1333,7 @@ renderQuranIndex();
 renderCalendar();
 setInterval(() => { if (document.getElementById('view-prayer').classList.contains('active') || document.getElementById('view-home').classList.contains('active')) renderPrayer(); }, 1000);
 </script>
-<script src="js/offline-audio-config.js"></script><script src="js/offline-audio.js"></script><script src="js/dexie.min.js"></script><script src="js/hifz.js"></script><script src="js/notifications.js"></script><script src="js/search.js"></script><script src="js/notif-ui.js"></script>
+<script src="js/offline-audio-config.js"></script><script src="js/offline-audio.js"></script><script src="js/dexie.min.js"></script><script src="js/ts-fsrs.umd.js"></script><script src="js/hifz.js"></script><script src="js/notifications.js"></script><script src="js/search.js"></script><script src="js/notif-ui.js"></script>
 <link rel="stylesheet" href="css/fonts-base64.css"><link rel="stylesheet" href="css/motion.css"><link rel="stylesheet" href="css/theme.css"><script src="js/ui-refresh.js"></script><script>
 /* Service Worker (Workbox) لكاش الـapp shell في المتصفح فقط. الصوت لا يُكَش. */
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && !(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform())) {
