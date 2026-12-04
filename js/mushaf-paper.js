@@ -26,7 +26,7 @@
     var tc = document.getElementById('reader-title').closest('.card'); tc.id = 'reader-title-card';
     var back = view.querySelector(':scope > button.iconbtn'); var bar = document.createElement('div'); bar.className = 'mp-bar'; back.parentNode.insertBefore(bar, back); bar.appendChild(back); bar.appendChild(tg);
     box = document.createElement('div'); box.id = 'mp-box'; box.className = 'card mp-box';
-    box.innerHTML = '<div class="mp-vp" id="mp-vp"><div class="mp-stage" id="mp-stage"><div class="mp-pg" id="mp-pg"></div><svg class="mp-ov" id="mp-ov" viewBox="0 0 ' + W + ' ' + H + '"></svg></div><div class="mp-msg" id="mp-msg"></div></div>' +
+    box.innerHTML = '<div class="mp-vp" id="mp-vp"><div class="mp-stage" id="mp-stage"><svg class="mp-bg" id="mp-bg" viewBox="0 0 345 550"></svg><div class="mp-pg" id="mp-pg"></div><svg class="mp-ov" id="mp-ov" viewBox="0 0 ' + W + ' ' + H + '"></svg></div><div class="mp-msg" id="mp-msg"></div></div>' +
       '<div class="mp-nav"><button id="mp-next" aria-label="الصفحة التالية">‹</button><span id="mp-num"></span><button id="mp-prev" aria-label="الصفحة السابقة">›</button></div>';
     card.parentNode.insertBefore(box, card);
     vp = box.querySelector('#mp-vp'); stage = box.querySelector('#mp-stage'); pgEl = box.querySelector('#mp-pg'); ovEl = box.querySelector('#mp-ov');
@@ -34,7 +34,7 @@
     st.textContent = '.mp-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 8px}.mp-bar .iconbtn{height:34px;min-width:0;font-size:13px}.mp-toggle{display:flex;gap:0;margin:0;background:#e9efe9;border-radius:999px;padding:2px;border:1px solid #d6b25a}.mp-toggle button{border:0;background:none;padding:4px 14px;border-radius:999px;font:inherit;font-size:12.5px;font-weight:700;color:#0e5a49;min-width:54px}.mp-toggle button.on{background:#0e7a63;color:#fff;box-shadow:0 2px 8px rgba(14,122,99,.35)}' +
       '[data-theme="dark"] .mp-toggle{background:#1d2a26}[data-theme="dark"] .mp-toggle button{color:#9ad7c5}' +
       '.mp-box{padding:6px;background:#fffdf6;border:1.5px solid #d9b45a}.mp-vp{position:relative;overflow:hidden;touch-action:pan-y;margin:0 auto;direction:ltr;user-select:none}.mp-stage{position:absolute;left:0;top:0;transform-origin:0 0}' +
-      '.mp-pg,.mp-pg svg{width:100%;height:100%;display:block}.mp-ov{position:absolute;inset:0;width:100%;height:100%}.mp-ov polygon{fill:transparent;cursor:pointer}.mp-ov polygon.on{fill:rgba(14,122,99,.22);stroke:#d9b45a;stroke-width:.8}' +
+      '.mp-pg,.mp-pg svg{width:100%;height:100%;display:block}.mp-ov,.mp-bg{position:absolute;inset:0;width:100%;height:100%}.mp-bg{pointer-events:none}.mp-ov polygon{fill:transparent;cursor:pointer}.mp-ov polygon.on{fill:rgba(14,122,99,.22);stroke:#d9b45a;stroke-width:.8}' +
       '.mp-msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#789;font-size:14px;text-align:center;padding:20px;pointer-events:none}' +
       '.mp-nav{display:flex;justify-content:space-between;align-items:center;padding:8px 4px 2px;direction:ltr}.mp-nav button{width:44px;height:38px;border:1.5px solid #d9b45a;background:#fff;border-radius:12px;font-size:20px;color:#0e5a49}#mp-num{font-weight:700;color:#0e5a49}' +
       '[data-theme="dark"] .mp-box{background:#141c19;border-color:#8a6f2a}[data-theme="dark"] .mp-pg{filter:invert(1) hue-rotate(180deg)}[data-theme="dark"] .mp-nav button{background:#1d2a26;color:#9ad7c5}[data-theme="dark"] #mp-num{color:#9ad7c5}' +
@@ -73,10 +73,31 @@
       pgEl.innerHTML = a[0]; polys = a[1]; msg.textContent = '';
       var sv = pgEl.querySelector('svg'); if (sv && sv.getAttribute('viewBox')) ovEl.setAttribute('viewBox', sv.getAttribute('viewBox'));
       ovEl.innerHTML = polys.map(function(o, i){ return '<polygon data-s="' + o.surahNumber + '" data-a="' + o.ayahNumber + '" points="' + o.polygon + '"></polygon>'; }).join('');
+      decorate();
       sync();
       [p + 1, p - 1].forEach(function(q){ if (q > 0 && q < 605) { getRes(pad(q) + '.svg').catch(function(){}); getRes(pad(q) + '.json').catch(function(){}); } });
       if (pend){ var t = pend; pend = null; tap(t[0], t[1]); }
     }).catch(function(){ if (my === loadSeq) msg.textContent = 'الصفحة دي محتاجة إنترنت أول مرة، وبعدها تفتح بدون نت.'; });
+  }
+  function decorate(){
+    var bg = document.getElementById('mp-bg'), sv = pgEl.querySelector('svg'); bg.innerHTML = '';
+    if (!sv) return; var vb = (sv.getAttribute('viewBox') || '0 0 345 550').split(/\s+/).map(Number); bg.setAttribute('viewBox', vb.join(' '));
+    if (vb[1] > -10) return; /* الصفحات القصيرة (١ و٢): إطار وشريط اسم السورة */
+    try {
+      var g = sv.querySelector('#content > g'), m = (sv.querySelector('g[transform^="matrix"]').getAttribute('transform').match(/-?[\d.]+/g) || []).map(Number);
+      var tr = (g.getAttribute('transform').match(/-?[\d.]+/g) || [0, 0]).map(Number), bb = g.getBBox();
+      var cx = m[0] * (tr[0] + bb.x + bb.width / 2) + m[4], cy = m[3] * (tr[1] + bb.y + bb.height / 2) + m[5];
+      var xs = [], ys = []; polys.forEach(function(o){ var n = (o.polygon.match(/-?\d+\.?\d*/g) || []).map(Number); for (var i = 0; i + 1 < n.length; i += 2){ xs.push(n[i]); ys.push(n[i + 1]); } });
+      var x0 = Math.min.apply(null, xs) - 10, x1 = Math.max.apply(null, xs) + 10, y0 = cy - 30, y1 = Math.max.apply(null, ys) + 16;
+      var gold = '#c49a2e', h = '';
+      h += '<rect x="' + x0 + '" y="' + y0 + '" width="' + (x1 - x0) + '" height="' + (y1 - y0) + '" rx="6" fill="none" stroke="' + gold + '" stroke-width="1.6"/>';
+      h += '<rect x="' + (x0 + 3) + '" y="' + (y0 + 3) + '" width="' + (x1 - x0 - 6) + '" height="' + (y1 - y0 - 6) + '" rx="4" fill="none" stroke="' + gold + '" stroke-width=".6"/>';
+      var bw = Math.min(x1 - x0 - 24, 150), bx = cx - bw / 2;
+      h += '<rect x="' + bx + '" y="' + (cy - 14) + '" width="' + bw + '" height="28" rx="9" fill="rgba(13,90,69,.10)" stroke="' + gold + '" stroke-width="1.2"/>';
+      h += '<rect x="' + (bx + 3) + '" y="' + (cy - 11) + '" width="' + (bw - 6) + '" height="22" rx="7" fill="none" stroke="' + gold + '" stroke-width=".5"/>';
+      [bx - 6, bx + bw + 6].forEach(function(x){ h += '<path d="M' + x + ' ' + (cy - 7) + 'l7 7l-7 7l-7 -7z" fill="' + gold + '" opacity=".85"/>'; });
+      bg.innerHTML = h;
+    } catch (e) {}
   }
   function activeAyahs(){
     var set = {};
