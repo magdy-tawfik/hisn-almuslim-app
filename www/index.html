@@ -434,7 +434,7 @@ nav button svg{width:24px;height:24px}
     <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c2.6 2.1 4.2 4 4.2 6.2H7.8C7.8 7 9.4 5.1 12 3z"></path><path d="M4.5 21v-7.5a7.5 7.5 0 0 1 15 0V21"></path><path d="M12 13.5V21M2.5 21h19"></path></svg></span>
     <div><h1>حصن المسلم</h1><div class="sub" id="today-line">الجمعة، 4 ديسمبر 2026م | 24 جمادى الآخرة 1448هـ</div></div>
   </div>
-  <button class="iconbtn" id="theme-btn" title="تبديل المظهر">🌙</button>
+  <span style="display:flex;gap:8px"><button class="iconbtn" id="night-btn" title="وضع الليل الهادئ">🕯️</button><button class="iconbtn" id="theme-btn" title="تبديل المظهر">🌙</button></span>
 </header>
 <main>
   <!-- HOME -->
@@ -1341,6 +1341,8 @@ setInterval(() => { if (document.getElementById('view-prayer').classList.contain
 <script src="js/offline-audio-config.js"></script><script src="js/offline-audio.js"></script><script src="js/tasbih.js"></script><script src="js/notifications.js"></script><script src="js/search.js"></script><script src="js/notif-ui.js"></script>
 <script src="js/offline-audio-config.js"></script><script src="js/offline-audio.js"></script><script src="js/wird.js"></script><script src="js/notifications.js"></script><script src="js/search.js"></script><script src="js/notif-ui.js"></script>
 <link rel="stylesheet" href="css/fonts-base64.css"><link rel="stylesheet" href="css/motion.css"><link rel="stylesheet" href="css/theme.css"><script src="js/ui-refresh.js"></script><script>
+<script src="js/offline-audio-config.js"></script><script src="js/offline-audio.js"></script><script src="js/night.js"></script><script src="js/notifications.js"></script><script src="js/search.js"></script><script src="js/notif-ui.js"></script>
+<link rel="stylesheet" href="css/fonts-base64.css"><link rel="stylesheet" href="css/motion.css"><link rel="stylesheet" href="css/theme.css"><link rel="stylesheet" href="css/night.css"><script src="js/ui-refresh.js"></script><script>
 /* Service Worker (Workbox) لكاش الـapp shell في المتصفح فقط. الصوت لا يُكَش. */
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && !(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform())) {
   window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
