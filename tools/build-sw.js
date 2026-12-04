@@ -4,7 +4,7 @@ const { generateSW } = require('workbox-build');
 generateSW({
   globDirectory: 'www',
   globPatterns: ['**/*.{html,js,mjs,css,json,webmanifest,woff2,svg,png}'],
-  globIgnores: ['sw.js', 'workbox-*.js', '**/*.mp3', '**/*.map', 'data/tafsir/saadi/**', 'data/tafsir/ibnkathir/**'],
+  globIgnores: ['sw.js', 'workbox-*.js', '**/*.mp3', '**/*.map', 'fonts/qpc-v1/**', 'data/tafsir/saadi/**', 'data/tafsir/ibnkathir/**'],
   swDest: 'www/sw.js',
   maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
   skipWaiting: true,

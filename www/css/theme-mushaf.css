@@ -1,0 +1,220 @@
+/* ============================================================
+   المصحف — شكل ورقي (theme-mushaf.css)
+   ستايل فقط: مفيش أي تغيير في التصفح أو النص أو خط أميري قرآن
+   ============================================================ */
+
+/* ---------- لوحة الورق ---------- */
+:root{
+  --emerald:#1d5c46; --emerald-dark:#123f31; --gold:#b8912f; --gold-soft:#e6cf9a;
+  --paper:#efe7d4; --ink:#241d12; --muted:#7a6c55; --line:#dccfae;
+  --leaf-bg:#fffdf6;
+  --paper-shadow:0 1px 2px rgba(60,45,20,.10), 0 14px 34px rgba(60,45,20,.16), 0 40px 60px -30px rgba(60,45,20,.22);
+  --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.055'/%3E%3C/svg%3E");
+  --corner:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='74' height='74' viewBox='0 0 74 74'%3E%3Cg fill='none' stroke='%23b8912f' stroke-width='1.15' stroke-linejoin='round' opacity='.8'%3E%3Cpath d='M19.00 6.50 L21.37 13.27 L27.84 10.16 L24.73 16.63 L31.50 19.00 L24.73 21.37 L27.84 27.84 L21.37 24.73 L19.00 31.50 L16.63 24.73 L10.16 27.84 L13.27 21.37 L6.50 19.00 L13.27 16.63 L10.16 10.16 L16.63 13.27 ZM3 68 V33 C3 16 16 3 33 3 h35M11 68 V35 C11 22 22 11 35 11 h33M30.00 24.80 L30.99 27.60 L33.68 26.32 L32.40 29.01 L35.20 30.00 L32.40 30.99 L33.68 33.68 L30.99 32.40 L30.00 35.20 L29.01 32.40 L26.32 33.68 L27.60 30.99 L24.80 30.00 L27.60 29.01 L26.32 26.32 L29.01 27.60 Z'/%3E%3C/g%3E%3C/svg%3E");
+}
+[data-theme="dark"]{
+  --emerald:#2a7a5e; --emerald-dark:#123a2c; --gold:#c9a95f; --gold-soft:#6b5a33;
+  --paper:#15140f; --ink:#efe7d0; --muted:#a4977e; --line:#3a3527;
+  --leaf-bg:#1e1c15;
+  --paper-shadow:0 1px 2px rgba(0,0,0,.5), 0 16px 38px rgba(0,0,0,.55);
+}
+
+/* ---------- الأرضية: ورق + تكستشر خفيف ---------- */
+html,body{background:var(--paper);color:var(--ink)}
+body{
+  background-image:var(--noise),
+    radial-gradient(120% 80% at 50% 0%, rgba(255,255,255,.35), transparent 60%),
+    radial-gradient(100% 100% at 50% 100%, rgba(120,90,40,.10), transparent 55%);
+  background-blend-mode:multiply,normal,normal;
+}
+[data-theme="dark"] body{
+  background-image:var(--noise),
+    radial-gradient(120% 80% at 50% 0%, rgba(255,240,200,.05), transparent 60%),
+    radial-gradient(100% 100% at 50% 100%, rgba(0,0,0,.45), transparent 60%);
+}
+
+/* ---------- الهيدر ---------- */
+header{
+  background:linear-gradient(160deg,var(--emerald),var(--emerald-dark));
+  border-bottom:1px solid rgba(232,196,106,.45);
+  box-shadow:0 2px 12px rgba(20,30,20,.25);
+  padding:11px 14px;
+}
+header h1{font-family:'Readex Pro',system-ui,sans-serif;font-weight:600;letter-spacing:-.2px}
+header button,header a{border-radius:12px;border-color:rgba(232,196,106,.38);
+  background:rgba(255,255,255,.10);font-family:'Readex Pro',system-ui,sans-serif;
+  transition:transform .16s cubic-bezier(.2,.75,.2,1),background .16s ease}
+header button:active,header a:active{transform:scale(.94);background:rgba(255,255,255,.22)}
+#page-label{color:var(--gold-soft);font-family:'Readex Pro',system-ui,sans-serif;font-weight:500}
+#juz-chip{
+  color:var(--gold-soft);font-family:'Readex Pro',system-ui,sans-serif;font-size:11.5px;
+  border:1px solid rgba(232,196,106,.42);border-radius:999px;padding:3px 9px;white-space:nowrap;
+  background:rgba(0,0,0,.10);
+}
+
+/* ---------- الصفحة (الورقة) ---------- */
+main{padding:14px 12px 96px}
+.leaf{
+  background:var(--leaf-bg);
+  background-image:var(--noise);
+  border:0;
+  border-radius:6px;
+  padding:30px 22px 44px;
+  min-height:calc(100vh - 170px);
+  min-height:calc(100dvh - 170px);
+  box-shadow:var(--paper-shadow);
+  position:relative;
+  overflow:hidden;
+  /* ملمس الورقة: حافة داكنة خفيفة على اليمين كأنها كعب الصفحة */
+  background-size:140px 140px, auto;
+}
+.leaf::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg, rgba(120,90,40,.10) 0, transparent 6%, transparent 94%, rgba(120,90,40,.06) 100%);
+}
+[data-theme="dark"] .leaf::after{
+  background:linear-gradient(90deg, rgba(0,0,0,.45) 0, transparent 7%, transparent 94%, rgba(0,0,0,.3) 100%);
+}
+/* الإطار المزخرف الداخلي */
+.leaf::before{
+  inset:12px;border:1px solid var(--line);border-radius:3px;opacity:1;
+  box-shadow:inset 0 0 0 3px transparent;
+  background-image:var(--corner),var(--corner),var(--corner),var(--corner);
+  background-repeat:no-repeat;
+  background-position:top right, top left, bottom right, bottom left;
+  background-size:58px 58px;
+}
+[data-theme="dark"] .leaf::before{border-color:rgba(201,169,95,.35);opacity:.85}
+
+/* ---------- شريط السورة ---------- */
+.surah-head{
+  margin:2px 0 18px;padding:12px 14px;position:relative;
+  border:1px solid var(--gold);border-radius:4px;
+  background:
+    linear-gradient(180deg,rgba(184,145,47,.14),rgba(184,145,47,.03)),
+    var(--leaf-bg);
+  box-shadow:inset 0 0 0 4px var(--leaf-bg), inset 0 0 0 5px rgba(184,145,47,.35);
+}
+.surah-head::before,.surah-head::after{
+  content:"";position:absolute;top:50%;width:7px;height:7px;margin-top:-3.5px;
+  background:var(--gold);transform:rotate(45deg);opacity:.75;
+}
+.surah-head::before{right:-4px}
+.surah-head::after{left:-4px}
+.surah-head .name{
+  font-family:'Amiri Quran',serif;font-size:20px;font-weight:400;color:var(--emerald);
+  letter-spacing:0;line-height:1.5;
+}
+[data-theme="dark"] .surah-head .name{color:#d8bd7d}
+
+/* ---------- النص ---------- */
+.basmala{color:var(--ink);opacity:.95;margin:0 0 12px;font-size:20px;line-height:1.9}
+.ayat{color:var(--ink);animation:leafIn .38s cubic-bezier(.2,.75,.2,1) both;
+  font-size:clamp(19px,5.05vw,24px);line-height:2.02;letter-spacing:0;
+  text-align:justify;text-align-last:center;word-spacing:.03em;hyphens:none;
+  padding:0 2px}
+.ayah .num{
+  font-family:'Readex Pro',system-ui,sans-serif;font-size:12px;color:var(--emerald);
+  border:1px solid var(--gold);background:rgba(184,145,47,.10);padding:0 5px;
+}
+[data-theme="dark"] .ayah .num{color:var(--gold-soft);background:rgba(201,169,95,.12)}
+.ayah:active,.ayah.sel{background:rgba(184,145,47,.28)}
+
+/* ---------- رقم الصفحة ---------- */
+.pagenum{
+  bottom:14px;color:var(--muted);font-family:'Readex Pro',system-ui,sans-serif;
+  font-size:12px;display:flex;align-items:center;justify-content:center;gap:10px;
+}
+.pagenum::before,.pagenum::after{
+  content:"";height:1px;width:34px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+
+/* ---------- الحركة: إحساس تقليب الورق ---------- */
+@keyframes leafIn{
+  0%{opacity:.25;transform:perspective(900px) rotateY(-2.4deg) translateX(6px)}
+  100%{opacity:1;transform:perspective(900px) rotateY(0) translateX(0)}
+}
+.leaf{transform-origin:right center}
+
+/* ---------- الفوتر ---------- */
+footer{
+  background:linear-gradient(0deg,var(--paper) 62%,transparent);
+  padding:12px 14px calc(12px + env(safe-area-inset-bottom));
+}
+footer button{
+  font-family:'Readex Pro',system-ui,sans-serif;font-weight:500;font-size:15px;
+  background:linear-gradient(150deg,var(--emerald),var(--emerald-dark));
+  border:1px solid rgba(232,196,106,.35);border-radius:14px;
+  box-shadow:0 8px 20px rgba(20,60,45,.22);
+  transition:transform .16s cubic-bezier(.2,.75,.2,1),opacity .16s ease;
+}
+footer button:active{transform:scale(.97)}
+footer button:disabled{opacity:.32;box-shadow:none}
+
+/* ---------- اللوحات (الفهرس / التفسير) ---------- */
+#sheet .panel,#tafsir .tp{
+  background:var(--leaf-bg);background-image:var(--noise);
+  border-radius:22px 22px 0 0;border-top:1px solid rgba(184,145,47,.4);
+}
+#sheet .panel h2,#tafsir h2{font-family:'Readex Pro',system-ui,sans-serif;color:var(--emerald)}
+[data-theme="dark"] #sheet .panel h2,[data-theme="dark"] #tafsir h2{color:var(--gold-soft)}
+.surah-row{font-family:'Readex Pro',system-ui,sans-serif;border-bottom-color:var(--line)}
+.surah-row .n{font-family:'Readex Pro',system-ui,sans-serif}
+.surah-row .nm{font-size:18px}
+
+/* شاشات أوسع: هامش ورقي أكبر */
+@media (min-width:520px){
+  .leaf{padding:44px 40px 56px}
+  .ayat{font-size:25px}
+}
+
+/* ---------- مشغل السورة ---------- */
+#player{
+  background:var(--leaf-bg);border:1px solid rgba(184,145,47,.40);border-radius:18px;
+  padding:10px 12px;box-shadow:0 12px 28px rgba(60,45,20,.18);
+  font-family:'Readex Pro',system-ui,sans-serif;
+}
+[data-theme="dark"] #player{border-color:rgba(201,169,95,.35);box-shadow:0 12px 30px rgba(0,0,0,.55)}
+#p-play{
+  width:44px;height:44px;border-radius:50%;border:1px solid rgba(232,196,106,.45);
+  background:linear-gradient(150deg,var(--emerald),var(--emerald-dark));color:#fff;
+  box-shadow:0 6px 16px rgba(20,60,45,.28);transition:transform .16s cubic-bezier(.2,.75,.2,1);
+}
+#p-play:active{transform:scale(.93)}
+#player .pt{font-family:'Readex Pro',system-ui,sans-serif}
+#p-surah{font-weight:600;color:var(--ink)}
+#p-rec{color:var(--gold);text-decoration:none;border-bottom:1px dotted var(--gold)}
+#p-bar{height:5px;background:var(--line);border-radius:99px}
+#p-bar i{background:linear-gradient(90deg,var(--gold),#8a6a1c);border-radius:99px}
+#p-time{font-family:'Readex Pro',system-ui,sans-serif;color:var(--muted)}
+#p-retry{background:rgba(184,145,47,.16);color:var(--gold);border:1px solid rgba(184,145,47,.4);
+  border-radius:11px;font-family:'Readex Pro',system-ui,sans-serif}
+
+/* ---------- لوحة القراء ---------- */
+#rec-sheet{position:fixed;inset:0;z-index:40;display:none;background:rgba(0,0,0,.45)}
+#rec-sheet.open{display:block}
+#rec-sheet .panel{
+  position:absolute;inset:auto 0 0 0;max-height:86vh;overflow:auto;
+  background:var(--leaf-bg);background-image:var(--noise);
+  border-radius:22px 22px 0 0;border-top:1px solid rgba(184,145,47,.4);
+  padding:12px 12px calc(16px + env(safe-area-inset-bottom));
+  box-shadow:0 -6px 24px rgba(0,0,0,.25);
+}
+#rec-sheet .panel h2{font-family:'Readex Pro',system-ui,sans-serif;color:var(--emerald);margin:4px 6px 10px;font-size:15px}
+[data-theme="dark"] #rec-sheet .panel h2{color:var(--gold-soft)}
+#rec-sheet .close{position:absolute;top:10px;left:12px;background:transparent;border:0;font-size:20px;color:var(--muted);cursor:pointer}
+#rec-search{width:100%;box-sizing:border-box;margin:0 0 8px;padding:10px 12px;border-radius:12px;
+  border:1px solid var(--line);background:var(--paper);color:var(--ink);
+  font-family:'Readex Pro',system-ui,sans-serif;font-size:14px}
+
+/* ---------- الورقة كعمود: الصفحة القصيرة (الفاتحة) تتوسّط رأسيًا ---------- */
+.leaf{display:flex;flex-direction:column}
+.leaf > div:not(.pagenum){flex:0 1 auto;margin-block:auto}
+
+/* ---------- المشغل جزء من تدفق الصفحة تحت الورقة، مش عائم فوق النص ---------- */
+#player{position:static;left:auto;right:auto;bottom:auto;z-index:auto;
+  max-width:820px;width:calc(100% - 24px);margin:14px auto 0}
+body.player-open{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+body.player-open main{padding-bottom:14px}
+body.player-open .leaf{min-height:calc(100dvh - 300px);padding-bottom:56px}

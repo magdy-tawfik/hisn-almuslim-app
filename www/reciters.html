@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>قراء أمين — حصن المسلم</title>
+<link rel="stylesheet" href="css/fonts-ui.css">
+<link rel="stylesheet" href="css/theme-mushaf.css">
+<style>
+html[data-bg=white]{--paper:#fdfdfc;--leaf-bg:#fff;--ink:#15211a;--muted:#6f7a72;--line:#e3e6e2}
+html[data-bg=night]{--paper:#0e100f;--leaf-bg:#191b19;--ink:#e9e3d2;--muted:#8f9389;--line:#2c302b}
+html[data-bg=sepia]{--paper:#f1e7d0;--leaf-bg:#f7efdd;--ink:#33261a;--muted:#8a7355;--line:#e0d2b4}
+html[data-bg=gray]{--paper:#eceded;--leaf-bg:#f4f5f4;--ink:#1d2124;--muted:#6b7176;--line:#dcdfe0}
+html[data-bg=calm]{--paper:#f3f1e7;--leaf-bg:#faf8f0;--ink:#1d2620;--muted:#7a7566;--line:#e2ddca}
+html[data-bg=comfort]{--paper:#E8EFE3;--leaf-bg:#F2F6EE;--ink:#16221b;--muted:#6d7a6f;--line:#d3ddcf}
+html,body{background:var(--paper);color:var(--ink);margin:0}
+body{font-family:'Readex Pro',system-ui,sans-serif;padding-bottom:90px}
+.top{display:flex;align-items:center;gap:10px;padding:14px 16px 6px}
+.top a{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;
+  justify-content:center;color:var(--muted);text-decoration:none;font-size:16px}
+.top h1{font-size:18px;margin:0;flex:1}
+.search{margin:6px 16px 12px;display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:14px;
+  padding:10px 12px;color:var(--muted);font-size:13px}
+.search input{border:0;background:transparent;outline:none;font:inherit;color:var(--ink);flex:1}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 14px}
+.card{background:var(--leaf-bg);border:1px solid var(--line);border-radius:16px;padding:12px 6px 10px;
+  display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;text-align:center}
+.card:active{transform:scale(.98)}
+.av{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-family:'Amiri Quran',serif;font-size:24px;color:#fff;background:linear-gradient(150deg,var(--emerald),var(--emerald-dark))}
+.av.ph{background:var(--line);overflow:hidden;width:64px;height:64px}
+.av.ph img{width:100%;height:100%;object-fit:cover;object-position:center 22%}
+.card .nm{font-size:11.5px;line-height:1.45;color:var(--ink);max-height:2.9em;overflow:hidden}
+.sheet{position:fixed;inset:0;background:rgba(10,30,22,.42);display:none;z-index:60}
+.sheet.open{display:block}
+.sheet .panel{position:absolute;inset:auto 0 0 0;max-height:78vh;overflow:auto;background:var(--leaf-bg);
+  border-radius:22px 22px 0 0;padding:14px 14px calc(16px + env(safe-area-inset-bottom))}
+.sheet h2{font-size:16px;margin:0 0 10px;color:var(--emerald)}
+.sheet .close{float:left;border:0;background:none;font-size:20px;color:var(--muted)}
+.srow{display:flex;align-items:center;gap:10px;padding:11px 4px;border-bottom:1px solid var(--line);font-size:14px;cursor:pointer}
+.srow .n{width:28px;color:var(--muted);font-size:12px}
+#bar{position:fixed;left:10px;right:10px;bottom:12px;background:var(--leaf-bg);border:1px solid var(--line);
+  border-radius:16px;padding:10px 12px;display:none;align-items:center;gap:10px;box-shadow:0 10px 26px rgba(0,0,0,.14);z-index:70}
+#bar.on{display:flex}
+#bar button{border:0;background:var(--emerald);color:#fff;width:40px;height:40px;border-radius:50%;font-size:15px}
+#bar .t{flex:1;font-size:12.5px;min-width:0;overflow:hidden}
+#bar .t b{display:block;font-size:13px}
+#bar .pr{height:3px;background:var(--line);border-radius:9px;margin-top:6px;overflow:hidden}
+#bar .pr i{display:block;height:100%;width:0;background:var(--emerald)}
+</style>
+</head>
+<body>
+<div class="top"><a href="index.html" aria-label="رجوع">›</a><h1>قراء أمين</h1><a href="mushaf.html" aria-label="المصحف">☰</a></div>
+<div class="search"><span>⌕</span><input id="q" placeholder="ابحث باسم القارئ…" autocomplete="off"></div>
+<div class="grid" id="grid"></div>
+
+<div class="sheet" id="sheet"><div class="panel">
+  <button class="close" id="sheet-close" aria-label="إغلاق">✕</button>
+  <h2 id="sheet-title">السور</h2>
+  <div id="surahs"></div>
+</div></div>
+
+<div id="bar">
+  <button id="bar-play">▶</button>
+  <div class="t"><b id="bar-name">—</b><span id="bar-sub">—</span><div class="pr"><i id="bar-fill"></i></div></div>
+  <button id="bar-close" style="background:transparent;color:var(--muted);border:1px solid var(--line)">✕</button>
+</div>
+<audio id="au" preload="none"></audio>
+
+<script src="data/reciters.js"></script>
+<script>
+(function(){
+  'use strict';
+  var NAMES=["الفاتحة","البقرة","آل عمران","النساء","المائدة","الأنعام","الأعراف","الأنفال","التوبة","يونس","هود","يوسف","الرعد","إبراهيم","الحجر","النحل","الإسراء","الكهف","مريم","طه","الأنبياء","الحج","المؤمنون","النور","الفرقان","الشعراء","النمل","القصص","العنكبوت","الروم","لقمان","السجدة","الأحزاب","سبأ","فاطر","يس","الصافات","ص","الزمر","غافر","فصلت","الشورى","الزخرف","الدخان","الجاثية","الأحقاف","محمد","الفتح","الحجرات","ق","الذاريات","الطور","النجم","القمر","الرحمن","الواقعة","الحديد","المجادلة","الحشر","الممتحنة","الصف","الجمعة","المنافقون","التغابن","الطلاق","التحريم","الملك","القلم","الحاقة","المعارج","نوح","الجن","المزمل","المدثر","القيامة","الإنسان","المرسلات","النبأ","النازعات","عبس","التكوير","الانفطار","المطففين","الانشقاق","البروج","الطارق","الأعلى","الغاشية","الفجر","البلد","الشمس","الليل","الضحى","الشرح","التين","العلق","القدر","البينة","الزلزلة","العاديات","القارعة","التكاثر","العصر","الهمزة","الفيل","قريش","الماعون","الكوثر","الكافرون","النصر","المسد","الإخلاص","الفلق","الناس"];
+  var REC=window.RECITERS_JSON||[];
+  var grid=document.getElementById('grid'), q=document.getElementById('q');
+  var bg='white'; try{bg=localStorage.getItem('mushaf_bg')||'white';}catch(e){}
+  document.documentElement.setAttribute('data-bg',bg);
+
+  function initial(n){ n=(n||'').trim(); return n.charAt(0)||'ق'; }
+  function paint(list){
+    grid.innerHTML=list.map(function(r,i){
+      var av=r.p?'<div class="av ph"><img src="img/reciters/'+r.p+'.jpg" alt="" loading="lazy"></div>':'<div class="av">'+initial(r.n)+'</div>';
+      return '<div class="card" data-i="'+REC.indexOf(r)+'">'+av+'<div class="nm">'+r.n+'</div></div>';
+    }).join('');
+  }
+  paint(REC);
+  q.oninput=function(){ var t=q.value.trim(); paint(!t?REC:REC.filter(function(r){return r.n.indexOf(t)>-1;})); };
+
+  var sheet=document.getElementById('sheet'), sheetTitle=document.getElementById('sheet-title');
+  var surahs=document.getElementById('surahs'), curRec=null, au=document.getElementById('au');
+  var bar=document.getElementById('bar');
+
+  grid.addEventListener('click',function(e){
+    var c=e.target.closest('.card'); if(!c) return;
+    curRec=REC[+c.dataset.i];
+    sheetTitle.textContent=curRec.n;
+    surahs.innerHTML=NAMES.map(function(nm,i){
+      return '<div class="srow" data-s="'+(i+1)+'"><span class="n">'+(i+1)+'</span><span>'+nm+'</span></div>';
+    }).join('');
+    sheet.classList.add('open');
+  });
+  document.getElementById('sheet-close').onclick=function(){ sheet.classList.remove('open'); };
+  sheet.onclick=function(e){ if(e.target===sheet) sheet.classList.remove('open'); };
+
+  function url(rec,s){
+    var n=('00'+s).slice(-3);
+    return rec.k==='files' ? 'https://quran.tv/mp3/'+rec.d+'/files/'+n+'.mp3' : 'https://quran.tv/mp3/'+rec.d+'/'+n+'.mp3';
+  }
+  surahs.addEventListener('click',function(e){
+    var r=e.target.closest('.srow'); if(!r||!curRec) return;
+    var s=+r.dataset.s;
+    au.src=url(curRec,s); au.play().catch(function(){});
+    document.getElementById('bar-name').textContent=curRec.n;
+    document.getElementById('bar-sub').textContent='سورة '+NAMES[s-1];
+    document.getElementById('bar-play').textContent='❚❚';
+    bar.classList.add('on'); sheet.classList.remove('open');
+  });
+  document.getElementById('bar-play').onclick=function(){
+    if(au.paused){au.play();this.textContent='❚❚';} else {au.pause();this.textContent='▶';}
+  };
+  document.getElementById('bar-close').onclick=function(){ au.pause(); bar.classList.remove('on'); };
+  au.ontimeupdate=function(){
+    if(au.duration) document.getElementById('bar-fill').style.width=(au.currentTime/au.duration*100)+'%';
+  };
+  au.onended=function(){ document.getElementById('bar-play').textContent='▶'; };
+  window.__reciters={count:REC.length, open:function(i){ grid.children[i].click(); }};
+})();
+</script>
+</body>
+</html>
