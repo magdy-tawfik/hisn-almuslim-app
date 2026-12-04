@@ -2,7 +2,7 @@ name: emulator-smoke
 on:
   workflow_dispatch:
   push:
-    branches: [release/all]
+    branches: [release/all, feat/kindah-ayahbar]
     paths: ['.github/workflows/emulator-smoke.yml']
 permissions:
   contents: read
@@ -48,10 +48,21 @@ jobs:
         with:
           name: smoke
           path: |
-            smoke.png
-            home.png
-            more.png
-            comfort.png
+            *.png
             logcat.txt
             ui-*.xml
 # v2
+# ayahbar
+# fix
+# r3
+# r4
+# r5
+# r6
+# r7
+# r8
+# r9
+# r10
+# r11
+# r12
+# r13
+# r14

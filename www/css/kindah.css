@@ -56,7 +56,7 @@ html[data-look="kindah"] #hd-backdrop{background:rgba(58,42,22,.35)}
 /* الرئيسية بتكوين Kindah */
 #kh-home{display:none}
 html[data-look="kindah"] #kh-home{display:block}
-html[data-look="kindah"] #view-home>:not(.date-strip):not(#kh-home){display:none!important}
+html[data-look="kindah"] #view-home>:not(.date-strip):not(#kh-home):not(#d1-home){display:none!important}
 html[data-look="kindah"] .date-strip{margin-top:-18px;position:relative;z-index:2;border-radius:22px}
 .kh-row{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:14px 0}
 .kh-t{border:0;background:#fff;border-radius:18px;padding:10px 2px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;font:inherit;font-size:10.5px;font-weight:700;color:#3a2a16;box-shadow:0 6px 20px rgba(255,138,0,.12)}
