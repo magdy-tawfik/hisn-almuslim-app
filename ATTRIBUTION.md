@@ -67,3 +67,6 @@ https://github.com/GoogleChrome/workbox/blob/v7/LICENSE. التوليد: `npm ru
 (`offline-audio-ghamadi-v1`) ويمكنه مسحها. الإعداد كله في `www/js/offline-audio-config.js`:
 `enabled:false` يقفل الميزة، وحذف الملفات الثلاثة (config وoffline-audio.js وaudio-sw.js)
 وسطور تحميلها في index.html وtools/build-sw.js يشيلها نهائيًا.
+
+## من أسماء الله الحسنى الواردة
+البيانات في js/asma-data.js (٦٩ اسمًا ورد نصًا في القرآن، الشرح فقط للأسماء التي روجع شرحها على تفسير أسماء الله الحسنى للسعدي). المرجع داخل الحقل ref ولا يُعرض في الواجهة. سرد الأسماء الذي في الترمذي وابن ماجه ضعيف عند كثير من المحدثين فلا يُعرض على أنه «التسعة والتسعون».
