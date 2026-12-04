@@ -69,3 +69,5 @@ https://github.com/GoogleChrome/workbox/blob/v7/LICENSE. التوليد: `npm ru
 وسطور تحميلها في index.html وtools/build-sw.js يشيلها نهائيًا.
 
 - Scheherazade New وCairo (OFL، من google/fonts، subset بـpyftsubset): www/fonts. سجل داخلي فقط. جُرّب Amiri وAmiri Quran ولم يناسبا نص المصحف (علامات مزاحة).
+## الرقية الشرعية
+النصوص من صحيح البخاري وصحيح مسلم وسنن أبي داود، والتخريج محفوظ في js/ruqyah.js (الحقل tk) ولا يُعرض في الواجهة. نصوص الأحاديث راجعتها على بيانات fawazahmed0/hadith-api (Unlicense على GitHub). نص الآيات من بيانات التطبيق.
