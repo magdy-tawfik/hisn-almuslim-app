@@ -54,3 +54,6 @@
 https://github.com/GoogleChrome/workbox، ترخيص MIT، حقوق Google LLC). نص الترخيص:
 https://github.com/GoogleChrome/workbox/blob/v7/LICENSE. التوليد: `npm run build:sw`.
 الكاش للـapp shell فقط (HTML/JS/CSS/خطوط/صور/بيانات التطبيق)، ولا يُكَش أي صوت.
+
+## الرقية الشرعية
+النصوص من صحيح البخاري وصحيح مسلم وسنن أبي داود، والتخريج محفوظ في js/ruqyah.js (الحقل tk) ولا يُعرض في الواجهة. نصوص الأحاديث راجعتها على بيانات fawazahmed0/hadith-api (Unlicense على GitHub). نص الآيات من بيانات التطبيق.
