@@ -53,6 +53,23 @@
   footer button{flex:1;max-width:180px;background:var(--emerald);color:#fff;border:0;border-radius:12px;
     padding:12px;font-size:15px;font-family:inherit;cursor:pointer}
   footer button:disabled{opacity:.35}
+  #sheet{position:fixed;inset:0;z-index:20;display:none;background:rgba(0,0,0,.45)}
+  #sheet.open{display:block}
+  #sheet .panel{position:absolute;inset:auto 0 0 0;max-height:86vh;overflow:auto;
+    background:var(--paper);border-radius:18px 18px 0 0;padding:12px 12px calc(16px + env(safe-area-inset-bottom));
+    box-shadow:0 -6px 24px rgba(0,0,0,.25)}
+  #sheet .panel h2{margin:4px 6px 10px;font-size:15px;color:var(--emerald)}
+  [data-theme="dark"] #sheet .panel h2{color:var(--gold)}
+  #sheet .close{position:absolute;top:10px;left:12px;background:transparent;border:0;font-size:20px;color:var(--muted);cursor:pointer}
+  .surah-row{display:flex;align-items:center;gap:10px;width:100%;background:transparent;border:0;
+    border-bottom:1px solid var(--line);padding:11px 8px;font-family:inherit;font-size:15px;color:var(--ink);
+    cursor:pointer;text-align:right}
+  .surah-row:active{background:rgba(15,107,79,.08)}
+  .surah-row .n{min-width:34px;height:34px;border-radius:50%;border:1px solid var(--gold);color:var(--emerald);
+    display:flex;align-items:center;justify-content:center;font-size:13px;background:rgba(232,196,106,.12)}
+  [data-theme="dark"] .surah-row .n{color:var(--gold)}
+  .surah-row .nm{flex:1;font-family:'Amiri Quran',serif;font-size:17px}
+  .surah-row .c{font-size:12px;color:var(--muted);white-space:nowrap}
   #status{text-align:center;color:var(--muted);padding:40px 20px;font-size:14px;line-height:1.9}
 </style>
 </head>
@@ -61,6 +78,7 @@
   <button id="prev" aria-label="الصفحة السابقة">›</button>
   <span id="page-label">—</span>
   <button id="next" aria-label="الصفحة التالية">‹</button>
+  <button id="index-btn" aria-label="فهرس السور">الفهرس</button>
   <a href="index.html">التطبيق</a>
 </header>
 
@@ -71,6 +89,14 @@
     <div class="pagenum" id="pagenum"></div>
   </div>
 </main>
+
+<div id="sheet" role="dialog" aria-label="فهرس السور">
+  <div class="panel">
+    <button class="close" id="sheet-close" aria-label="إغلاق">✕</button>
+    <h2>فهرس السور — ١١٤ سورة</h2>
+    <div id="surah-list"></div>
+  </div>
+</div>
 
 <footer>
   <button id="prev2">السابق</button>
@@ -146,6 +172,30 @@
     if(pages && pages.size) render();
   }
 
+  function buildSurahIndex(quran,index){
+    return quran.map(s=>{
+      const [num,name,kind,ayat]=s;
+      return {num, name, count:ayat.length, page:index[num+':1']||1};
+    });
+  }
+
+  function renderSurahList(list){
+    const box=$('surah-list');
+    box.innerHTML=list.map(x=>(
+      '<button class="surah-row" data-page="'+x.page+'" data-surah="'+x.num+'">'+
+      '<span class="n">'+ar(x.num)+'</span>'+
+      '<span class="nm">'+x.name+'</span>'+
+      '<span class="c">'+ar(x.count)+' آية — ص '+ar(x.page)+'</span>'+
+      '</button>'
+    )).join('');
+    box.querySelectorAll('.surah-row').forEach(btn=>{
+      btn.onclick=()=>{
+        go(parseInt(btn.dataset.page,10)||1);
+        $('sheet').classList.remove('open');
+      };
+    });
+  }
+
   (async function init(){
     try{
       const [quran,index]=await Promise.all([loadQuran(),loadIndex()]);
@@ -156,6 +206,14 @@
       else { try{ start=parseInt(localStorage.getItem('mushaf_page')||'1',10)||1; }catch(e){} }
       cur=Math.min(TOTAL_PAGES,Math.max(1,start));
       render();
+      renderSurahList(buildSurahIndex(quran,index));
+      $('index-btn').onclick=()=>{
+        $('sheet').classList.add('open');
+        const active=$('surah-list').querySelector('.surah-row');
+        if(active) $('surah-list').scrollTop=0;
+      };
+      $('sheet-close').onclick=()=>$('sheet').classList.remove('open');
+      $('sheet').onclick=e=>{ if(e.target===$('sheet')) $('sheet').classList.remove('open'); };
       $('prev').onclick=$('prev2').onclick=()=>go(cur-1);
       $('next').onclick=$('next2').onclick=()=>go(cur+1);
       document.addEventListener('keydown',e=>{
