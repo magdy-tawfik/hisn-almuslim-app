@@ -92,6 +92,43 @@
     padding:12px;font-size:15px;font-family:inherit;cursor:pointer}
   #tafsir .bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:12px}
   #tafsir .bar i{display:block;height:100%;width:0;background:var(--emerald);transition:width .2s}
+
+  /* ===== المشغل + شاشة القراء ===== */
+  #rec-btn{font-size:13px}
+  #player{position:fixed;left:10px;right:10px;bottom:74px;z-index:40;display:flex;align-items:center;gap:10px;
+    background:var(--card,#fff);border:1px solid var(--line);border-radius:16px;padding:9px 11px;
+    box-shadow:0 10px 26px rgba(8,54,38,.16);font-family:system-ui,sans-serif;direction:rtl}
+  #player[hidden]{display:none}
+  #p-play{flex:0 0 auto;width:42px;height:42px;border-radius:14px;border:0;background:var(--emerald,#0d5a45);
+    color:#fff;font-size:15px;line-height:1;cursor:pointer}
+  #player .pi{flex:1;min-width:0}
+  #player .pt{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink);overflow:hidden}
+  #p-surah{font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #p-rec{background:none;border:0;padding:0;font:inherit;color:var(--emerald,#0d5a45);text-decoration:underline;
+    cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:45%}
+  #p-status{display:block;font-size:11px;color:var(--muted);margin-top:2px;line-height:1.5}
+  #p-status[hidden]{display:none}
+  #p-bar{height:5px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:5px}
+  #p-bar i{display:block;height:100%;width:0;background:var(--emerald,#0d5a45);transition:width .25s}
+  #p-time{flex:0 0 auto;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+  #p-retry{flex:0 0 auto;border:0;background:var(--gold-soft,#f8eeda);color:#7a5a10;border-radius:10px;
+    padding:7px 9px;font-size:12px;font-family:inherit;cursor:pointer}
+  #p-retry[hidden]{display:none}
+  #rec-sheet{position:fixed;inset:0;z-index:60;background:rgba(10,30,22,.42);display:none}
+  #rec-sheet.open{display:block}
+  #rec-sheet .panel{position:absolute;inset:auto 0 0 0;max-height:82vh;background:var(--card,#fff);
+    border-radius:22px 22px 0 0;padding:16px 14px 18px;display:flex;flex-direction:column;
+    font-family:system-ui,sans-serif;direction:rtl}
+  #rec-sheet h2{font-size:16px;margin:0 0 10px;color:var(--ink)}
+  #rec-search{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;
+    font-family:inherit;margin-bottom:10px;background:var(--bg,#fff);color:var(--ink)}
+  #rec-list{overflow:auto;-webkit-overflow-scrolling:touch}
+  .rec-row{display:flex;align-items:center;justify-content:space-between;width:100%;gap:10px;
+    background:none;border:0;border-bottom:1px solid var(--line);padding:12px 4px;font-family:inherit;
+    font-size:15px;color:var(--ink);text-align:right;cursor:pointer}
+  .rec-row.on{color:var(--emerald,#0d5a45);font-weight:700}
+  .rec-row .rk{color:var(--emerald,#0d5a45);font-weight:700}
+  .rec-empty{padding:22px;text-align:center;color:var(--muted);font-size:14px}
   #status{text-align:center;color:var(--muted);padding:40px 20px;font-size:14px;line-height:1.9}
 </style>
 </head>
@@ -101,6 +138,7 @@
   <span id="page-label">—</span>
   <button id="next" aria-label="الصفحة التالية">‹</button>
   <button id="index-btn" aria-label="فهرس السور">الفهرس</button>
+  <button id="rec-btn" aria-label="القراء">قرّاء</button>
   <a href="index.html">التطبيق</a>
 </header>
 
@@ -128,6 +166,27 @@
   </div>
 </div>
 
+
+<div id="player" hidden>
+  <button id="p-play" aria-label="تشغيل">▶</button>
+  <div class="pi">
+    <div class="pt"><span id="p-surah">—</span><span>·</span><button id="p-rec">اختر القارئ</button></div>
+    <span id="p-status" hidden></span>
+    <div id="p-bar"><i id="p-fill"></i></div>
+  </div>
+  <span id="p-time">٠:٠٠</span>
+  <button id="p-retry" hidden>إعادة</button>
+</div>
+
+<div id="rec-sheet" role="dialog" aria-label="اختيار القارئ">
+  <div class="panel">
+    <button class="close" id="rec-close" aria-label="إغلاق">✕</button>
+    <h2>اختر القارئ</h2>
+    <input id="rec-search" placeholder="ابحث باسم القارئ…" autocomplete="off">
+    <div id="rec-list"></div>
+  </div>
+</div>
+
 <footer>
   <button id="prev2">السابق</button>
   <button id="next2">التالي</button>
@@ -140,7 +199,7 @@
   const ar=n=>String(n).replace(/\d/g,d=>AR[d]);
   const $=id=>document.getElementById(id);
   const TOTAL_PAGES=604;
-  let pages=null, cur=1;
+  let pages=null, cur=1, NAMES={};
 
   function applyTheme(){
     const dark=window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -195,6 +254,7 @@
     $('next').disabled=$('next2').disabled=cur>=TOTAL_PAGES;
     window.scrollTo(0,0);
     try{ localStorage.setItem('mushaf_page',String(cur)); }catch(e){}
+    if(window.__onPage){ const a=ayat[0]; window.__onPage(a?a.s:null); }
   }
 
   function go(p){
@@ -381,6 +441,8 @@
   (async function init(){
     try{
       const [quran,index]=await Promise.all([loadQuran(),loadIndex()]);
+      quran.forEach(s=>{NAMES[s[0]]=s[1];});
+      window.__mushaf={page:()=>cur, surah:()=>{const a=pages.get(cur)||[];return a.length?a[0].s:1;}, name:n=>NAMES[n]||''};
       pages=buildPages(quran,index);
       let start=1;
       const qp=new URLSearchParams(location.search).get('page');
@@ -425,5 +487,6 @@
   })();
 })();
 </script>
+<script src="js/reciters.js"></script>
 </body>
 </html>
