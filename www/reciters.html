@@ -26,8 +26,10 @@ body{font-family:'Readex Pro',system-ui,sans-serif;padding-bottom:90px}
 .card{background:var(--leaf-bg);border:1px solid var(--line);border-radius:16px;padding:12px 6px 10px;
   display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;text-align:center}
 .card:active{transform:scale(.98)}
-.av{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+.av{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;
   font-family:'Amiri Quran',serif;font-size:24px;color:#fff;background:linear-gradient(150deg,var(--emerald),var(--emerald-dark))}
+.av.ph{background:var(--line);overflow:hidden;width:64px;height:64px}
+.av.ph img{width:100%;height:100%;object-fit:cover;object-position:center 22%}
 .card .nm{font-size:11.5px;line-height:1.45;color:var(--ink);max-height:2.9em;overflow:hidden}
 .sheet{position:fixed;inset:0;background:rgba(10,30,22,.42);display:none;z-index:60}
 .sheet.open{display:block}
@@ -78,7 +80,8 @@ body{font-family:'Readex Pro',system-ui,sans-serif;padding-bottom:90px}
   function initial(n){ n=(n||'').trim(); return n.charAt(0)||'ق'; }
   function paint(list){
     grid.innerHTML=list.map(function(r,i){
-      return '<div class="card" data-i="'+REC.indexOf(r)+'"><div class="av">'+initial(r.n)+'</div><div class="nm">'+r.n+'</div></div>';
+      var av=r.p?'<div class="av ph"><img src="img/reciters/'+r.p+'.jpg" alt="" loading="lazy"></div>':'<div class="av">'+initial(r.n)+'</div>';
+      return '<div class="card" data-i="'+REC.indexOf(r)+'">'+av+'<div class="nm">'+r.n+'</div></div>';
     }).join('');
   }
   paint(REC);
