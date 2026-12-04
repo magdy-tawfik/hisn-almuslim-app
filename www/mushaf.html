@@ -47,6 +47,7 @@
   .ayah .num{font-family:system-ui,sans-serif;font-size:13px;color:var(--emerald);
     border:1px solid var(--gold);border-radius:50%;padding:1px 5px;margin:0 3px;vertical-align:middle;
     background:rgba(232,196,106,.12)}
+  #leaf{zoom:var(--mushaf-zoom,1)}
   .pagenum{position:absolute;bottom:10px;left:0;right:0;text-align:center;color:var(--muted);font-size:12px}
   footer{position:fixed;bottom:0;left:0;right:0;display:flex;gap:8px;justify-content:center;
     padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(0deg,var(--paper) 70%,transparent)}
@@ -84,7 +85,7 @@
   #tafsir .tabs button{white-space:nowrap;border:1px solid var(--line);background:transparent;color:var(--ink);
     border-radius:999px;padding:7px 12px;font-size:13px;font-family:inherit;cursor:pointer}
   #tafsir .tabs button.on{background:var(--emerald);border-color:var(--emerald);color:#fff}
-  #tafsir .body{overflow:auto;padding:14px 16px 18px;font-family:'Amiri Quran',serif;font-size:var(--mushaf-fs,19px);line-height:1.95}
+  #tafsir .body{overflow:auto;padding:14px 16px 18px;font-family:'Amiri Quran',serif;font-size:19px;line-height:1.95}
   #tafsir .body .src{font-family:system-ui,sans-serif;font-size:11px;color:var(--muted);margin-top:14px;
     border-top:1px solid var(--line);padding-top:8px}
   #tafsir .dl{padding:18px 16px;font-family:system-ui,sans-serif;font-size:14px;color:var(--ink)}
@@ -1223,24 +1224,24 @@ footer.amf .navarrow{display:none!important}
 })();
 </script>
 <div class="mz" id="mz">
-  <button id="mz-minus" onclick="mushafFontStep(-1)" aria-label="تصغير نص المصحف">−</button>
-  <span class="lbl" id="mz-lbl">حجم</span>
-  <button id="mz-plus" onclick="mushafFontStep(1)" aria-label="تكبير نص المصحف">+</button>
+  <button id="mz-minus" onclick="mushafZoomStep(-1)" aria-label="تصغير الصفحة">−</button>
+  <span class="lbl" id="mz-lbl">100%</span>
+  <button id="mz-plus" onclick="mushafZoomStep(1)" aria-label="تكبير الصفحة">+</button>
 </div>
 <script>
 (function(){
-  var MIN=14, MAX=40, KEY='mushaf_fs', DEF=19;
-  function getPx(){ var v=0; try{ v=parseInt(localStorage.getItem(KEY)||'0',10)||0; }catch(e){} return v?Math.max(MIN,Math.min(MAX,v)):DEF; }
-  function apply(px){
-    px=Math.max(MIN,Math.min(MAX,px));
-    document.documentElement.style.setProperty('--mushaf-fs', px+'px');
-    try{ localStorage.setItem(KEY,String(px)); }catch(e){}
+  var MIN=80, MAX=180, STEP=10, KEY='mushaf_zoom', DEF=100;
+  function getZ(){ var v=0; try{ v=parseInt(localStorage.getItem(KEY)||'0',10)||0; }catch(e){} return v?Math.max(MIN,Math.min(MAX,v)):DEF; }
+  function apply(z){
+    z=Math.max(MIN,Math.min(MAX,z));
+    document.documentElement.style.setProperty('--mushaf-zoom', (z/100).toFixed(2));
+    try{ localStorage.setItem(KEY,String(z)); }catch(e){}
     var m=document.getElementById('mz-minus'), p=document.getElementById('mz-plus'), l=document.getElementById('mz-lbl');
-    if(m) m.disabled=(px<=MIN); if(p) p.disabled=(px>=MAX); if(l) l.textContent=String(px);
+    if(m) m.disabled=(z<=MIN); if(p) p.disabled=(z>=MAX); if(l) l.textContent=z+'%';
   }
-  window.mushafFontStep=function(d){ apply(getPx()+d); };
-  window.mushafFontInit=function(){ apply(getPx()); };
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',window.mushafFontInit); else window.mushafFontInit();
+  window.mushafZoomStep=function(d){ apply(getZ()+d*STEP); };
+  window.mushafZoomInit=function(){ apply(getZ()); };
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',window.mushafZoomInit); else window.mushafZoomInit();
 })();
 </script>
 </body>
