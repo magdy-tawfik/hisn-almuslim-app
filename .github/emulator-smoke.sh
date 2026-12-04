@@ -35,8 +35,7 @@ restart() { adb shell am force-stop $PKG; sleep 1; adb shell monkey -p $PKG -c a
 for i in 1 2 3 4; do tap "^التالي|^ابدأ|^تخطي|^تخطّي" ob$i; sleep 1; done
 sleep 2; shot home
 adb shell input tap 48 606; sleep 2; shot drawer
-tap "^فهرس السور" index; sleep 4; shot quranlist
-tap "^القرآن الكريم" qcheck; sleep 1
+stap "^المصحف" index; sleep 4; shot quranlist
 adb shell input tap 268 438; sleep 12; shot mushafpage
 adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1; adb pull /sdcard/u.xml ui-mushafpage.xml >/dev/null 2>&1
 tap "^القراء|اختيار القارئ" recs; sleep 2; shot recsheet
