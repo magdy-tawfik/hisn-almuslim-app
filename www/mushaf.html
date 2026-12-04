@@ -274,6 +274,22 @@
     return byPage;
   }
 
+  const PAGE_FONT = new URLSearchParams(location.search).get('font')!=='single';
+  const loaded={};
+  function pageFont(p){
+    return 'QCF_P'+('00'+p).slice(-3);
+  }
+  async function usePageFont(p){
+    const fam=pageFont(p);
+    if(loaded[fam]){ $('body').style.fontFamily="'"+fam+"', 'Amiri Quran', serif"; return true; }
+    try{
+      const ff=new FontFace(fam,'url(fonts/qpc-v1/'+fam+'.woff2)');
+      await ff.load(); document.fonts.add(ff); loaded[fam]=1;
+      $('body').style.fontFamily="'"+fam+"', 'Amiri Quran', serif";
+      return true;
+    }catch(e){ return false; }
+  }
+
   function render(){
     const lines=LAYOUT.pages[cur-1]||[];
     const pn=$('pagenum');
@@ -302,12 +318,35 @@
     $('body').innerHTML='<div class="ayat">'+html+'</div>';
     $('leaf').hidden=false;
     $('status').hidden=true;
+    if(PAGE_FONT){
+      usePageFont(cur).then(function(ok){
+        if(ok){ fixedLayout(); } else { fitPage(); }
+      });
+    }
     $('prev').disabled=cur<=1;
     $('next').disabled=cur>=TOTAL_PAGES;
     window.scrollTo(0,0);
     try{ localStorage.setItem('mushaf_page',String(cur)); }catch(e){}
     if(window.__onPage) window.__onPage(pageSurah(cur));
     fitPage();
+  }
+
+  function fixedLayout(){
+    const ay=$('body').querySelector('.ayat'); if(!ay) return;
+    const leaf=$('leaf');
+    const padTop=parseFloat(getComputedStyle(leaf).paddingTop)||0, padBot=parseFloat(getComputedStyle(leaf).paddingBottom)||0;
+    const chromeH=document.querySelector('header.am').offsetHeight+(document.querySelector('nav.amtools')||{offsetHeight:0}).offsetHeight;
+    const bottomH=118; // بيل + فوتر
+    const h=window.innerHeight-chromeH-padTop-padBot-bottomH;
+    const lns=ay.querySelectorAll('.ln');
+    const n=lns.length||15;
+    let size=Math.max(8,Math.floor(h/n));
+    const setAll=sz=>{ for(let i=0;i<lns.length;i++){ lns[i].style.fontSize=sz+'px'; lns[i].style.lineHeight='1'; lns[i].style.margin='0'; }
+      ay.style.fontSize=sz+'px'; ay.style.lineHeight='1'; };
+    setAll(size);
+    let guard=0;
+    while(ay.scrollHeight>h && size>8 && guard++<40){ size-=1; setAll(size); }
+    window.__fit={mode:'perpage',size:size,lines:n,fit:ay.scrollHeight<=h};
   }
 
   function applySize(ay, size){
@@ -555,7 +594,7 @@
       const [quran,index,layout]=await Promise.all([loadQuran(),loadIndex(),loadLayout()]);
       quran.forEach(s=>{NAMES[s[0]]=s[1]; AYAHS[s[0]]=(s[3]&&s[3].length)||0;});
       LAYOUT=layout;
-      window.__mushaf={page:()=>cur, go:p=>go(p), surah:()=>pageSurah(cur), name:n=>NAMES[n]||''};
+      window.__mushaf={page:()=>cur, go:p=>go(p), surah:()=>pageSurah(cur), name:n=>NAMES[n]||'', perpage:()=>PAGE_FONT};
       const h=parseInt((location.hash||'').replace('#',''),10);
       if(h>0 && h<=TOTAL_PAGES && h!==cur) setTimeout(()=>go(h),60);
       let start=1;
