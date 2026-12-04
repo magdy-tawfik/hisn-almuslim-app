@@ -213,6 +213,72 @@ nav button svg{width:24px;height:24px}
 .qp-btn:disabled{opacity:.35;cursor:default}
 .qp-btn:disabled:active{transform:none}
 </style>
+<style>
+/* ===== الرئيسية على طريقة آمين ===== */
+.amh{padding:2px 0 8px}
+.amh-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 2px 12px}
+.amh-hij b{display:block;font-size:17px;color:var(--text);font-weight:700}
+.amh-hij span{font-size:12.5px;color:var(--muted)}
+.amh-settings{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--muted);font-size:15px}
+.amh-dhikr{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px 16px 14px;
+  box-shadow:var(--shadow-sm);margin-bottom:12px;position:relative;overflow:hidden}
+.amh-dhikr::after{content:"";position:absolute;inset:auto -30px -50px auto;width:130px;height:130px;border-radius:50%;
+  background:radial-gradient(circle,rgba(15,122,92,.10),transparent 70%)}
+.amh-dt{font-size:18px;font-weight:700;color:var(--green);margin-bottom:4px}
+.amh-ds{font-size:12.5px;color:var(--muted);margin-bottom:12px}
+.amh-go{border:0;border-radius:14px;padding:11px 16px;background:var(--green);color:#fff;font-size:13.5px;font-weight:600}
+.amh-times{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;background:var(--card);border:1px solid var(--line);
+  border-radius:18px;padding:10px 6px;margin-bottom:14px;box-shadow:var(--shadow-sm)}
+.amh-t{text-align:center;padding:6px 2px;border-radius:12px}
+.amh-t span{display:block;font-size:11px;color:var(--muted)}
+.amh-t b{display:block;font-size:12.5px;color:var(--text);margin-top:3px;font-variant-numeric:tabular-nums}
+.amh-t.next{background:var(--green-bg)}
+.amh-t.next b,.amh-t.next span{color:var(--green)}
+.amh-sec{font-size:13px;color:var(--muted);margin:2px 4px 10px;font-weight:600}
+.amh-apps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.amh-app{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 6px 10px;font-size:12px;
+  color:var(--text);display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;
+  box-shadow:var(--shadow-sm);font-family:inherit}
+.amh-app .ic{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  color:#fff;font-size:19px}
+</style>
+<style>
+.amh-sheet{position:fixed;inset:0;z-index:90;background:rgba(8,23,15,.45);display:none}
+.amh-sheet.open{display:block}
+.amh-panel{position:absolute;inset:auto 0 0 0;background:var(--card);border-radius:24px 24px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom));text-align:center}
+.amh-panel h3{margin:0 0 12px;font-size:16px;color:var(--green)}
+.amh-x{position:absolute;top:12px;left:12px;border:0;background:transparent;font-size:18px;color:var(--muted)}
+.amh-compass{width:150px;height:150px;margin:6px auto 10px;border-radius:50%;border:2px solid var(--line);position:relative;
+  background:radial-gradient(circle,var(--card2),var(--card))}
+.amh-needle{position:absolute;inset:0;display:flex;align-items:flex-start;justify-content:center;padding-top:8px;
+  font-size:22px;color:var(--green);transition:transform .4s ease}
+.amh-qdeg{font-size:22px;font-weight:700;color:var(--text)}
+.amh-qnote{font-size:12.5px;color:var(--muted);margin-top:6px}
+.amh-count{width:170px;height:170px;border-radius:50%;border:0;margin:8px auto 10px;display:block;
+  background:var(--green-bg);color:var(--green);font-size:46px;font-weight:700}
+</style>
+<style>.amh-legacy,.amh-legacy[hidden]{display:none!important}</style>
+<style>
+body[data-view="home"] header{background:transparent!important;color:var(--text)!important;box-shadow:none!important;padding:10px 16px 6px}
+body[data-view="home"] header::before,body[data-view="home"] header::after{display:none!important}
+body[data-view="home"] header h1{color:var(--text)!important}
+body[data-view="home"] header .sub{color:var(--muted)!important}
+body[data-view="home"] header .iconbtn{background:var(--card)!important;border:1px solid var(--line)!important;color:var(--text)!important}
+body[data-view="home"] .amh-top .amh-hij b,body[data-view="home"] .amh-day{display:none}
+body[data-view="home"] .amh-top{justify-content:flex-start}
+</style>
+<style>
+[data-theme="dark"] body[data-view="home"] header h1,
+[data-theme="dark"] body[data-view="home"] header .sub{color:#eef4ea!important}
+[data-theme="dark"] .amh-hij b,[data-theme="dark"] .amh-t b,[data-theme="dark"] .amh-app{color:#eef4ea!important}
+[data-theme="dark"] .amh-dhikr,[data-theme="dark"] .amh-times,[data-theme="dark"] .amh-app{
+  background:#0f241a!important;border-color:#1d3a2b!important}
+[data-theme="dark"] .amh-dt,[data-theme="dark"] .amh-t.next b,[data-theme="dark"] .amh-t.next span{color:#7fc89b!important}
+[data-theme="dark"] .amh-t.next{background:#16382a!important}
+[data-theme="dark"] .amh-go{background:#1d7a55!important}
+[data-theme="dark"] .amh-sec,[data-theme="dark"] .amh-hij span,[data-theme="dark"] .amh-t span{color:#9db3a4!important}
+[data-theme="dark"] .amh-settings{background:#0f241a!important;border-color:#1d3a2b!important;color:#9db3a4!important}
+</style>
 </head>
 <body>
 <div id="root" style="display: contents;">
@@ -434,11 +500,37 @@ nav button svg{width:24px;height:24px}
     <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c2.6 2.1 4.2 4 4.2 6.2H7.8C7.8 7 9.4 5.1 12 3z"></path><path d="M4.5 21v-7.5a7.5 7.5 0 0 1 15 0V21"></path><path d="M12 13.5V21M2.5 21h19"></path></svg></span>
     <div><h1>حصن المسلم</h1><div class="sub" id="today-line">الجمعة، 4 ديسمبر 2026م | 24 جمادى الآخرة 1448هـ</div></div>
   </div>
-  <button class="iconbtn" id="theme-btn" title="تبديل المظهر">🌙</button>
+  <button class="iconbtn" id="theme-btn" title="تبديل المظهر">☾</button>
 </header>
 <main>
   <!-- HOME -->
   <section class="view active" id="view-home">
+    <div class="amh">
+      <div class="amh-top">
+        <div class="amh-hij"><b id="amh-hijri">—</b><span id="amh-day">—</span></div>
+        <button class="amh-settings" onclick="showView('prayer')" aria-label="المواقيت">⚙</button>
+      </div>
+
+      <div class="amh-dhikr" id="amh-dhikr">
+        <div class="amh-dt" id="amh-dt">أذكار الصباح</div>
+        <div class="amh-ds" id="amh-ds">ابدأ يومك بالذكر — ٢٤ ذكرًا</div>
+        <button class="amh-go" id="amh-go" onclick="openSection('morning')">افتح أذكار الصباح</button>
+      </div>
+
+      <div class="amh-times" id="amh-times"></div>
+
+      <div class="amh-sec">تطبيقاتك اليومية</div>
+      <div class="amh-apps">
+        <a class="amh-app" href="mushaf.html"><span class="ic" style="background:linear-gradient(150deg,#0f7a5c,#0b3d2e)">م</span>المصحف</a>
+        <button class="amh-app" onclick="showView('hisn')"><span class="ic" style="background:linear-gradient(150deg,#3f8fd4,#1f5f9e)">☾</span>الأذكار</button>
+        <button class="amh-app" onclick="openQibla()"><span class="ic" style="background:linear-gradient(150deg,#c99b3b,#8a6a12)">◈</span>القبلة</button>
+        <button class="amh-app" onclick="openTasbih()"><span class="ic" style="background:linear-gradient(150deg,#8e6bb5,#5d4382)">◎</span>المسبحة</button>
+        <button class="amh-app" onclick="showView('dalail')"><span class="ic" style="background:linear-gradient(150deg,#3fa37a,#1d6b4c)">❁</span>دلائل الخيرات</button>
+        <button class="amh-app" onclick="showView('quran')"><span class="ic" style="background:linear-gradient(150deg,#b4623f,#7d3f27)">ت</span>التفسير</button>
+      </div>
+    </div>
+
+    <div class="amh-legacy" hidden>
     <div class="date-strip">
       <div class="ds"><b id="home-date-card">الجمعة، 4 ديسمبر 2026م</b><br><span id="home-hijri">24 جمادى الآخرة 1448هـ</span></div>
       <div class="ds" id="home-prayer-card"><h3>الصلاة القادمة: الفجر</h3><div class="countdown">01:59:01</div><div class="muted" style="text-align:center">موعدها 5:04 ص — القاهرة</div></div>
@@ -457,7 +549,8 @@ nav button svg{width:24px;height:24px}
       <button class="tile tile-teal" onclick="openFriday()"><span class="tile-in">أوراد يوم الجمعة<span class="tile-sub">سورة الكهف والصلوات</span></span></button>
     </div>
     <div class="home-note">المصدر: حصن المسلم للشيخ سعيد بن علي بن وهف القحطاني — نصوص الأذكار من islamic.app (sunnah.com) وملف Wisal المبني على HisnElmoslem_App. القرآن: نص عثماني من AlQuran Cloud (Tanzil). التقويم الهجري: جدول أم القرى (KACST/ICU). مواقيت الصلاة: خوارزمية PrayTimes — الهيئة المصرية العامة للمساحة (فجر 19.5° وعشاء 17.5°). دلائل الخيرات: نص الكتاب من موقع حقائق إيمانية (islamfacts.net)، وأسماء الله الحسنى من موقع salawat.net. النصوص والأذكار والتقويم الهجري ومواقيت الصلاة تعمل دون إنترنت. صوت القرآن للشيخ محمد صديق المنشاوي (مرتل) وصوت أذكار الصباح والمساء للشيخ مشاري راشد العفاسي يحتاجان إلى إنترنت للتشغيل.</div>
-  </section>
+      </div>
+</section>
 
   <!-- SECTION (morning/evening/chapter) -->
   <section class="view" id="view-section">
@@ -967,6 +1060,7 @@ function stopMisharyAudio(){
 /* ---------- navigation ---------- */
 let lastView = 'home';
 function showView(v){
+  document.body.dataset.view=v;
   if (v !== 'reader') stopQuranAudio();
   if (v !== 'section') stopMisharyAudio();
   document.querySelectorAll('.view').forEach(s => s.classList.remove('active'));
@@ -1319,5 +1413,88 @@ renderCalendar();
 setInterval(() => { if (document.getElementById('view-prayer').classList.contains('active') || document.getElementById('view-home').classList.contains('active')) renderPrayer(); }, 1000);
 </script>
 <script src="js/notifications.js"></script>
-<link rel="stylesheet" href="css/fonts-base64.css"><link rel="stylesheet" href="css/motion.css"><link rel="stylesheet" href="css/theme.css"><script src="js/ui-refresh.js"></script></body>
+<link rel="stylesheet" href="css/fonts-base64.css"><link rel="stylesheet" href="css/motion.css"><link rel="stylesheet" href="css/theme.css"><script src="js/ui-refresh.js"></script><script>
+(function(){
+  var AR='٠١٢٣٤٥٦٧٨٩';
+  function ar(n){ return String(n).replace(/\d/g, function(d){return AR[+d];}); }
+  function pad(n){ return n<10?('0'+n):(''+n); }
+  function fmtMins(m){ var h=Math.floor(m/60), mm=m%60; var h12=h%12; if(h12===0)h12=12; return ar(h12)+':'+ar(pad(mm))+(h<12?' ص':' م'); }
+  window.renderAmeenHome=function(){
+    try{
+      var hv=document.getElementById('view-home');
+      if(hv && hv.classList.contains('active') && !document.body.dataset.view) document.body.dataset.view='home';
+      var now=new Date();
+      var h=gregorianToHijri(now.getFullYear(), now.getMonth()+1, now.getDate()).h;
+      var hij=document.getElementById('amh-hijri'), day=document.getElementById('amh-day');
+      if(hij) hij.textContent=ar(h[2])+' '+HIJRI_MONTHS[h[1]-1]+' '+ar(h[0])+'هـ';
+      if(day) day.textContent=now.toLocaleDateString('ar-EG',{weekday:'long'})+' · '+ar(now.getDate())+' '+G_MONTHS[now.getMonth()]+' '+ar(now.getFullYear())+'م';
+      var hh=now.getHours();
+      var morning=(hh>=4 && hh<15);
+      var dt=document.getElementById('amh-dt'), ds=document.getElementById('amh-ds'), go=document.getElementById('amh-go');
+      if(dt) dt.textContent = morning?'أذكار الصباح':'أذكار المساء';
+      if(ds) ds.textContent = morning?'ابدأ يومك بالذكر — ٢٤ ذكرًا':'اختم يومك بالذكر — ٢٢ ذكرًا';
+      if(go){ go.textContent = morning?'افتح أذكار الصباح':'افتح أذكار المساء';
+        go.onclick=function(){ openSection(morning?'morning':'evening'); }; }
+      var times=prayerTimes(now.getFullYear(), now.getMonth()+1, now.getDate(), currentCity.lat, currentCity.lon, tzFor(now));
+      var nowMins=now.getHours()*60+now.getMinutes(), nextKey=null;
+      var list=PRAYER_NAMES.filter(function(p){return p[0]!=='sunrise';});
+      for(var i=0;i<list.length;i++){ if(times[list[i][0]].mins>nowMins){ nextKey=list[i][0]; break; } }
+      if(!nextKey) nextKey='fajr';
+      var box=document.getElementById('amh-times');
+      if(box) box.innerHTML=list.map(function(p){
+        return '<div class="amh-t'+(p[0]===nextKey?' next':'')+'"><span>'+p[1]+'</span><b>'+fmtMins(times[p[0]].mins)+'</b></div>';
+      }).join('');
+    }catch(e){}
+  };
+  window.addEventListener('load', function(){ setTimeout(window.renderAmeenHome, 60); });
+})();
+</script>
+<div id="amh-qibla" class="amh-sheet"><div class="amh-panel">
+  <button class="amh-x" onclick="document.getElementById('amh-qibla').classList.remove('open')">✕</button>
+  <h3>اتجاه القبلة</h3>
+  <div class="amh-compass"><div class="amh-needle" id="amh-needle">▲</div></div>
+  <div class="amh-qdeg" id="amh-qdeg">—</div>
+  <div class="amh-qnote" id="amh-qnote">من موقعك الحالي</div>
+</div></div>
+<div id="amh-tasbih" class="amh-sheet"><div class="amh-panel">
+  <button class="amh-x" onclick="document.getElementById('amh-tasbih').classList.remove('open')">✕</button>
+  <h3>المسبحة</h3>
+  <button id="amh-count" class="amh-count">٠</button>
+  <div class="amh-qnote">دوس على الرقم للتسبيح — <span id="amh-dhikr-name">سبحان الله</span></div>
+  <div class="rowbtns" style="margin-top:10px"><button onclick="resetTasbih()">↺ تصفير</button></div>
+</div></div>
+
+<script>
+var _tasbih=0;
+function openQibla(){
+  var sheet=document.getElementById('amh-qibla'); sheet.classList.add('open');
+  var lat1=currentCity.lat*Math.PI/180, lat2=21.4225*Math.PI/180;
+  var dLon=(39.8262-currentCity.lon)*Math.PI/180;
+  var y=Math.sin(dLon)*Math.cos(lat2);
+  var x=Math.cos(lat1)*Math.sin(lat2)-Math.sin(lat1)*Math.cos(lat2)*Math.cos(dLon);
+  var brg=(Math.atan2(y,x)*180/Math.PI+360)%360;
+  var n=document.getElementById('amh-needle');
+  var note=document.getElementById('amh-qnote');
+  document.getElementById('amh-qdeg').textContent=arNum(Math.round(brg))+'°';
+  note.textContent='من '+currentCity.name+' — '+ (brg<45?'شمال شرق':brg<135?'شرق':brg<225?'جنوب شرق':'شمال غرب');
+  if (n) n.style.transform='rotate('+brg+'deg)';
+  if (window.DeviceOrientationEvent){
+    window.addEventListener('deviceorientation', function(e){
+      if (e.alpha==null) return;
+      var head=(360-e.alpha)%360;
+      if (n) n.style.transform='rotate('+(brg-head)+'deg)';
+    });
+  }
+}
+function openTasbih(){
+  document.getElementById('amh-tasbih').classList.add('open');
+  paintTasbih();
+}
+function paintTasbih(){ var el=document.getElementById('amh-count'); if(el) el.textContent=arNum(_tasbih); }
+function resetTasbih(){ _tasbih=0; paintTasbih(); }
+document.addEventListener('click', function(e){
+  if (e.target && e.target.id==='amh-count'){ _tasbih++; paintTasbih(); }
+});
+</script>
+</body>
 </html>
