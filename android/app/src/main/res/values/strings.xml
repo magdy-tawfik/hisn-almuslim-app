@@ -2,6 +2,7 @@
 <resources>
     <string name="app_name">حصن المسلم</string>
     <string name="title_activity_main">حصن المسلم</string>
+    <string name="widget_desc">آية اليوم وذكر اليوم</string>
     <string name="package_name">com.magdy.hisnalmuslim</string>
     <string name="custom_url_scheme">com.magdy.hisnalmuslim</string>
 </resources>

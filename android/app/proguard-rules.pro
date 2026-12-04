@@ -19,3 +19,11 @@
 # If you keep the line number information, uncomment this to
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
+
+# Capacitor: الكلاسات بتتنادى بالـreflection (annotations + plugins + JS bridge)
+-keep @interface com.getcapacitor.** { *; }
+-keep class com.getcapacitor.** { *; }
+-keep class com.magdy.hisnalmuslim.** { *; }
+-keepattributes *Annotation*,Signature,InnerClasses,EnclosingMethod
+-keepclassmembers class * { @android.webkit.JavascriptInterface <methods>; }
+-dontwarn com.getcapacitor.**
