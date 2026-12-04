@@ -36,8 +36,9 @@ for i in 1 2 3 4; do tap "^التالي|^ابدأ|^تخطي|^تخطّي" ob$i; s
 sleep 2; shot home
 tap "^المزيد" more; sleep 2; shot drawer
 stap "^آيات تريح القلب" comfort; sleep 3; shot comfort
-restart; shot home2
-stap "تابع قراءتك|المصحف الورقي" mushaf; sleep 8; shot mushaf
+restart; tap "Don.t allow|لا تسمح" notif2; sleep 2; shot home2
+tap "^المزيد" more2; sleep 2
+stap "^المصحف" mushaf; sleep 9; shot mushaf
 tap "القراء" recs; sleep 2; shot recsheet
 tap "العفاسي|مشاري" reciter; sleep 3; shot reciter
 tap "^تشغيل" play; sleep 14; shot playing
