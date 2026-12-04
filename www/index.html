@@ -553,13 +553,13 @@ nav button svg{width:24px;height:24px}
     <div class="card">
       <h3>محوّل التاريخ</h3>
       <label>من ميلادي إلى هجري</label>
-      <input type="date" id="conv-g" onchange="convG2H()">
+      <input class="qhr-input" type="date" id="conv-g" onchange="convG2H()">
       <div id="conv-g-out" class="muted" style="margin-top:6px"></div>
       <label>من هجري إلى ميلادي</label>
       <div style="display:flex;gap:6px">
-        <input type="number" id="conv-h-d" min="1" max="30" placeholder="اليوم" style="flex:1">
+        <input class="qhr-input" type="number" id="conv-h-d" min="1" max="30" placeholder="اليوم" style="flex:1">
         <select id="conv-h-m" style="flex:2"><option value="1">محرم</option><option value="2">صفر</option><option value="3">ربيع الأول</option><option value="4">ربيع الآخر</option><option value="5">جمادى الأولى</option><option value="6">جمادى الآخرة</option><option value="7">رجب</option><option value="8">شعبان</option><option value="9">رمضان</option><option value="10">شوال</option><option value="11">ذو القعدة</option><option value="12">ذو الحجة</option></select>
-        <input type="number" id="conv-h-y" min="1318" max="1500" placeholder="السنة" style="flex:1">
+        <input class="qhr-input" type="number" id="conv-h-y" min="1318" max="1500" placeholder="السنة" style="flex:1">
       </div>
       <div class="rowbtns"><button onclick="convH2G()">تحويل</button></div>
       <div id="conv-h-out" class="muted" style="margin-top:6px"></div>
@@ -584,9 +584,9 @@ nav button svg{width:24px;height:24px}
     </div>
     <div class="card" id="notif-card">
       <h3 style="margin:0 0 6px">التنبيهات</h3>
-      <label class="notif-row"><input type="checkbox" role="switch" id="nt-enabled" onchange="notifUiSave()"> <span>تفعيل التنبيهات</span></label>
-      <label class="notif-row"><input type="checkbox" role="switch" id="nt-prayer" onchange="notifUiSave()"> <span>تنبيه عند دخول وقت كل صلاة</span></label>
-      <label class="notif-row"><input type="checkbox" role="switch" id="nt-adhkar" onchange="notifUiSave()"> <span>تذكير أذكار الصباح (بعد الشروق بساعة) والمساء (بعد العصر بساعة)</span></label>
+      <label class="notif-row qhr-switch"><input type="checkbox" role="switch" class="qhr-switch-input" id="nt-enabled" onchange="notifUiSave()"><span class="qhr-switch-track"><span class="qhr-switch-thumb"></span></span> <span>تفعيل التنبيهات</span></label>
+      <label class="notif-row qhr-switch"><input type="checkbox" role="switch" class="qhr-switch-input" id="nt-prayer" onchange="notifUiSave()"><span class="qhr-switch-track"><span class="qhr-switch-thumb"></span></span> <span>تنبيه عند دخول وقت كل صلاة</span></label>
+      <label class="notif-row qhr-switch"><input type="checkbox" role="switch" class="qhr-switch-input" id="nt-adhkar" onchange="notifUiSave()"><span class="qhr-switch-track"><span class="qhr-switch-thumb"></span></span> <span>تذكير أذكار الصباح (بعد الشروق بساعة) والمساء (بعد العصر بساعة)</span></label>
       <div class="muted" id="nt-status" style="margin-top:6px"></div>
       <div id="nt-preview"></div>
     </div>
@@ -1345,7 +1345,7 @@ renderCalendar();
 setInterval(() => { if (document.getElementById('view-prayer').classList.contains('active') || document.getElementById('view-home').classList.contains('active')) renderPrayer(); }, 1000);
 </script>
 <link rel="stylesheet" href="css/fonts-base64.css"><link rel="stylesheet" href="css/fonts.css"><link rel="stylesheet" href="css/motion.css"><link rel="stylesheet" href="css/theme.css"><link rel="stylesheet" href="css/night.css"><link rel="stylesheet" href="css/arabic-modern.css">
-<link rel="stylesheet" href="css/glass.css"><link rel="stylesheet" href="vendor/libs/frappe-charts.min.css"><script src="js/ui-refresh.js"></script>
+<link rel="stylesheet" href="css/glass.css"><link rel="stylesheet" href="css/qahera-lite.css"><link rel="stylesheet" href="vendor/libs/frappe-charts.min.css"><script src="js/ui-refresh.js"></script>
 <script src="js/offline-audio-config.js"></script><script src="js/offline-audio.js"></script><script src="js/dexie.min.js"></script><script src="js/ts-fsrs.umd.js"></script><script src="vendor/libs/countUp.umd.js"></script><script src="vendor/libs/frappe-charts.umd.js"></script><script src="js/toast.js"></script><script src="js/ruqyah.js"></script><script src="js/tasbih.js"></script><script src="js/wird.js"></script><script src="js/share-card.js"></script><script src="js/stats.js"></script><script src="js/asma-data.js"></script><script src="js/asma.js"></script><script src="js/duas-mawaqif-data.js"></script><script src="js/duas-mawaqif.js"></script><script src="js/hifz.js"></script><script src="js/sira-data.js"></script><script src="js/sira.js"></script><script src="js/situational.js"></script><script src="js/daily-verse.js"></script><script src="js/tafsir.js"></script><script src="js/night.js"></script><script src="js/quranic-duas-data.js"></script><script src="js/quranic-duas.js"></script><script src="js/after-prayer-data.js"></script><script src="js/after-prayer.js"></script><script src="js/mushaf-paper-index.js"></script><script src="js/mushaf-paper.js"></script><script src="js/home-drawer.js"></script><script src="js/nav5.js"></script><script src="js/notifications.js"></script><script src="js/search.js"></script><script src="js/notif-ui.js"></script>
 <script>
 /* Service Worker (Workbox) لكاش الـapp shell في المتصفح فقط. الصوت لا يُكَش. */
