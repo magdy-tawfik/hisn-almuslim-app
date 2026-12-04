@@ -48,8 +48,9 @@ jobs:
         with:
           name: smoke
           path: |
-            '*.png'
+            *.png
             logcat.txt
-            'ui-*.xml'
+            ui-*.xml
 # v2
 # ayahbar
+# fix
