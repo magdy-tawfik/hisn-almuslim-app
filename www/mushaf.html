@@ -1230,7 +1230,7 @@ footer.amf .navarrow{display:none!important}
 </div>
 <script>
 (function(){
-  var MIN=80, MAX=180, STEP=10, KEY='mushaf_zoom', DEF=100;
+  var MIN=80, MAX=140, STEP=10, KEY='mushaf_zoom', DEF=100;
   function getZ(){ var v=0; try{ v=parseInt(localStorage.getItem(KEY)||'0',10)||0; }catch(e){} return v?Math.max(MIN,Math.min(MAX,v)):DEF; }
   function apply(z){
     z=Math.max(MIN,Math.min(MAX,z));
