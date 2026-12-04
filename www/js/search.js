@@ -24,10 +24,30 @@
     return loading;
   }
   function esc(s){ return s.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]}); }
-  function row(d){
+  /* تظليل: بنبني نمط لكل كلمة يتخطى التشكيل وأشكال الحروف (أ/ا، ى/ي، ة/ه، ؤ/و) */
+  var DM = '[\\u0610-\\u061A\\u064B-\\u065F\\u0670\\u06D6-\\u06ED\\u0640]*';
+  var SHAPE = {'ا':'[اأإآٱ]','ي':'[يى]','ى':'[يى]','ه':'[ةه]','و':'[وؤ]','ئ':'[ئي]'};
+  function tokRe(t){
+    return t.split('').map(function(ch){
+      var base = SHAPE[ch] || ch.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      return base + DM;
+    }).join('');
+  }
+  function hl(text, toks){
+    if (!toks || !toks.length) return esc(text);
+    var re = new RegExp('(' + toks.map(tokRe).join('|') + ')', 'g');
+    var out = '', last = 0, m;
+    while ((m = re.exec(text))){
+      out += esc(text.slice(last, m.index)) + '<mark class="hl">' + esc(m[0]) + '</mark>';
+      last = m.index + m[0].length;
+      if (!m[0].length) re.lastIndex++;
+    }
+    return out + esc(text.slice(last));
+  }
+  function row(d, toks){
     var label = d.k==='ayah' ? d.title+' — آية '+arNum(d.i+1) : d.k==='chapter' ? 'باب: '+d.txt : 'ذكر — '+d.title;
     var t = d.txt.length>150 ? d.txt.slice(0,150)+'…' : d.txt;
-    return '<button class="listrow" data-k="'+d.k+'" data-a="'+(d.s||d.c)+'" data-b="'+(d.i==null?'':d.i)+'"><span class="grow">'+esc(t)+'<div class="meta">'+esc(label)+'</div></span><span class="chev">‹</span></button>';
+    return '<button class="listrow" data-k="'+d.k+'" data-a="'+(d.s||d.c)+'" data-b="'+(d.i==null?'':d.i)+'"><span class="grow">'+hl(t, toks)+'<div class="meta">'+esc(label)+'</div></span><span class="chev">‹</span></button>';
   }
   window.runGlobalSearch = function(){
     var box = document.getElementById('gs-results'), q = document.getElementById('gs-input').value;
@@ -47,7 +67,7 @@
       var fz = fuse.search(nq,{limit:60}).filter(function(r){return !seen.has(r.refIndex)}).map(function(r){return r.item});
       var all = exact.concat(fz).slice(0,80);
       document.getElementById('gs-count').textContent = all.length ? ('النتائج: '+arNum(all.length)+(exact.length?(' — تطابق مباشر: '+arNum(exact.length)):' — تطابق تقريبي')) : '';
-      box.innerHTML = all.length ? all.map(row).join('') : '<p class="muted">مفيش نتائج.</p>';
+      box.innerHTML = all.length ? all.map(function(d){ return row(d, toks); }).join('') : '<p class="muted">مفيش نتائج.</p>';
     });
   };
   document.addEventListener('click',function(e){
