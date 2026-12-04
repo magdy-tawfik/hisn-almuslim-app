@@ -34,3 +34,10 @@
 
 الخوارزمية في `www/js/notifications.js` مبنية على المعادلات الفلكية القياسية
 المستخدمة في PrayTimes.org، بمعاملات الهيئة المصرية العامة للمساحة.
+
+## 8. الكاش الأوفلاين للتطبيق (Service Worker)
+
+`www/sw.js` و`www/workbox-*.js` مولَّدان بأداة **Workbox** (workbox-build v7.4.1،
+https://github.com/GoogleChrome/workbox، ترخيص MIT، حقوق Google LLC). نص الترخيص:
+https://github.com/GoogleChrome/workbox/blob/v7/LICENSE. التوليد: `npm run build:sw`.
+الكاش للـapp shell فقط (HTML/JS/CSS/خطوط/صور/بيانات التطبيق)، ولا يُكَش أي صوت.

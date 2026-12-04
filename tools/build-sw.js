@@ -1,0 +1,18 @@
+// يولّد www/sw.js (Workbox، MIT) للـapp shell فقط. تشغيل: npm run build:sw
+// الصوت (mp3 وأي طلب لنطاق خارجي) مستبعد عمدًا: لا يُكَش.
+const { generateSW } = require('workbox-build');
+generateSW({
+  globDirectory: 'www',
+  globPatterns: ['**/*.{html,js,mjs,css,json,webmanifest,woff2,svg,png}'],
+  globIgnores: ['sw.js', 'workbox-*.js', '**/*.mp3', '**/*.map'],
+  swDest: 'www/sw.js',
+  maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
+  skipWaiting: true,
+  clientsClaim: true,
+  cleanupOutdatedCaches: true,
+  ignoreURLParametersMatching: [/^utm_/, /^fbclid$/],
+  runtimeCaching: [],
+}).then(({ count, size, warnings }) => {
+  console.log(`precached ${count} files, ${(size / 1048576).toFixed(2)} MB`);
+  warnings.forEach(w => console.warn(w));
+});
