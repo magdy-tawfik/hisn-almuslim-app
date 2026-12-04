@@ -58,14 +58,14 @@
   // params: Egyptian General Authority of Survey
   var METHOD = { fajr: 19.5, isha: 17.5, asrFactor: 1, maghribMinutes: 0 };
 
-  function prayerTimes(date, lat, lon, tzOffsetHours, params) {
+  function localPrayerTimes(date, lat, lon, tzOffsetHours, params) {
     params = params || METHOD;
     var jd = julian(date.getFullYear(), date.getMonth() + 1, date.getDate()) - lon / (15 * 24);
     var adjust = tzOffsetHours - lon / 15;
     var times = {};
     times.fajr = sunAngleTime(params.fajr, jd, lat, "ccw");
     times.sunrise = sunAngleTime(0.833, jd, lat, "ccw");
-    times.dhuhr = fixHour(12 - sunPosition(jd).eqt) + 1 / 60; // solar noon + 1 min
+    times.dhuhr = fixHour(12 - sunPosition(jd).eqt); // الزوال بدون زيادة (مطابق لقايمة المواقيت)
     times.asr = asrTime(jd, lat, params.asrFactor);
     times.maghrib = sunAngleTime(0.833, jd, lat, "cw") + params.maghribMinutes / 60;
     times.isha = sunAngleTime(params.isha, jd, lat, "cw");
@@ -76,6 +76,24 @@
         Math.floor(h), Math.round((h % 1) * 60), 0, 0);
     });
     return out;
+  }
+
+  // لو حاسبة المواقيت الرئيسية في الصفحة موجودة نستخدمها حرفيًا، فيطابق التنبيه قايمة المواقيت بالدقيقة.
+  function prayerTimes(date, lat, lon, tzOffsetHours, params) {
+    var appFn = window.prayerTimes;
+    if (!params && typeof appFn === "function") {
+      try {
+        var r = appFn(date.getFullYear(), date.getMonth() + 1, date.getDate(), lat, lon, tzOffsetHours);
+        if (r && r.fajr && typeof r.fajr.h === "number") {
+          var out = {};
+          ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"].forEach(function (k) {
+            out[k] = new Date(date.getFullYear(), date.getMonth(), date.getDate(), r[k].h, r[k].m, 0, 0);
+          });
+          return out;
+        }
+      } catch (e) {}
+    }
+    return localPrayerTimes(date, lat, lon, tzOffsetHours, params);
   }
 
   var PRAYERS = [
@@ -89,11 +107,17 @@
   var STORE_KEY = "adhkar-notif-settings";
 
   function settings() {
+    var s = { enabled: true, prayerAlerts: true, adhkarReminders: true, lat: 30.0444, lon: 31.2357, city: "القاهرة" };
     try {
       var raw = localStorage.getItem(STORE_KEY);
-      if (raw) return JSON.parse(raw);
+      if (raw) { var o = JSON.parse(raw); for (var k in o) s[k] = o[k]; }
     } catch (e) {}
-    return { enabled: true, lat: 30.0444, lon: 31.2357, city: "القاهرة", adhkarReminders: true };
+    // المدينة المختارة في شاشة المواقيت هي المرجع (مفتاح adhkar_city)
+    try {
+      var c = JSON.parse(localStorage.getItem("adhkar_city") || "null");
+      if (c && typeof c.lat === "number" && typeof c.lon === "number") { s.lat = c.lat; s.lon = c.lon; s.city = c.name; }
+    } catch (e) {}
+    return s;
   }
 
   function saveSettings(s) {
@@ -112,7 +136,7 @@
       var day = new Date();
       day.setDate(day.getDate() + d);
       var t = prayerTimes(day, s.lat, s.lon, -day.getTimezoneOffset() / 60);
-      PRAYERS.forEach(function (p) {
+      if (s.prayerAlerts !== false) PRAYERS.forEach(function (p) {
         if (t[p.key].getTime() > now) {
           list.push({
             id: id++,

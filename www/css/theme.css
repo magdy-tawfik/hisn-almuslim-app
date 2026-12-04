@@ -171,3 +171,6 @@ nav button.on{background:linear-gradient(135deg,#0a7d63,#0f9d8a)}
 .tile-gold{background:linear-gradient(135deg,#c9962b,#a4761c)}
 .tile-slate{background:linear-gradient(135deg,#3d4a57,#27313b)}
 .tile:not(.tile-teal):not(.tile-navy):not(.tile-brown):not(.tile-mauve):not(.tile-emerald):not(.tile-gold):not(.tile-slate){background:linear-gradient(135deg,#0a7d63,#064e3f)}
+
+.notif-row{display:flex;align-items:flex-start;gap:10px;margin:8px 0;font-size:14px;line-height:1.7}
+.notif-row input{width:20px;height:20px;margin-top:4px;flex:none}
