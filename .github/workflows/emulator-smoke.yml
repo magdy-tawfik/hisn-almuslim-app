@@ -49,5 +49,9 @@ jobs:
           name: smoke
           path: |
             smoke.png
+            home.png
+            more.png
+            comfort.png
             logcat.txt
-# 2.4
+            ui-*.xml
+# v2
