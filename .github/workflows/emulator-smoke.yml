@@ -42,6 +42,7 @@ jobs:
           api-level: 34
           arch: x86_64
           target: google_apis
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -memory 4096
           script: bash .github/emulator-smoke.sh
       - uses: actions/upload-artifact@v4
         if: always()
@@ -49,7 +50,7 @@ jobs:
           name: smoke
           path: |
             *.png
-            logcat.txt
+            *.txt
             ui-*.xml
 # v2
 # ayahbar
@@ -66,3 +67,4 @@ jobs:
 # r12
 # r13
 # r14
+# r15
