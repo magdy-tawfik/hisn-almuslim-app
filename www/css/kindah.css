@@ -145,3 +145,6 @@ html[data-look="kindah"] header{padding-top:calc(env(safe-area-inset-top,0px) + 
 .donut-start{font-size:14px;font-weight:800;color:#ff8a00;display:block;text-align:center;line-height:1.4}
 html[data-look="kindah"] #tb-n{font-size:64px;line-height:1;color:#fff;font-weight:800}
 html[data-look="kindah"] .tapbtn small,html[data-look="kindah"] .tapbtn span{font-size:13px}
+html[data-look="kindah"] header{height:auto!important;min-height:150px;box-sizing:border-box;display:flex!important;flex-direction:column;justify-content:flex-end;align-items:stretch;padding-top:calc(env(safe-area-inset-top,0px) + 40px)!important;padding-bottom:40px!important}
+html[data-look="kindah"] header .brand{align-items:flex-end}
+html[data-look="kindah"] .date-strip{margin-top:8px!important}
