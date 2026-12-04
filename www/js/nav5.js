@@ -3,12 +3,11 @@
   var I = function(p){ return '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + p + '</svg>'; };
   var TABS = [
     ['home', 'الرئيسية', "showView('home')", I('<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/>')],
-    ['quran', 'القرآن', 'quranHome()', I('<path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5Z"/><path d="M12 6v13"/>')],
-    ['adhkar', 'الأذكار', "showView('hisn')", I('<path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4Z"/><path d="M18 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8Z"/>')],
-    ['prayer', 'المواقيت', "showView('prayer')", I('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>')],
-    ['more', 'المزيد', 'hdOpen()', I('<rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/>')]
+    ['stats', 'إحصائيات', 'statsOpen()', I('<path d="M5 20V11M12 20V4M19 20v-7"/>')],
+    ['adhkar', 'الأذكار', "showView('hisn')", I('<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M8 8h7M8 12h7"/>')],
+    ['more', 'المزيد', 'hdOpen()', I('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6"/>')]
   ];
-  var MAP = { home:'home', quran:'quran', reader:'quran', hisn:'adhkar', section:'adhkar', prayer:'prayer', calendar:'prayer' };
+  var MAP = { home:'home', stats:'stats', tasbih:'adhkar', quran:'more', reader:'more', hisn:'adhkar', section:'adhkar', prayer:'more', calendar:'more' };
   function build(){
     var nav = document.querySelector('nav'); if (!nav) return;
     nav.classList.add('nav5');

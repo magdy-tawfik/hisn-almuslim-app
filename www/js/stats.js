@@ -19,8 +19,20 @@
   function legend(wd){ return WN.map(function(w){ return '<span><i style="background:'+(wd[w[0]]?w[2]:'#f3e7d3')+'"></i>'+w[1]+'</span>'; }).join(''); }
   function FR(){ return window.frappe || window['frappe-charts'] || null; }
   function chart(vals){ try { var h = document.getElementById('st-chart'); if (!h || !FR()) return; var v = vals.slice().reverse();
-    new (FR().Chart)(h, { type: 'line', height: 170, colors: [document.documentElement.getAttribute("data-look")==="kindah" ? "#f08a1c" : "#f6d98c"], lineOptions: { regionFill: 1, hideDots: 0, dotSize: 4 }, data: { labels: v.map(function(x){ return x[0]; }), datasets: [{ name: 'أذكار', values: v.map(function(x){ return x[1]; }) }] },
+    new (FR().Chart)(h, { type: 'bar', height: 190, colors: [document.documentElement.getAttribute("data-look")==="kindah" ? "#f7a81c" : "#f6d98c"], lineOptions: { regionFill: 1, hideDots: 0, dotSize: 4 }, data: { labels: v.map(function(x){ return x[0]; }), datasets: [{ name: 'أذكار', values: v.map(function(x){ return x[1]; }) }] },
       axisOptions: { xIsSeries: true, yAxisMode: 'tick' }, tooltipOptions: { formatTooltipY: function(d){ return ar(d); } } }); } catch(e){} }
+  var TD = ['سُبْحَانَ اللَّهِ','الْحَمْدُ لِلَّهِ','اللَّهُ أَكْبَرُ','لَا إِلَهَ إِلَّا اللَّهُ','أَسْتَغْفِرُ اللَّهَ','الصلاة على النبي ﷺ'];
+  function d1top(vals, tas){
+    var wk = vals.reduce(function(a, x){ return a + x[1]; }, 0), pw = 0; for (var i = 7; i < 14; i++){ var d = st.days[key(ago(i))]; pw += d ? d.t : 0; }
+    var delta = pw ? Math.round((wk - pw) / pw * 100) : null, goal = 700, p = Math.min(100, Math.round(wk / goal * 100));
+    var top = '—', mx = 0; if (tas && tas.c) Object.keys(tas.c).forEach(function(k){ if (tas.c[k] > mx){ mx = tas.c[k]; top = TD[k] || '—'; } });
+    var mosque = '<svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c2.6 2.1 4.2 4 4.2 6.2H7.8C7.8 7 9.4 5.1 12 3z"/><path d="M4.5 21v-7.5a7.5 7.5 0 0 1 15 0V21"/><path d="M10 21v-4h4v4"/></svg>';
+    var trophy = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 13v4M8 20h8"/></svg>';
+    var star = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 17l-5.4 2.8 1.1-6.1L3.2 9.4l6.1-.8z"/></svg>';
+    return '<div class="d1-card" style="text-align:start"><div class="muted" style="font-weight:700">إجمالي الأذكار هذا الأسبوع</div><div class="d1-week"><div class="d1-ring" style="--p:' + p + '">' + mosque + '</div><div><div class="big"><span class="cu" data-n="' + wk + '">' + ar(wk) + '</span></div>' + (delta === null ? '<div class="muted">ابدأ تسجيل أذكارك</div>' : '<div class="' + (delta >= 0 ? 'up' : 'down') + '">' + (delta >= 0 ? '↑ ' : '↓ ') + ar(Math.abs(delta)) + '٪ عن الأسبوع الماضي</div>') + '</div></div></div>' +
+      '<div class="d1-two"><div class="d1-mini"><div class="ic">' + star + '</div><div class="l">أكثر ذكر</div><div class="v" style="font-size:16px;line-height:1.7">' + top + '</div></div><div class="d1-mini"><div class="ic">' + trophy + '</div><div class="l">أيام الاستمرار</div><div class="v">' + ar(useStreak()) + ' <span style="font-size:13px;font-weight:600">يومًا</span></div></div></div>' +
+      '<div class="d1-card" style="text-align:start"><div class="muted" style="font-weight:700;margin-bottom:6px">تطور الذكر</div><div id="st-chart" style="direction:ltr"></div></div>';
+  }
   function render(){
     load(); var W = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'], max = 1, bars = '';
     var vals = []; for (var i = 6; i >= 0; i--){ var d = st.days[key(ago(i))], v = d ? d.t : 0; vals.push([W[ago(i).getDay()], v]); if (v > max) max = v; }
@@ -30,11 +42,11 @@
     if (wr && wr.days){ var full = Object.keys(wr.days).filter(function(k){ var o = wr.days[k]; return o.morning && o.quran && o.evening && o.sleep; }).length; extra += box(full, 'يوم أتممت فيه وردك'); }
     var tapsAll = sum(function(d){ return d.t; }), surahs = {}; Object.keys(st.days).forEach(function(k){ st.days[k].s.forEach(function(n){ surahs[n] = 1; }); });
     var wd = wr && wr.days && wr.days[key()] || {}, wdone = ['morning','quran','evening','sleep'].filter(function(k){ return wd[k]; }).length, pc = Math.round(wdone / 4 * 100);
-    el.innerHTML = '<button class="iconbtn" onclick="showView(\'home\')">‹ رجوع</button>' +
+    el.innerHTML = '<button class="iconbtn" onclick="showView(\'home\')">‹ رجوع</button>' + d1top(vals, tas) +
       '<div class="card"><h2>تقدّمك اليوم</h2><div class="donut-wrap"><div class="donut" style="--p:' + pc + ';--seg:' + segs(wd) + '"><b>' + (pc ? ar(pc) + '٪' : '<span class="donut-start">ابدأ وردك</span>') + '</b></div><div class="donut-leg">' + legend(wd) + '</div></div><div class="donut-cap">أكملت ' + ar(wdone) + ' من ٤ في وردك اليومي</div></div>' +
       '<div class="card"><h2>إحصائياتي</h2><div class="muted">تُحسب على جهازك فقط</div><div style="display:flex;flex-wrap:wrap;margin-top:6px">' +
       box(day().t, 'ذكر اليوم') + box(sum(function(d){ return d.t; }), 'إجمالي الأذكار') + box(useStreak(), 'أيام متتالية بالتطبيق') + box(Object.keys(surahs).length, 'سورة فتحتها من ١١٤') + extra + '</div></div>' +
-      '<div class="card"><h2 style="font-size:17px">أذكار آخر ٧ أيام</h2><div id="st-chart" style="direction:ltr;margin-top:6px">' + (FR() ? '' : '<div style="display:flex;gap:4px;margin-top:8px">' + bars + '</div>') + '</div></div>';
+      '';
     cu(); chart(vals);
   }
   window.statsOpen = function(){ render(); showView('stats'); };

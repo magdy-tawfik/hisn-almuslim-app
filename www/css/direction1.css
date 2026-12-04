@@ -1,0 +1,68 @@
+/* اتجاه ١: برتقالي/كريمي. يُحمَّل بعد kindah.css */
+html[data-look="kindah"]{--bg:#fff4e0;--text:#4a2c0a;--muted:#9a7b57;--btn:#f59e0b;--accent:#f59e0b;--green:#f59e0b;--gold:#f59e0b}
+html[data-look="kindah"],html[data-look="kindah"] body{background:linear-gradient(180deg,#fff6e4 0%,#fde9c8 100%) fixed!important;color:#4a2c0a;font-family:'Cairo',sans-serif}
+/* الهيدر */
+html[data-look="kindah"] header{background:url(../img/header-sunset.svg) center bottom/cover no-repeat,#f9b45e!important;min-height:130px;border-radius:0 0 34px 34px!important;box-shadow:0 10px 26px rgba(245,158,11,.25);padding-top:calc(env(safe-area-inset-top,0px) + 44px)!important;padding-bottom:20px!important;position:relative}
+html[data-look="kindah"] header h1{color:#4a2c0a;font-size:26px;font-weight:800;text-shadow:0 1px 0 rgba(255,255,255,.35)}
+html[data-look="kindah"] header .sub,html[data-look="kindah"] header #today-line{color:#6b4012!important;font-size:14px;font-weight:600}
+html[data-look="kindah"] header *{color:inherit}
+html[data-look="kindah"] header h1{color:#4a2c0a!important}
+html[data-look="kindah"] body:has(#view-home.active) header{min-height:230px}
+#d1-btns{display:none}
+html[data-look="kindah"] #d1-btns{display:flex!important;position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);left:14px;right:14px;justify-content:space-between;z-index:3}
+#d1-btns button{width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.35);color:#6b4012;display:flex;align-items:center;justify-content:center}
+/* التاب بار: ٤ تابات */
+html[data-look="kindah"] nav.nav5{left:0;right:0;bottom:0;border-radius:26px 26px 0 0;padding:8px 10px calc(env(safe-area-inset-bottom,0px) + 8px);background:rgba(255,248,236,.96)!important;border:0;box-shadow:0 -6px 24px rgba(245,158,11,.18)}
+html[data-look="kindah"] nav.nav5 .nav-pill{display:none}
+html[data-look="kindah"] nav.nav5 button{color:#a8896a}
+html[data-look="kindah"] nav.nav5 button.on{color:#e8730a;font-weight:800}
+html[data-look="kindah"] nav.nav5 button.on::after{display:none}
+html[data-look="kindah"] nav.nav5 button.on::before{content:"";position:absolute;top:-8px;width:26px;height:3px;border-radius:3px;background:#f59e0b}
+/* الرئيسية */
+html[data-look="kindah"] #view-home>.date-strip,html[data-look="kindah"] #kh-home .kh-dhikr,html[data-look="kindah"] #kh-home .kh-sec,html[data-look="kindah"] #kh-home .kh-li{display:none!important}
+#d1-home{display:none}
+html[data-look="kindah"] #d1-home{display:block;margin-top:-6px;position:relative;z-index:2}
+.d1-card{background:rgba(255,255,255,.92);border-radius:26px;padding:18px;box-shadow:0 10px 28px rgba(245,158,11,.2);margin-bottom:14px;text-align:center}
+.d1-badge{display:inline-flex;align-items:center;gap:6px;background:#f59e0b;color:#fff;border-radius:999px;padding:4px 16px;font-size:13px;font-weight:800;margin-bottom:12px}
+.d1-text{font-family:'Scheherazade New',serif;font-size:30px;line-height:2;color:#3a2108;margin:4px 0 10px}
+.d1-times{color:#9a7b57;font-size:13px;border-top:1px solid #f3e3c8;padding-top:10px;margin-bottom:12px}
+.d1-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:999px;background:linear-gradient(135deg,#f7a81c,#e8730a);color:#fff;font:inherit;font-weight:800;font-size:17px;padding:13px;box-shadow:0 8px 18px rgba(232,115,10,.35)}
+.d1-btn.white{background:#fff;color:#7a4a12;box-shadow:0 4px 14px rgba(245,158,11,.18)}
+.d1-btn.done{background:#e8f6e8;color:#2f7d32;box-shadow:none}
+.d1-start{display:flex;align-items:center;gap:12px;text-align:start}
+.d1-start b{display:block;font-size:16px;color:#4a2c0a}.d1-start small{color:#9a7b57;font-size:12.5px}
+.d1-start .ico{width:44px;height:44px;border-radius:50%;background:#fff0d9;color:#16a34a;display:flex;align-items:center;justify-content:center;flex:none}
+html[data-look="kindah"] #kh-home .kh-row{margin-top:0}
+/* الأذكار */
+.d1-tabs{display:flex;gap:8px;margin:12px 0}
+.d1-tabs button{flex:1;border:0;border-radius:999px;background:rgba(255,255,255,.8);color:#7a4a12;font:inherit;font-weight:700;padding:10px 6px}
+.d1-tabs button.on{background:linear-gradient(135deg,#f7a81c,#e8730a);color:#fff;box-shadow:0 6px 14px rgba(232,115,10,.3)}
+html[data-look="kindah"] #view-hisn .page-title{display:none}
+html[data-look="kindah"] #hisn-search{border-radius:999px!important;background:rgba(255,255,255,.9)!important;border:0!important;padding:13px 18px!important;box-shadow:0 4px 14px rgba(245,158,11,.12)}
+html[data-look="kindah"] .listrow{background:rgba(255,255,255,.9)!important;border:0!important;border-radius:20px;box-shadow:0 6px 18px rgba(245,158,11,.12)}
+html[data-look="kindah"] .listrow .num{font-size:0!important;width:44px;height:44px;border-radius:50%;background:#ffe9c7 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e8730a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 5.5C5 4 8 4 12 6c4-2 7-2 9-.5V19c-2-1.500-5-1.500-9 .5-4-2-7-2-9-.5z'/%3E%3Cpath d='M12 6v13.500'/%3E%3C/svg%3E") center/24px no-repeat;color:transparent;border:0}
+html[data-look="kindah"] .listrow .chev{color:#e8730a}
+/* المسبحة */
+.d1-beads{position:relative;width:300px;height:330px;margin:0 auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.d1-beads svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.d1-beads .num{position:absolute;left:0;right:0;top:92px;text-align:center;color:#4a2c0a}
+.d1-beads .num b{display:block;font-size:64px;line-height:1.1;font-weight:800}
+.d1-beads .num span{font-size:15px;color:#9a7b57}
+#tasbih-bead-wrap .d1-btn{margin:8px 0}
+/* الإحصائيات */
+.d1-week{display:flex;align-items:center;gap:16px}
+.d1-ring{width:96px;height:96px;border-radius:50%;background:conic-gradient(#f59e0b calc(var(--p)*1%),#fde3b8 0);display:flex;align-items:center;justify-content:center;position:relative;flex:none}
+.d1-ring::before{content:"";position:absolute;inset:9px;border-radius:50%;background:#fff}
+.d1-ring svg{position:relative;color:#e8730a}
+.d1-week .big{font-size:40px;font-weight:800;color:#4a2c0a;line-height:1.1}
+.d1-week .up{color:#16a34a;font-weight:700;font-size:14px}.d1-week .down{color:#dc2626;font-weight:700;font-size:14px}
+.d1-two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.d1-mini{background:rgba(255,255,255,.92);border-radius:22px;padding:14px;text-align:center;box-shadow:0 8px 22px rgba(245,158,11,.16)}
+.d1-mini .ic{width:38px;height:38px;border-radius:50%;background:#fff0d9;color:#e8730a;display:flex;align-items:center;justify-content:center;margin:0 auto 6px}
+.d1-mini .v{font-size:26px;font-weight:800;color:#4a2c0a}.d1-mini .l{font-size:12.5px;color:#9a7b57}
+html[data-look="kindah"] .frappe-chart .bar,html[data-look="kindah"] .frappe-chart rect.bar{fill:#f7a81c!important}
+html[data-look="kindah"] .card,html[data-look="kindah"] .dhikr,html[data-look="kindah"] .tile{background:rgba(255,255,255,.92)!important;border:0!important;border-radius:22px;box-shadow:0 8px 22px rgba(245,158,11,.14)}
+html[data-look="kindah"] .d1-ring{border-radius:50%}
+html[data-look="kindah"] .d1-beads #tb-n{color:#4a2c0a!important}
+html[data-look="kindah"] .d1-beads .num b{font-size:64px!important}
+html[data-look="kindah"] #view-home>#d1-home{display:block!important}
