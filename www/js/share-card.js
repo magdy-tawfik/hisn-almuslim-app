@@ -19,13 +19,26 @@
     ctx.strokeStyle = 'rgba(245,158,11,.35)'; ctx.lineWidth = 2; ctx.strokeRect(66, 66, W - 132, H - 132);
     ctx.textAlign = 'center'; ctx.direction = 'rtl';
     if (title){ ctx.fillStyle = '#b45309'; ctx.font = '700 42px ' + FAMH; ctx.fillText(bare(title), W / 2, 170); }
-    var maxW = W - 300, top = 240, bottom = H - 330, tailH = tail ? 96 : 0;
-    var sz = 76, lines = [], lh = 0;
+    var maxW = W - 300, top = 236, bottom = H - 240, tailH = tail ? 96 : 0;
+    function layAt(size){
+      ctx.font = '400 ' + size + 'px ' + FAM;
+      var l = [], h = Math.round(size * 1.85);
+      String(text).split('\n').forEach(function(para){ if (para.trim()) l = l.concat(wrap(ctx, para.trim(), maxW)); });
+      return { lines: l, lh: h, size: size };
+    }
+    var sz = 76, lines = [], lh = 0, lay;
     while (sz > 30){
-      ctx.font = '400 ' + sz + 'px ' + FAM; lh = Math.round(sz * 1.85); lines = [];
-      String(text).split('\n').forEach(function(para){ if (para.trim()) lines = lines.concat(wrap(ctx, para.trim(), maxW)); });
+      lay = layAt(sz); lines = lay.lines; lh = lay.lh;
       if (lines.length * lh <= bottom - top - tailH) break;
       sz -= 2;
+    }
+    /* ما نسيبهاش بكلمة واحدة معلقة في آخر سطر لو تصغير بسيط بيحلها */
+    if (lines.length > 1 && lines[lines.length - 1].indexOf(' ') < 0){
+      for (var tsz = sz - 2; tsz >= sz - 14 && tsz > 30; tsz -= 2){
+        var t = layAt(tsz);
+        if (t.lines.length * t.lh > bottom - top - tailH) continue;
+        if (t.lines.length > 1 && t.lines[t.lines.length - 1].indexOf(' ') >= 0){ sz = tsz; lines = t.lines; lh = t.lh; break; }
+      }
     }
     var total = lines.length * lh + tailH, y = top + Math.max(0, (bottom - top - total) / 2) + lh * .78;
     ctx.fillStyle = '#3a2108'; ctx.font = '400 ' + sz + 'px ' + FAM;
