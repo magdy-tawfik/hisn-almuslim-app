@@ -358,12 +358,27 @@ html[data-bg=white] .mz .lbl,html[data-bg=sepia] .mz .lbl,html[data-bg=gray] .mz
   function pageFont(p){
     return 'QCF_P'+('00'+p).slice(-3);
   }
+  // كاش الخطوط: بنحتفظ بخط آخر ٤ صفحات بس ونشيل الباقي من document.fonts
+  // (من غير كده تقليب ٦٠٤ صفحة بيجمع ٦٠٤ خطوط في الذاكرة)
+  const fontOrder=[];
+  const FONT_KEEP=4;
+  function evictFonts(){
+    while(fontOrder.length>FONT_KEEP){
+      const fam=fontOrder.shift();
+      const ff=loaded[fam];
+      if(ff && ff!==true){ try{ document.fonts.delete(ff); }catch(e){} }
+      delete loaded[fam];
+    }
+  }
   async function usePageFont(p){
     const fam=pageFont(p);
-    if(loaded[fam]){ $('body').style.fontFamily="'"+fam+"', 'Amiri Quran', serif"; return true; }
+    if(loaded[fam]){
+      const i=fontOrder.indexOf(fam); if(i>=0){ fontOrder.splice(i,1); fontOrder.push(fam); evictFonts(); }
+      $('body').style.fontFamily="'"+fam+"', 'Amiri Quran', serif"; return true;
+    }
     try{
       const ff=new FontFace(fam,'url(fonts/qpc-v1/'+fam+'.woff2)');
-      await ff.load(); document.fonts.add(ff); loaded[fam]=1;
+      await ff.load(); document.fonts.add(ff); loaded[fam]=ff; fontOrder.push(fam); evictFonts();
       $('body').style.fontFamily="'"+fam+"', 'Amiri Quran', serif";
       return true;
     }catch(e){ return false; }
