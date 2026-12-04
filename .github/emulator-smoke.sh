@@ -38,8 +38,10 @@ tap "^المزيد" more; sleep 2; shot drawer
 stap "^آيات تريح القلب" comfort; sleep 3; shot comfort
 restart; tap "Don.t allow|لا تسمح" notif2; sleep 2; shot home2
 tap "^المزيد" more2; sleep 2
-stap "^المصحف" mushaf; sleep 9; shot mushaf
-tap "القراء" recs; sleep 2; shot recsheet
+stap "^المصحف" mushaf; sleep 4; shot quranlist
+adb shell input tap 268 438; sleep 10; shot mushafpage
+adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1; adb pull /sdcard/u.xml ui-mushafpage.xml >/dev/null 2>&1
+tap "^القراء|اختيار القارئ" recs; sleep 2; shot recsheet
 tap "العفاسي|مشاري" reciter; sleep 3; shot reciter
 tap "^تشغيل" play; sleep 14; shot playing
 tap "فتح المشغل" expand; sleep 2; shot expanded
