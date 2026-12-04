@@ -105,3 +105,31 @@ html[data-night="1"] header{background:linear-gradient(180deg,rgba(24,16,8,.95),
 #toast-wrap{position:fixed;left:0;right:0;bottom:104px;display:flex;flex-direction:column;align-items:center;gap:8px;z-index:200;pointer-events:none}
 .toast{max-width:86vw;padding:11px 18px;border-radius:20px;background:linear-gradient(rgba(3,38,28,.55),rgba(3,38,28,.55)),rgba(255,255,255,.16);color:#fff;border:1px solid rgba(246,217,140,.55);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 12px 40px rgba(0,0,0,.3);font-size:14px;opacity:0;transform:translateY(12px);transition:opacity .22s,transform .22s}
 .toast.show{opacity:1;transform:none}
+
+/* ===== تصميم أ: تنقل ٥ تابات، هيدر مقوّس، دونات، ترحيب ===== */
+nav.nav5{display:flex;position:fixed;left:12px;right:12px;bottom:12px;padding:6px;gap:0;overflow:hidden;direction:rtl}
+nav.nav5 button{flex:1;position:relative;z-index:1;background:none!important;box-shadow:none!important;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 0 5px;font-size:10.5px;color:rgba(255,255,255,.75);border:0}
+nav.nav5 button svg{width:22px;height:22px}
+nav.nav5 button.on{color:#f6d98c;background:none;box-shadow:none}
+nav.nav5 .nav-pill{position:absolute;top:6px;bottom:6px;left:0;border-radius:20px;background:linear-gradient(135deg,rgba(246,217,140,.34),rgba(246,217,140,.12));border:1px solid rgba(246,217,140,.6);transition:transform .32s cubic-bezier(.3,1.2,.4,1),width .2s;z-index:0;box-shadow:0 4px 16px rgba(246,217,140,.25)}
+header{border-radius:0 0 32px 32px!important;padding-bottom:30px!important}
+#view-home>.date-strip{margin-top:-18px;position:relative;z-index:2}
+#onb{position:fixed;inset:0;z-index:500;background:var(--glass-bg);display:flex;align-items:center;justify-content:center;padding:24px;transition:opacity .3s}
+#onb.out{opacity:0;pointer-events:none}
+.onb-card{width:100%;max-width:360px;text-align:center;color:#fff}
+.onb-ic{width:124px;height:124px;margin:0 auto 22px;border-radius:40px;display:flex;align-items:center;justify-content:center;color:#f6d98c;background:rgba(255,255,255,.14);border:1px solid rgba(246,217,140,.55);box-shadow:0 12px 40px rgba(0,0,0,.25);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.onb-card h2{font-size:24px;margin:0 0 8px;font-weight:800}
+.onb-card p{margin:0 auto 22px;max-width:280px;color:rgba(255,255,255,.8);line-height:1.8}
+.onb-dots{display:flex;gap:7px;justify-content:center;margin-bottom:22px}
+.onb-dots i{width:8px;height:8px;border-radius:99px;background:rgba(255,255,255,.35);transition:width .25s,background .25s}
+.onb-dots i.on{width:26px;background:#f6d98c}
+.onb-btn{width:100%;padding:14px;border:0;border-radius:20px;font:inherit;font-weight:800;font-size:16px;background:linear-gradient(135deg,#f6d98c,#d5a63c);color:#3b2a00;box-shadow:0 10px 24px rgba(213,166,60,.45)}
+/* دونات الإحصائيات */
+.donut{--p:0;width:130px;height:130px;border-radius:50%;margin:8px auto;background:conic-gradient(#f6d98c calc(var(--p)*1%),rgba(255,255,255,.16) 0);display:flex;align-items:center;justify-content:center;position:relative}
+.donut::before{content:"";position:absolute;inset:14px;border-radius:50%;background:#0a4a3b}
+html[data-theme="dark"] .donut::before{background:#06241c}
+html[data-night="1"] .donut::before{background:#1a1209}
+.donut b{position:relative;font-size:28px;color:#fff}
+.donut-cap{text-align:center;color:var(--muted);font-size:12.5px}
+nav.nav5{background:linear-gradient(rgba(4,36,27,.78),rgba(4,36,27,.78)),rgba(255,255,255,.12)!important}
+html[data-night="1"] nav.nav5{background:linear-gradient(rgba(20,12,4,.8),rgba(20,12,4,.8)),rgba(255,235,200,.1)!important}
