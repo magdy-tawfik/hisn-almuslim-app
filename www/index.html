@@ -279,6 +279,46 @@ body[data-view="home"] .amh-top{justify-content:flex-start}
 [data-theme="dark"] .amh-sec,[data-theme="dark"] .amh-hij span,[data-theme="dark"] .amh-t span{color:#9db3a4!important}
 [data-theme="dark"] .amh-settings{background:#0f241a!important;border-color:#1d3a2b!important;color:#9db3a4!important}
 </style>
+<style>
+[data-theme="dark"] .brand-mark{background:#123024!important;border-color:#26493a!important;color:#e8c46a!important}
+[data-theme="dark"] nav{background:#0f241a!important;border-color:#1d3a2b!important;box-shadow:0 -2px 14px rgba(0,0,0,.5)!important}
+[data-theme="dark"] nav button{color:#9db3a4!important}
+[data-theme="dark"] nav button.on{background:#16382a!important;color:#7fc89b!important}
+</style>
+<style>
+.amh-resume{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);
+  border-radius:18px;padding:12px 14px;margin-bottom:12px;text-decoration:none;color:var(--text);box-shadow:var(--shadow-sm)}
+.amh-r-ic{width:38px;height:38px;border-radius:12px;background:var(--green-bg);color:var(--green);display:flex;
+  align-items:center;justify-content:center;font-size:17px}
+.amh-r-tx{flex:1;min-width:0}
+.amh-r-tx b{display:block;font-size:13.5px}
+.amh-r-tx span{font-size:12px;color:var(--muted)}
+.amh-r-go{font-size:12.5px;color:var(--green);font-weight:700}
+.amh-goal{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin-bottom:16px;box-shadow:var(--shadow-sm)}
+.amh-g-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.amh-g-top b{font-size:13.5px}
+.amh-g-edit{border:0;background:transparent;color:var(--green);font-size:12px;font-weight:700}
+.amh-g-bar{height:7px;border-radius:99px;background:var(--green-bg);overflow:hidden}
+.amh-g-bar i{display:block;height:100%;width:0;background:var(--green);border-radius:99px;transition:width .3s ease}
+.amh-g-sub{font-size:11.5px;color:var(--muted);margin-top:6px}
+[data-theme="dark"] .amh-resume,[data-theme="dark"] .amh-goal{background:#0f241a!important;border-color:#1d3a2b!important}
+[data-theme="dark"] .amh-r-tx b,[data-theme="dark"] .amh-g-top b{color:#eef4ea!important}
+[data-theme="dark"] .amh-g-bar{background:#16382a!important}
+</style>
+<style>
+body[data-view="home"] header{background:#ffffff!important;background-image:none!important;box-shadow:none!important;
+  border-bottom:1px solid #eceff0!important;padding:10px 16px 8px!important}
+body[data-view="home"] header::before,body[data-view="home"] header::after{display:none!important;background:none!important}
+body[data-view="home"] header h1{color:#15211a!important}
+body[data-view="home"] header .sub{color:#6f7a72!important}
+body[data-view="home"] header .iconbtn{background:#f4f6f5!important;border:1px solid #e3e6e2!important;color:#15211a!important}
+body[data-view="home"] .brand-mark{background:#eef7f4!important;border-color:#d5e9e4!important;color:#1f9e8f!important}
+[data-theme="dark"] body[data-view="home"] header{background:#0e100f!important;border-bottom-color:#1d3a2b!important}
+[data-theme="dark"] body[data-view="home"] header h1{color:#eef4ea!important}
+[data-theme="dark"] body[data-view="home"] header .sub{color:#9db3a4!important}
+[data-theme="dark"] body[data-view="home"] header .iconbtn{background:#12211a!important;border-color:#1d3a2b!important;color:#eef4ea!important}
+[data-theme="dark"] body[data-view="home"] .brand-mark{background:#123024!important;border-color:#26493a!important;color:#e8c46a!important}
+</style>
 </head>
 <body>
 <div id="root" style="display: contents;">
@@ -518,6 +558,18 @@ nav button svg{width:24px;height:24px}
       </div>
 
       <div class="amh-times" id="amh-times"></div>
+
+      <a class="amh-resume" id="amh-resume" href="mushaf.html">
+        <span class="amh-r-ic">◧</span>
+        <span class="amh-r-tx"><b>آخر موضع قراءة</b><span id="amh-r-sub">ابدأ من صفحة ١</span></span>
+        <span class="amh-r-go">كمّل ›</span>
+      </a>
+
+      <div class="amh-goal">
+        <div class="amh-g-top"><b>هدفك اليومي</b><button id="amh-g-edit" class="amh-g-edit">تغيير</button></div>
+        <div class="amh-g-bar"><i id="amh-g-fill"></i></div>
+        <div class="amh-g-sub" id="amh-g-sub">٠ من ٤ صفحات</div>
+      </div>
 
       <div class="amh-sec">تطبيقاتك اليومية</div>
       <div class="amh-apps">
@@ -1495,6 +1547,41 @@ function resetTasbih(){ _tasbih=0; paintTasbih(); }
 document.addEventListener('click', function(e){
   if (e.target && e.target.id==='amh-count'){ _tasbih++; paintTasbih(); }
 });
+</script>
+<script>
+(function(){
+  function goalGet(){ try{ return parseInt(localStorage.getItem('mushaf_goal')||'4',10)||4; }catch(e){ return 4; } }
+  function readToday(){
+    try{
+      var k='mushaf_read_'+new Date().toISOString().slice(0,10);
+      var o=JSON.parse(localStorage.getItem(k)||'{}');
+      return Object.keys(o).length;
+    }catch(e){ return 0; }
+  }
+  window.renderHomeProgress=function(){
+    var page=1; try{ page=parseInt(localStorage.getItem('mushaf_page')||'1',10)||1; }catch(e){}
+    var res=document.getElementById('amh-resume');
+    var sub=document.getElementById('amh-r-sub');
+    if(res){ res.href='mushaf.html#'+page; }
+    if(sub) sub.textContent='صفحة '+arNum(page)+' من ٦٠٤';
+    var goal=goalGet(), done=readToday();
+    var fill=document.getElementById('amh-g-fill'), gs=document.getElementById('amh-g-sub');
+    var pct=Math.min(100, Math.round(done/goal*100));
+    if(fill) fill.style.width=pct+'%';
+    if(gs) gs.textContent=arNum(done)+' من '+arNum(goal)+' صفحات'+(done>=goal?' — خلصت هدفك ✓':'');
+    var edit=document.getElementById('amh-g-edit');
+    if(edit && !edit.dataset.wired){
+      edit.dataset.wired='1';
+      edit.onclick=function(){
+        var opts=[2,4,6,10,20];
+        var cur=goalGet(); var i=opts.indexOf(cur); var next=opts[(i+1)%opts.length];
+        try{ localStorage.setItem('mushaf_goal',String(next)); }catch(e){}
+        window.renderHomeProgress();
+      };
+    }
+  };
+  window.addEventListener('load', function(){ setTimeout(window.renderHomeProgress, 120); });
+})();
 </script>
 </body>
 </html>
