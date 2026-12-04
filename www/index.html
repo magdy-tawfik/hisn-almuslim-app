@@ -1012,13 +1012,13 @@ function goBack(){ showView(lastView); }
 const SECTIONS = {
   morning: { title: 'أذكار الصباح', sub: 'من بعد صلاة الفجر حتى شروق الشمس', items: () => DATA.morning },
   evening: { title: 'أذكار المساء', sub: 'من بعد صلاة العصر حتى غروب الشمس', items: () => DATA.evening },
-  salawat: { title: 'الصلوات على النبي ﷺ', sub: SALAWAT_VIRTUE + ' — حصن المسلم، الباب 107: فضل الصلاة على النبي ﷺ', items: () => SALAWAT },
+  salawat: { title: 'الصلوات على النبي ﷺ', sub: SALAWAT_VIRTUE, items: () => SALAWAT },
 };
 let curSection = null;
 function sectionInfo(key){
   if (SECTIONS[key]) return SECTIONS[key];
   const n = +key.slice(2), ch = DATA.chapters.find(c => c.n === n);
-  return { title: ch.ar, sub: 'حصن المسلم — الباب ' + arNum(ch.n), items: () => ch.items };
+  return { title: ch.ar, sub: '', items: () => ch.items };
 }
 function sectionProgress(key, items){
   let done = 0; items.forEach((it, i) => { if (remaining(key, i, it.r) === 0) done++; });
