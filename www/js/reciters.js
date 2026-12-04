@@ -12,6 +12,36 @@
 
   var list = null, idx = 0, audio = null, pSurah = 1, curSrc = '', startPos = 0, posSavedAt = 0, booted = false;
   var speed = 1, loopSurah = false, abA = null, abB = null, sleepAt = 0, sleepTimer = null, stallTimer = null;
+  /* ===== توقيتات الآيات (quran.com v4 / segments) ===== */
+  var T = {qid:0, surah:0, verses:null, url:''}, repeatAyah = false, hlKey = '', hlBusy = false;
+  function idbOpen(){ return new Promise(function(res,rej){ var r; try{ r = indexedDB.open('hisn_timings',1); }catch(e){ return rej(e); }
+    r.onupgradeneeded=function(){ try{ r.result.createObjectStore('t'); }catch(e){} };
+    r.onsuccess=function(){ res(r.result); }; r.onerror=function(){ rej(r.error); }; }); }
+  function idbGet(k){ return idbOpen().then(function(db){ return new Promise(function(res,rej){
+    var q=db.transaction('t','readonly').objectStore('t').get(k); q.onsuccess=function(){ res(q.result||null); }; q.onerror=function(){ rej(q.error); }; }); }); }
+  function idbSet(k,v){ return idbOpen().then(function(db){ return new Promise(function(res,rej){
+    var tr=db.transaction('t','readwrite'); tr.objectStore('t').put(v,k);
+    tr.oncomplete=function(){ res(1); }; tr.onerror=function(){ rej(tr.error); }; }); }); }
+  function loadTimings(qid, surah){
+    if(T.verses && T.surah===surah && T.qid===qid) return Promise.resolve(T);
+    var key='t'+qid+'_'+surah;
+    return idbGet(key).catch(function(){ return null; }).then(function(c){
+      if(c && c.verses && c.verses.length){ T=c; return T; }
+      return fetch('https://api.quran.com/api/v4/chapter_recitations/'+qid+'/'+surah+'?segments=true')
+        .then(function(r){ if(!r.ok) throw new Error('http '+r.status); return r.json(); })
+        .then(function(d){
+          var af=(d && d.audio_file) || d || {}, ts=af.timestamps || [];
+          if(!ts.length) throw new Error('no-timings');
+          var v=ts.map(function(x){
+            var w0 = (x.segments && x.segments[0] && x.segments[0][1] != null) ? x.segments[0][1] : x.timestamp_from;
+            return {key:x.verse_key, from: Math.min(x.timestamp_from, w0)/1000, to: x.timestamp_to/1000};
+          });
+          T={qid:qid, surah:surah, verses:v, url:af.audio_url||''};
+          idbSet(key, T).catch(function(){});
+          return T;
+        });
+    });
+  }
 
   function fileUrl(r, s) {
     var n = ('00' + s).slice(-3);
@@ -50,7 +80,7 @@
 
   function build(s) {
     var r = list[idx]; if (!r) return null;
-    var url = fileUrl(r, s);
+    var url = (r.q && T.url && T.surah===s) ? T.url : fileUrl(r, s);
     if (curSrc === url && audio) return audio;
     if (audio) { audio.pause(); audio.src = ''; }
     audio = new Audio();
@@ -73,6 +103,16 @@
     });
     audio.addEventListener('timeupdate', function () {
       paintTime();
+      if(T.verses && T.surah===pSurah){
+        var t=audio.currentTime, vs=T.verses, k=-1, i;
+        for(i=0;i<vs.length;i++){ if(t>=vs[i].from && t<vs[i].to){ k=i; break; } }
+        if(k<0 && vs.length && t>=vs[vs.length-1].to) k=vs.length-1;
+        if(k>=0){
+          var parts=vs[k].key.split(':'), sN=parseInt(parts[0],10), aN=parseInt(parts[1],10);
+          if(vs[k].key!==hlKey){ hlKey=vs[k].key; if(window.__markAyah) window.__markAyah(sN,aN); }
+          if(repeatAyah && t>=vs[k].to-0.12){ try{ audio.currentTime=vs[k].from+0.02; }catch(e){} }
+        }
+      }
       if (abA !== null && abB !== null && audio.currentTime >= abB) { try { audio.currentTime = abA; } catch (e) {} }
       var now = Date.now();
       if (now - posSavedAt > 3000) {
@@ -90,11 +130,9 @@
       if (!audio || audio.paused) { setStatus('التحميل واقف — اتأكد من النت وجرّب «إعادة».'); $('p-retry').hidden = false; }
     }, 15000);
   }
-  function play() {
-    if (!list) return;
-    var a = build(pSurah); if (!a) return;
+  function startPlay(a){
+    if(!a) return;
     $('p-retry').hidden = true;
-    setStatus('بيحمّل…');
     armStall();
     var p = a.play();
     if (p && p.catch) p.catch(function () { setPlayingIcon(false); setStatus('التشغيل محتاج دوسة تانية، أو النت واقف.'); $('p-retry').hidden = false; });
@@ -104,7 +142,23 @@
       startPos = 0;
     }
   }
+  function play() {
+    if (!list) return;
+    var r = list[idx]; if (!r) return;
+    if (r.q && !(T.verses && T.surah === pSurah && T.qid === r.q)) {
+      if (hlBusy) return; hlBusy = true;
+      setStatus('بيحمّل توقيتات الآيات…');
+      loadTimings(r.q, pSurah).then(function(){ hlBusy = false; startPlay(build(pSurah)); })
+        .catch(function(){ hlBusy = false; T = {qid:r.q, surah:pSurah, verses:null, url:''};
+          setStatus('التوقيت مش متاح دلوقتي — التظليل متوقف، الصوت شغال');
+          startPlay(build(pSurah)); });
+      return;
+    }
+    setStatus('بيحمّل…');
+    startPlay(build(pSurah));
+  }
   function pause() { if (audio) audio.pause(); }
+  function clearHl(){ hlKey=''; if(window.__clearAyah) window.__clearAyah(); }
   function toggle() { if (audio && !audio.paused) pause(); else play(); }
   function goSurah(delta) {
     var s = pSurah + delta;
@@ -131,6 +185,7 @@
   function paintChips() {
     var sp = $('ps-speed'); if (sp) { sp.textContent = 'السرعة ' + ar(speed).replace('٠', '0') + '×'; sp.classList.toggle('on', speed !== 1); }
     var lp = $('ps-loop'); if (lp) lp.classList.toggle('on', loopSurah);
+    var ayc=$('ps-ayah'); if(ayc){ ayc.classList.toggle('on', repeatAyah); ayc.textContent = T.verses ? 'تكرار الآية' : 'تكرار الآية (مش متاح)'; }
     var ab = $('ps-ab'); if (ab) ab.classList.toggle('on', abA !== null);
     var sl = $('ps-sleep'); if (sl) sl.classList.toggle('on', !!sleepTimer);
   }
@@ -157,6 +212,7 @@
     $('rec-list').onclick = function (e) {
       var b = e.target.closest('.rec-row'); if (!b) return;
       idx = parseInt(b.dataset.i, 10); save('reciter_idx', String(idx));
+      clearHl(); T={qid:0,surah:0,verses:null,url:''}; paintChips();
       $('rec-sheet').classList.remove('open');
       paint();
       var wasPlaying = audio && !audio.paused;
@@ -178,6 +234,12 @@
       save('audio_speed', String(speed)); paintChips();
     };
     $('ps-loop').onclick = function () { loopSurah = !loopSurah; paintChips(); };
+    var ay=document.getElementById('ps-ayah');
+    if(ay) ay.onclick=function(){
+      repeatAyah=!repeatAyah;
+      if(repeatAyah && !T.verses) setStatus('تكرار الآية محتاج توقيتات — القارئ ده مش مغطى');
+      paintChips();
+    };
     $('ps-ab').onclick = function () {
       if (!audio) return;
       if (abA === null) { abA = Math.floor(audio.currentTime); abB = null; setStatus('حددت بداية المقطع — دوس تاني عند نهاية المقطع'); }

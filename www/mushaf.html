@@ -228,6 +228,7 @@
       <button id="ps-speed" class="chip">السرعة ١×</button>
       <button id="ps-loop" class="chip">تكرار السورة</button>
       <button id="ps-ab" class="chip">تكرار مقطع</button>
+      <button id="ps-ayah" class="chip">تكرار الآية</button>
       <button id="ps-sleep" class="chip">مؤقت نوم</button>
       <button id="ps-share" class="chip">مشاركة</button>
     </div>
@@ -667,6 +668,31 @@
       LAYOUT=layout;
       window.__mushaf={page:()=>cur, go:p=>go(p), surah:()=>pageSurah(cur), name:n=>NAMES[n]||'', perpage:()=>PAGE_FONT};
       window.__refit=function(){ try{ if(PAGE_FONT) fixedLayout(); else fitPage(); }catch(e){} };
+      // تظليل الآية الجارية + خريطة آية → صفحة
+      let AP=null;
+      function ayahPage(sN,aN){
+        if(!AP){ AP={};
+          try{ (LAYOUT||[]).forEach(function(pg,ix){
+            const txt=JSON.stringify(pg), re=/data-s=\\"(\\d+)\\" data-a=\\"(\\d+)\\"/g; let m;
+            while((m=re.exec(txt))) AP[m[1]+':'+m[2]]=ix+1;
+          }); }catch(e){}
+        }
+        return AP[sN+':'+aN]||0;
+      }
+      function hlEl(el){
+        document.querySelectorAll('#body .ayah.playing').forEach(function(x){ x.classList.remove('playing'); });
+        el.classList.add('playing');
+        const r=el.getBoundingClientRect();
+        if(r.top<70 || r.bottom>window.innerHeight-150){ try{ el.scrollIntoView({block:'center',behavior:'smooth'}); }catch(e){ try{ el.scrollIntoView(); }catch(e2){} } }
+      }
+      window.__markAyah=function(sN,aN){
+        const sel='#body .ayah[data-s="'+sN+'"][data-a="'+aN+'"]';
+        const el=document.querySelector(sel);
+        if(el){ hlEl(el); return; }
+        const pg=ayahPage(sN,aN);
+        if(pg && pg!==cur){ go(pg); setTimeout(function(){ const e2=document.querySelector(sel); if(e2) hlEl(e2); },320); }
+      };
+      window.__clearAyah=function(){ document.querySelectorAll('#body .ayah.playing').forEach(function(x){ x.classList.remove('playing'); }); };
       // سحب بين الصفحات + تسجيل الصفحة المقروءة اليوم
       (function(){
         let sx=0, sy=0, t0=0, moved=false;
@@ -1055,6 +1081,12 @@ footer.amf #aa-btn{font-size:13px!important;font-weight:700;letter-spacing:-.5px
   bottom:calc(4px + env(safe-area-inset-bottom))!important;background:var(--g-l)!important;border:1.2px solid var(--g)!important;
   color:var(--g)!important;font-weight:700!important;border-radius:9px 2px 9px 2px!important;padding:1px 11px!important;font-size:12px!important}
 [data-bg=night] #pg-num{background:#16241c!important;color:#8fd3ae!important;border-color:#2f7d5f!important}
+</style>
+<style>
+/* تظليل الآية الجارية */
+.ayah.playing{background:rgba(47,125,95,.14)!important;border-radius:7px;
+  box-shadow:0 0 0 2px rgba(47,125,95,.22),0 2px 8px rgba(47,125,95,.12);transition:background .15s ease}
+[data-bg=night] .ayah.playing{background:rgba(143,211,174,.18)!important;box-shadow:0 0 0 2px rgba(143,211,174,.28)}
 </style>
 </body>
 </html>
