@@ -442,6 +442,7 @@ html[data-bg=white] .mz .lbl,html[data-bg=sepia] .mz .lbl,html[data-bg=gray] .mz
     ay.classList.add('v1');
     lns.forEach(function(el){ el.style.whiteSpace='nowrap'; el.style.lineHeight='1'; el.style.margin='0'; el.style.height=''; });
     ay.style.lineHeight='1'; ay.style.overflow='visible'; ay.style.paddingTop='0';
+    ay.querySelectorAll('.surah-head').forEach(function(el){ el.style.removeProperty('margin-bottom'); });
     const REF=100;
     lns.forEach(function(el){ el.style.fontSize=REF+'px'; });
     ay.style.fontSize=REF+'px';
@@ -488,9 +489,32 @@ html[data-bg=white] .mz .lbl,html[data-bg=sepia] .mz .lbl,html[data-bg=gray] .mz
     ay.style.fontSize=size+'px'; ay.style.lineHeight=lhUse+'px';
     // لو لسه في فراغ بعد السقف: توسيط رأسي
     ay.style.paddingTop='0';
-    let bt=1e9, bb=-1e9; for(const c of ay.children){const r=c.getBoundingClientRect(); if(r.height>0){if(r.top<bt)bt=r.top; if(r.bottom>bb)bb=r.bottom;}}
-    const blockH=(bb>bt)?Math.round(bb-bt):0;
-    ay.style.paddingTop=(sizeFill>capSize && blockH<hFit)?Math.round((hFit-blockH)/2)+'px':'0';
+    // أول إطار سورة يفضل ملزوق فوق؛ التكبير والتوسيط على بلوك الآيات اللي تحته في المساحة الباقية
+    const kids=Array.prototype.slice.call(ay.children).filter(function(c){ return c.getBoundingClientRect().height>0; });
+    kids.forEach(function(c){ if(c.dataset&&c.dataset.mt){ c.style.marginTop=''; delete c.dataset.mt; } });
+    const top0=kids.length?kids[0].getBoundingClientRect().top:0;
+    const bot=kids.length?kids[kids.length-1].getBoundingClientRect().bottom:0;
+    const blockH=kids.length?Math.round(bot-top0):0;
+    let headIdx=-1; for(let i=0;i<kids.length;i++){ if(kids[i].classList&&kids[i].classList.contains('surah-head')){ headIdx=i; break; } }
+    if(sizeFill>capSize && kids.length){
+      const hb=(headIdx>=0)?kids[headIdx].getBoundingClientRect().bottom:top0;
+      const pbEl=document.getElementById('player');
+      const pbTop=(pbEl&&!pbEl.hidden&&pbEl.getBoundingClientRect().height>0)?pbEl.getBoundingClientRect().top:null;
+      const hC=(pbTop?Math.min(pbTop-8,window.innerHeight-95):(top0+hFit))-top0;
+      const rest=hC-((headIdx>=0)?(hb-top0):0)-(bot-hb);
+      if(rest>8){
+        const applyGap=function(v){ if(headIdx>=0){ kids[headIdx].style.setProperty('margin-bottom',Math.round(v)+'px','important'); } else { ay.style.paddingTop=Math.round(v)+'px'; } };
+        let g=rest/2; applyGap(g);
+        if(headIdx>=0 && headIdx+1<kids.length){
+          const hb2=kids[headIdx].getBoundingClientRect().bottom;
+          const at=kids[headIdx+1].getBoundingClientRect().top;
+          const bb2=kids[kids.length-1].getBoundingClientRect().bottom;
+          const ga=at-hb2, gb=(top0+hC)-bb2;
+          const g2=g+(gb-ga)/2;
+          if(g2>0 && Math.abs(g2-g)>1){ g=g2; applyGap(g); }
+        }
+      }
+    }
     window.__fit={mode:'perpage',size:size,lineH:lhUse,lines:lns.length,slotsC:slotsC,norm:norm,cap:capSize,sizeFill:sizeFill,short:short,blockH:blockH,hFit:Math.round(hFit),maxW:Math.round(maxW),wAvail:Math.round(wAvail),pageH:Math.round(lh*lns.length)};
   }
 
