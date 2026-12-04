@@ -734,18 +734,6 @@
       $('sheet').onclick=e=>{ if(e.target===$('sheet')) $('sheet').classList.remove('open'); };
       $('prev').onclick=()=>go(cur-1);
       $('next').onclick=()=>go(cur+1);
-      document.addEventListener('keydown',e=>{
-        if(e.key==='ArrowLeft') go(cur+1);
-        if(e.key==='ArrowRight') go(cur-1);
-      });
-      let x0=null;
-      document.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;},{passive:true});
-      document.addEventListener('touchend',e=>{
-        if(x0===null) return;
-        const dx=e.changedTouches[0].clientX-x0;
-        if(Math.abs(dx)>60) go(dx>0?cur-1:cur+1);
-        x0=null;
-      },{passive:true});
     }catch(err){
       $('status').textContent='مش قادر يفتح المصحف: '+(err&&err.message?err.message:err);
     }
