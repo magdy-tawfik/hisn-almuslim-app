@@ -70,6 +70,28 @@
   [data-theme="dark"] .surah-row .n{color:var(--gold)}
   .surah-row .nm{flex:1;font-family:'Amiri Quran',serif;font-size:17px}
   .surah-row .c{font-size:12px;color:var(--muted);white-space:nowrap}
+  .ayah{cursor:pointer;border-radius:6px}
+  .ayah:active,.ayah.sel{background:rgba(232,196,106,.35)}
+  #tafsir{position:fixed;inset:0;z-index:30;display:none;background:rgba(0,0,0,.45)}
+  #tafsir.open{display:block}
+  #tafsir .tp{position:absolute;inset:auto 0 0 0;max-height:82vh;display:flex;flex-direction:column;
+    background:var(--paper);border-radius:18px 18px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.25);
+    padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+  #tafsir .th{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line)}
+  #tafsir .th .t{flex:1;font-size:13px;color:var(--muted)}
+  #tafsir .th button{background:transparent;border:0;font-size:20px;color:var(--muted);cursor:pointer}
+  #tafsir .tabs{display:flex;gap:6px;padding:8px 12px;border-bottom:1px solid var(--line);overflow-x:auto}
+  #tafsir .tabs button{white-space:nowrap;border:1px solid var(--line);background:transparent;color:var(--ink);
+    border-radius:999px;padding:7px 12px;font-size:13px;font-family:inherit;cursor:pointer}
+  #tafsir .tabs button.on{background:var(--emerald);border-color:var(--emerald);color:#fff}
+  #tafsir .body{overflow:auto;padding:14px 16px 18px;font-family:'Amiri Quran',serif;font-size:19px;line-height:1.95}
+  #tafsir .body .src{font-family:system-ui,sans-serif;font-size:11px;color:var(--muted);margin-top:14px;
+    border-top:1px solid var(--line);padding-top:8px}
+  #tafsir .dl{padding:18px 16px;font-family:system-ui,sans-serif;font-size:14px;color:var(--ink)}
+  #tafsir .dl button{margin-top:12px;width:100%;background:var(--emerald);color:#fff;border:0;border-radius:12px;
+    padding:12px;font-size:15px;font-family:inherit;cursor:pointer}
+  #tafsir .bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:12px}
+  #tafsir .bar i{display:block;height:100%;width:0;background:var(--emerald);transition:width .2s}
   #status{text-align:center;color:var(--muted);padding:40px 20px;font-size:14px;line-height:1.9}
 </style>
 </head>
@@ -89,6 +111,14 @@
     <div class="pagenum" id="pagenum"></div>
   </div>
 </main>
+
+<div id="tafsir" role="dialog" aria-label="التفسير">
+  <div class="tp">
+    <div class="th"><span class="t" id="tafsir-title">التفسير</span><button id="tafsir-close" aria-label="إغلاق">✕</button></div>
+    <div class="tabs" id="tafsir-tabs"></div>
+    <div class="body" id="tafsir-body"></div>
+  </div>
+</div>
 
 <div id="sheet" role="dialog" aria-label="فهرس السور">
   <div class="panel">
@@ -156,7 +186,7 @@
         html+='<div class="surah-head"><div class="name">'+x.name+'</div></div>';
         lastSurah=x.s;
       }
-      html+='<span class="ayah">'+x.text+' <span class="num">'+ar(x.a)+'</span> </span>';
+      html+='<span class="ayah" data-s="'+x.s+'" data-a="'+x.a+'">'+x.text+' <span class="num">'+ar(x.a)+'</span> </span>';
     });
     $('body').innerHTML='<div class="ayat">'+html+'</div>';
     $('leaf').hidden=false;
@@ -196,6 +226,158 @@
     });
   }
 
+
+  /* ---------- التفسير ---------- */
+  const TAFSIRS=[
+    {id:'muyassar',name:'الميسر',bundled:true,
+     src:'التفسير الميسر — إصدار مجمع الملك فهد لطباعة المصحف الشريف. النص من مجموعة QUL / Quran.com.'},
+    {id:'saadi',name:'السعدي',url:'https://magdy-tawfik.github.io/hisn-almuslim-app/data/tafsir-saadi.json.gz',size:4195255,
+     src:'تيسير الكريم الرحمن في تفسير كلام المنان — الشيخ عبد الرحمن بن ناصر السعدي. النص من مجموعة QUL / Quran.com.'},
+    {id:'ibnkathir',name:'ابن كثير',url:'https://magdy-tawfik.github.io/hisn-almuslim-app/data/tafsir-ibn-kathir.json.gz',size:9583739,
+     src:'تفسير القرآن العظيم — الحافظ ابن كثير. النص من مجموعة QUL / Quran.com.'}
+  ];
+  const tState={s:null,a:null,active:'muyassar',mem:{},surahCache:{}};
+
+  function mb(n){ return (n/1048576).toFixed(1)+' ميجا'; }
+
+  function openDB(){
+    return new Promise((res,rej)=>{
+      const r=indexedDB.open('mushaf-db',1);
+      r.onupgradeneeded=()=>{ r.result.createObjectStore('tafsir'); };
+      r.onsuccess=()=>res(r.result);
+      r.onerror=()=>rej(r.error);
+    });
+  }
+  function withTimeout(p,ms){ return Promise.race([p,new Promise(r=>setTimeout(()=>r(null),ms))]); }
+  async function idbGet(key){
+    try{
+      const db=await openDB();
+      return await new Promise((res,rej)=>{
+        const tx=db.transaction('tafsir','readonly').objectStore('tafsir').get(key);
+        tx.onsuccess=()=>res(tx.result||null); tx.onerror=()=>rej(tx.error);
+      });
+    }catch(e){ return null; }
+  }
+  async function idbPut(key,val){
+    try{
+      const db=await openDB();
+      return await new Promise((res,rej)=>{
+        const tx=db.transaction('tafsir','readwrite').objectStore('tafsir').put(val,key);
+        tx.onsuccess=()=>res(true); tx.onerror=()=>rej(tx.error);
+      });
+    }catch(e){ return false; }
+  }
+
+  async function gunzip(buf){
+    if(typeof DecompressionStream==='function'){
+      const ds=new DecompressionStream('gzip');
+      const stream=new Blob([buf]).stream().pipeThrough(ds);
+      return await new Response(stream).text();
+    }
+    throw new Error('جهازك مش بيدعم فك الضغط — حدّث WebView');
+  }
+
+  async function fetchWithProgress(url,onProgress){
+    const resp=await fetch(url);
+    if(!resp.ok) throw new Error('فشل التحميل ('+resp.status+')');
+    const total=parseInt(resp.headers.get('content-length')||'0',10);
+    if(!resp.body || !total){ return await resp.arrayBuffer(); }
+    const reader=resp.body.getReader();
+    const chunks=[]; let got=0;
+    for(;;){
+      const {done,value}=await reader.read();
+      if(done) break;
+      chunks.push(value); got+=value.length;
+      onProgress(got/total);
+    }
+    const out=new Uint8Array(got); let off=0;
+    chunks.forEach(c=>{ out.set(c,off); off+=c.length; });
+    return out.buffer;
+  }
+
+  async function loadTafsir(id,onProgress){
+    if(tState.mem[id]) return tState.mem[id];
+    const meta=TAFSIRS.find(t=>t.id===id);
+    if(meta.bundled) return null; // الميسر بيتحمّل سورة سورة
+    let buf=await withTimeout(idbGet(id),2500);
+    if(!buf){
+      buf=await fetchWithProgress(meta.url,onProgress||(()=>{}));
+      idbPut(id,buf);
+    }
+    const text=await gunzip(buf);
+    const obj=JSON.parse(text);
+    tState.mem[id]=obj;
+    return obj;
+  }
+
+  async function muyassarFor(s){
+    if(tState.surahCache[s]) return tState.surahCache[s];
+    const r=await fetch('data/tafsir/muyassar/'+String(s).padStart(3,'0')+'.json');
+    if(!r.ok) throw new Error('مفيش تفسير لهذه السورة');
+    const o=await r.json();
+    tState.surahCache[s]=o;
+    return o;
+  }
+
+  function renderTabs(){
+    const box=$('tafsir-tabs');
+    box.innerHTML=TAFSIRS.map(t=>'<button data-id="'+t.id+'" class="'+(t.id===tState.active?'on':'')+'">'+t.name+'</button>').join('');
+    box.querySelectorAll('button').forEach(b=>{
+      b.onclick=()=>{ tState.active=b.dataset.id; renderTabs(); showTafsir(); };
+    });
+  }
+
+  async function showTafsir(){
+    const meta=TAFSIRS.find(t=>t.id===tState.active);
+    const body=$('tafsir-body');
+    const key=tState.s+':'+tState.a;
+    $('tafsir-title').textContent='تفسير الآية '+ar(tState.a)+' — سورة '+ar(tState.s);
+    body.innerHTML='<div class="dl">بيحمّل…</div>';
+    try{
+      let text=null;
+      if(meta.bundled){
+        const o=await muyassarFor(tState.s);
+        text=o[String(tState.a)]||null;
+        if(!text){ body.innerHTML='<div class="dl">مفيش نص تفسير لهذه الآية في '+meta.name+'.</div>'; return; }
+        body.innerHTML='<div>'+text+'</div><div class="src">'+meta.src+'</div>';
+        return;
+      }
+      const cached=await withTimeout(idbGet(meta.id),2500);
+      if(!cached){
+        body.innerHTML='<div class="dl"><b>'+meta.name+'</b> مش محمّل على الجهاز.<br>'+
+          'هيتحمّل مرة واحدة ('+mb(meta.size)+') ويتخزن ويشتغل بعد كده بدون إنترنت.'+
+          '<button id="dl-btn">تحميل '+meta.name+' ('+mb(meta.size)+')</button></div>';
+        $('dl-btn').onclick=async()=>{
+          body.innerHTML='<div class="dl">بيحمّل '+meta.name+'… <span id="dl-pct">0%</span><div class="bar"><i id="dl-bar"></i></div></div>';
+          try{
+            await loadTafsir(meta.id,p=>{
+              const el=$('dl-bar'); if(el) el.style.width=Math.round(p*100)+'%';
+              const pc=$('dl-pct'); if(pc) pc.textContent=Math.round(p*100)+'%';
+            });
+            showTafsir();
+          }catch(e){
+            body.innerHTML='<div class="dl">فشل التحميل: '+(e.message||e)+'<button id="dl-btn">إعادة المحاولة</button></div>';
+            const b=$('dl-btn'); if(b) b.onclick=()=>showTafsir();
+          }
+        };
+        return;
+      }
+      const obj=await loadTafsir(meta.id);
+      text=obj[key]||null;
+      if(!text){ body.innerHTML='<div class="dl">مفيش نص تفسير لهذه الآية في '+meta.name+'.</div>'; return; }
+      body.innerHTML='<div>'+text+'</div><div class="src">'+meta.src+'</div>';
+    }catch(e){
+      body.innerHTML='<div class="dl">حصل خطأ: '+(e.message||e)+'</div>';
+    }
+  }
+
+  function openTafsir(s,a){
+    tState.s=s; tState.a=a;
+    $('tafsir').classList.add('open');
+    renderTabs();
+    showTafsir();
+  }
+
   (async function init(){
     try{
       const [quran,index]=await Promise.all([loadQuran(),loadIndex()]);
@@ -213,6 +395,15 @@
         if(active) $('surah-list').scrollTop=0;
       };
       $('sheet-close').onclick=()=>$('sheet').classList.remove('open');
+      $('body').onclick=(e)=>{
+        const el=e.target.closest('.ayah');
+        if(!el) return;
+        document.querySelectorAll('.ayah.sel').forEach(x=>x.classList.remove('sel'));
+        el.classList.add('sel');
+        openTafsir(parseInt(el.dataset.s,10), parseInt(el.dataset.a,10));
+      };
+      $('tafsir-close').onclick=()=>$('tafsir').classList.remove('open');
+      $('tafsir').onclick=e=>{ if(e.target===$('tafsir')) $('tafsir').classList.remove('open'); };
       $('sheet').onclick=e=>{ if(e.target===$('sheet')) $('sheet').classList.remove('open'); };
       $('prev').onclick=$('prev2').onclick=()=>go(cur-1);
       $('next').onclick=$('next2').onclick=()=>go(cur+1);
