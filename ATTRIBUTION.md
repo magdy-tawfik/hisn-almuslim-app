@@ -54,3 +54,7 @@
 https://github.com/GoogleChrome/workbox، ترخيص MIT، حقوق Google LLC). نص الترخيص:
 https://github.com/GoogleChrome/workbox/blob/v7/LICENSE. التوليد: `npm run build:sw`.
 الكاش للـapp shell فقط (HTML/JS/CSS/خطوط/صور/بيانات التطبيق)، ولا يُكَش أي صوت.
+
+## ملاحظة
+
+أُزيلت أسطر المصادر من واجهة التطبيق بقرار صاحب المشروع، وهذا الملف هو المرجع الوحيد للنسب. المصادر التي كانت ظاهرة: حصن المسلم (الشيخ سعيد القحطاني)، نصوص الأذكار من islamic.app (sunnah.com) وملف Wisal المبني على HisnElmoslem_App، نص القرآن من AlQuran Cloud (Tanzil)، جدول أم القرى (KACST/ICU)، خوارزمية PrayTimes، ونص دلائل الخيرات من islamfacts.net وأسماء الله الحسنى من salawat.net.

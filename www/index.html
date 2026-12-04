@@ -458,7 +458,6 @@ nav button svg{width:24px;height:24px}
       <button class="tile tile-navy" onclick="openDuas()"><span class="tile-in">الأدعية والتحصينات<span class="tile-sub">من حصن المسلم</span></span></button>
       <button class="tile tile-teal" onclick="openFriday()"><span class="tile-in">أوراد يوم الجمعة<span class="tile-sub">سورة الكهف والصلوات</span></span></button>
     </div>
-    <div class="home-note">المصدر: حصن المسلم للشيخ سعيد بن علي بن وهف القحطاني — نصوص الأذكار من islamic.app (sunnah.com) وملف Wisal المبني على HisnElmoslem_App. القرآن: نص عثماني من AlQuran Cloud (Tanzil). التقويم الهجري: جدول أم القرى (KACST/ICU). مواقيت الصلاة: خوارزمية PrayTimes — الهيئة المصرية العامة للمساحة (فجر 19.5° وعشاء 17.5°). دلائل الخيرات: نص الكتاب من موقع حقائق إيمانية (islamfacts.net)، وأسماء الله الحسنى من موقع salawat.net. النصوص والأذكار والتقويم الهجري ومواقيت الصلاة تعمل دون إنترنت. صوت القرآن للشيخ محمد صديق المنشاوي (مرتل) وصوت أذكار الصباح والمساء للشيخ مشاري راشد العفاسي يحتاجان إلى إنترنت للتشغيل.</div>
   </section>
 
   <!-- SECTION (morning/evening/chapter) -->
@@ -596,7 +595,6 @@ nav button svg{width:24px;height:24px}
     <h2 class="page-title">دلائل الخيرات</h2>
     <div class="card"><p style="margin-top:0"><b>دلائل الخيرات وشوارق الأنوار في ذكر الصلاة على النبي المختار ﷺ</b> — للإمام محمد بن سليمان الجزولي (ت 870هـ). مقسمة إلى ثمانية أحزاب، حزب لكل يوم من أيام الأسبوع بدءاً من يوم الاثنين.</p>
     <p class="muted">طريقة القراءة: اليوم الأول (الاثنين): الافتتاح وأسماء الله الحسنى ودعاء النية ثم الحزب الأول. الأيام 2–7: دعاء النية ثم حزب اليوم. اليوم الثامن (الاثنين): دعاء النية ثم الحزب الثامن ودعاء العقيب، ثم يعاد الافتتاح.</p>
-    <p class="muted">المصدر: نص الكتاب من موقع حقائق إيمانية (islamfacts.net)، وأسماء الله الحسنى من موقع salawat.net. أسماء النبي ﷺ (201 اسماً) غير مضمّنة في هذه النسخة لأن المصادر المتاحة لم تقدّمها بنص عربي نظيف قابل للتحقق.</p></div>
     <div id="dalail-resume"></div>
     <input id="dalail-search" type="search" placeholder="ابحث داخل دلائل الخيرات…" oninput="renderDalailIndex()">
     <div id="dalail-list"></div>
@@ -1030,7 +1028,7 @@ function renderSection(){
   const ab = document.getElementById('sec-audio');
   if (curSection === 'morning' || curSection === 'evening'){
     ab.classList.remove('hidden');
-    document.getElementById('mishary-note').textContent = 'الصوت للشيخ مشاري راشد العفاسي — التسجيل الكامل لأذكار ' + (curSection === 'morning' ? 'الصباح' : 'المساء') + ' (حوالي ٢١ دقيقة)، ويحتاج إلى إنترنت للبث. المصدر: أرشيف الإنترنت (archive.org).';
+    document.getElementById('mishary-note').textContent = 'الصوت للشيخ مشاري راشد العفاسي — التسجيل الكامل لأذكار ' + (curSection === 'morning' ? 'الصباح' : 'المساء') + ' (حوالي ٢١ دقيقة)، ويحتاج إلى إنترنت للبث.';
     if (mSection !== curSection) updateMisharyUI(MISHARY_DEFAULT);
   } else ab.classList.add('hidden');
   const prog = sectionProgress(curSection, items);
@@ -1042,7 +1040,6 @@ function renderSection(){
       '<div class="dhikr-head"><span class="dhikr-index">ذكر ' + arNum(i+1) + '</span>' + (done ? '<span class="done-check">✓</span>' : '<span class="rep-badge">التكرار: ' + it.r + ' ×</span>') + '<button class="favbtn' + (isFav('d', curSection + ':' + i) ? '' : ' off') + '" onclick="toggleFav(\'d\',\'' + curSection + ':' + i + '\')" title="إضافة للمفضلة">' + (isFav('d', curSection + ':' + i) ? '★' : '☆') + '</button></div>' +
       '<p class="dhikr-text">' + it.t + '</p>' +
       (it.note ? '<div class="note">' + it.note + '</div>' : '') +
-      (it.s ? '<div class="src">المصدر: ' + it.s + '</div>' : '') +
       '<button class="tapbtn" ' + (done ? 'disabled' : '') + ' onclick="tapDhikr(' + i + ')">' + (done ? '✓ تم بحمد الله' : '<span>اضغط للعدّ</span><span class="tap-count">' + arNum(rem) + '</span>') + '</button>' +
       '<div class="rowbtns">' + (it.r >= 10 ? '<button onclick="tapDhikr(' + i + ',10)">+١٠ مرات دفعة واحدة</button>' : '') + '<button onclick="resetDhikr(' + i + ')">↺ إعادة هذا الذكر</button></div>' +
       '</div>';
