@@ -176,3 +176,7 @@ nav button.on{background:linear-gradient(135deg,#0a7d63,#0f9d8a)}
 .notif-row input{width:20px;height:20px;margin-top:4px;flex:none}
 .oa-r{display:flex;align-items:center;gap:8px;margin:6px 0}
 .oa-r input{width:18px;height:18px;flex:none;margin:0}
+
+/* وضع الحفظ: الكلمة المخفية */
+.hw{display:inline-block;background:var(--line);color:transparent;border-radius:8px;padding:0 6px;cursor:pointer;user-select:none}
+.hw.rev{background:var(--gold-soft);color:inherit}

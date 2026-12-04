@@ -67,3 +67,6 @@ https://github.com/GoogleChrome/workbox/blob/v7/LICENSE. التوليد: `npm ru
 (`offline-audio-ghamadi-v1`) ويمكنه مسحها. الإعداد كله في `www/js/offline-audio-config.js`:
 `enabled:false` يقفل الميزة، وحذف الملفات الثلاثة (config وoffline-audio.js وaudio-sw.js)
 وسطور تحميلها في index.html وtools/build-sw.js يشيلها نهائيًا.
+
+## Dexie.js
+Dexie 4.4.7 (Apache-2.0)، ملف js/dexie.min.js، يُستخدم لتخزين تقدم وضع الحفظ في IndexedDB. سجل داخلي، لا يظهر للمستخدم.
