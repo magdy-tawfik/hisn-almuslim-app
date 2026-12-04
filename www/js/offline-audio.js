@@ -21,7 +21,7 @@
   };
   function note() {
     AUDIO_NOTE = usingOffline()
-      ? 'الصوت: ' + C.reciter
+      ? 'متاح بدون إنترنت'
       : origNote;
     if (typeof updateAudioUI === 'function' && !qPlaying) updateAudioUI(AUDIO_NOTE);
   }
