@@ -2,6 +2,7 @@
 PKG=com.magdy.hisnalmuslim
 adb install -r android/app/build/outputs/apk/release/app-release.apk || exit 1
 adb logcat -c
+adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS 2>&1 | head -1
 adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1
 sleep 25
 adb exec-out screencap -p > smoke.png
@@ -31,15 +32,11 @@ PY
 stap() { for k in 1 2 3 4 5; do tap "$1" "$2$k"; [ -n "$XY" ] && return; adb shell input swipe 160 480 160 200 300; sleep 1; done; }
 shot() { adb exec-out screencap -p > "$1.png"; }
 restart() { adb shell am force-stop $PKG; sleep 1; adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep 8; }
-tap "Don.t allow|لا تسمح" notif; sleep 2
 for i in 1 2 3 4; do tap "^التالي|^ابدأ|^تخطي|^تخطّي" ob$i; sleep 1; done
 sleep 2; shot home
-tap "^المزيد" more; sleep 2; shot drawer
-stap "^آيات تريح القلب" comfort; sleep 3; shot comfort
-restart; tap "Don.t allow|لا تسمح" notif2; sleep 2; shot home2
-tap "^المزيد" more2; sleep 2
-stap "^المصحف" mushaf; sleep 4; shot quranlist
-adb shell input tap 268 438; sleep 10; shot mushafpage
+adb shell input tap 48 606; sleep 2; shot drawer
+adb shell input tap 180 225; sleep 4; shot quranlist
+adb shell input tap 268 438; sleep 12; shot mushafpage
 adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1; adb pull /sdcard/u.xml ui-mushafpage.xml >/dev/null 2>&1
 tap "^القراء|اختيار القارئ" recs; sleep 2; shot recsheet
 tap "العفاسي|مشاري" reciter; sleep 3; shot reciter
