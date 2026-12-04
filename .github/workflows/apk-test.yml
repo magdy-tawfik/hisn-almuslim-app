@@ -1,0 +1,60 @@
+name: APK تجريبي (فرع — Release منفصل)
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'التاج اللي الـRelease هيتنشر عليه'
+        required: false
+        default: 'apk-mushaf-1405'
+  push:
+    branches: [feat/mushaf-1405]
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: تجهيز Android SDK
+        run: |
+          yes | sdkmanager --licenses > /dev/null 2>&1 || true
+          if [ ! -d "$ANDROID_HOME/platforms/android-35" ]; then
+            sdkmanager "platforms;android-35" "build-tools;35.0.0"
+          fi
+      - run: npm ci
+      - run: npx cap sync android
+      - name: بناء APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+      - name: معلومات الملف
+        run: |
+          ls -lh android/app/build/outputs/apk/debug/
+          sha256sum android/app/build/outputs/apk/debug/app-debug.apk
+      - name: نشر Release تجريبي
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event.inputs.tag || 'apk-mushaf-1405' }}
+          name: حصن المسلم — نسخة تجريبية من فرع feat/mushaf-1405
+          prerelease: true
+          body: |
+            **نسخة تجريبية (debug) من فرع `feat/mushaf-1405` — مش النسخة النهائية ومش مدموجة على `main`.**
+
+            - المصحف بواجهة كاملة (جزء/حزب/صفحة، زخارف، ورد الآيات) + تظليل الآية مع التلاوة.
+            - شريط مشغل بصور القراء (١٩ صورة) + صفحة المصادر والتراخيص.
+            - أذان صوتي لكل صلاة + تنبيهات أذكار بمواعيد قابلة للتعديل (تعمل والتطبيق مقفول).
+            - التثبيت: نزّل `app-debug.apk` وافتحه (لازم تسمح بالتثبيت من مصدر غير معروف).
+            - موقّعة بمفتاح debug، مينفعش ترفع على Google Play.
+          files: android/app/build/outputs/apk/debug/app-debug.apk
