@@ -1,0 +1,116 @@
+/* مصحف الورق: صفحات SVG (٦٠٤) تُحمَّل صفحة صفحة وتُخزَّن للعمل بدون إنترنت. */
+(function(){
+  var BASES = (window.MUSHAF_LOCAL ? ['data/mushaf/'] : []).concat(['https://cdn.quran.ws/svg/pages/v1.1.1/hafs-kfqc/']);
+  var CACHE = 'mushaf-pages-v1', W = 345, H = 550;
+  var mode = localStorage.getItem('reader_mode') || 'text';
+  var page = 1, sc = 1, tx = 0, ty = 0, box, vp, stage, pgEl, ovEl, polys = [], loadSeq = 0, pend = null;
+  function pad(n){ return ('00' + n).slice(-3); }
+  function ar(n){ return String(n).replace(/\d/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; }); }
+  function pageOf(s, a){ var p = 1; for (var i = 0; i < 604; i++){ var f = MUSHAF_FIRST[i]; if (f[0] < s || (f[0] === s && f[1] <= a)) p = i + 1; else break; } return p; }
+  function getRes(name){
+    var i = 0;
+    function tryNext(){
+      if (i >= BASES.length) return Promise.reject(new Error('offline'));
+      var url = BASES[i++] + name;
+      return (window.caches ? caches.open(CACHE).then(function(c){ return c.match(url).then(function(hit){
+        if (hit) return hit;
+        return fetch(url).then(function(r){ if (!r.ok) throw 0; c.put(url, r.clone()); return r; });
+      }); }) : fetch(url).then(function(r){ if (!r.ok) throw 0; return r; })).catch(tryNext);
+    }
+    return tryNext();
+  }
+  function build(){
+    var view = document.getElementById('view-reader'), card = document.getElementById('reader-text').parentNode;
+    var tg = document.createElement('div'); tg.className = 'mp-toggle'; tg.id = 'mp-toggle';
+    tg.innerHTML = '<button data-m="text">نص</button><button data-m="mushaf">مصحف</button>';
+    var tc = document.getElementById('reader-title').closest('.card'); tc.parentNode.insertBefore(tg, tc.nextSibling);
+    box = document.createElement('div'); box.id = 'mp-box'; box.className = 'card mp-box';
+    box.innerHTML = '<div class="mp-vp" id="mp-vp"><div class="mp-stage" id="mp-stage"><div class="mp-pg" id="mp-pg"></div><svg class="mp-ov" id="mp-ov" viewBox="0 0 ' + W + ' ' + H + '"></svg></div><div class="mp-msg" id="mp-msg"></div></div>' +
+      '<div class="mp-nav"><button id="mp-next" aria-label="الصفحة التالية">‹</button><span id="mp-num"></span><button id="mp-prev" aria-label="الصفحة السابقة">›</button></div>';
+    card.parentNode.insertBefore(box, card);
+    vp = box.querySelector('#mp-vp'); stage = box.querySelector('#mp-stage'); pgEl = box.querySelector('#mp-pg'); ovEl = box.querySelector('#mp-ov');
+    var st = document.createElement('style');
+    st.textContent = '.mp-toggle{display:flex;gap:0;margin:10px 0;background:#e9efe9;border-radius:999px;padding:3px}.mp-toggle button{flex:1;border:0;background:none;padding:9px 0;border-radius:999px;font:inherit;font-weight:700;color:#0e5a49}.mp-toggle button.on{background:#0e7a63;color:#fff;box-shadow:0 2px 8px rgba(14,122,99,.35)}' +
+      '[data-theme="dark"] .mp-toggle{background:#1d2a26}[data-theme="dark"] .mp-toggle button{color:#9ad7c5}' +
+      '.mp-box{padding:6px;background:#fffdf6;border:1.5px solid #d9b45a}.mp-vp{position:relative;overflow:hidden;touch-action:pan-y;margin:0 auto;direction:ltr;user-select:none}.mp-stage{position:absolute;left:0;top:0;transform-origin:0 0}' +
+      '.mp-pg,.mp-pg svg{width:100%;height:100%;display:block}.mp-ov{position:absolute;inset:0;width:100%;height:100%}.mp-ov polygon{fill:transparent;cursor:pointer}.mp-ov polygon.on{fill:rgba(14,122,99,.22);stroke:#d9b45a;stroke-width:.8}' +
+      '.mp-msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#789;font-size:14px;text-align:center;padding:20px;pointer-events:none}' +
+      '.mp-nav{display:flex;justify-content:space-between;align-items:center;padding:8px 4px 2px;direction:ltr}.mp-nav button{width:44px;height:38px;border:1.5px solid #d9b45a;background:#fff;border-radius:12px;font-size:20px;color:#0e5a49}#mp-num{font-weight:700;color:#0e5a49}' +
+      '[data-theme="dark"] .mp-box{background:#141c19;border-color:#8a6f2a}[data-theme="dark"] .mp-pg{filter:invert(1) hue-rotate(180deg)}[data-theme="dark"] .mp-nav button{background:#1d2a26;color:#9ad7c5}[data-theme="dark"] #mp-num{color:#9ad7c5}' +
+      'body.mp-on #reader-text-card,body.mp-on #oa-box{display:none}';
+    document.head.appendChild(st);
+    card.id = 'reader-text-card';
+    tg.addEventListener('click', function(e){ var b = e.target.closest('button'); if (b) setMode(b.dataset.m); });
+    box.querySelector('#mp-next').onclick = function(){ go(page + 1); };
+    box.querySelector('#mp-prev').onclick = function(){ go(page - 1); };
+    gestures();
+    new MutationObserver(sync).observe(document.getElementById('reader-text'), {subtree: true, attributes: true, attributeFilter: ['class']});
+    setMode(mode, true);
+  }
+  function fit(){
+    var w = Math.min(box.clientWidth - 14, 560);
+    var s = w / W; vp.style.width = (W * s) + 'px'; vp.style.height = (H * s) + 'px';
+    stage.style.width = (W * s) + 'px'; stage.style.height = (H * s) + 'px'; vp._s = s; apply();
+  }
+  function apply(){ var w = vp.clientWidth, h = vp.clientHeight;
+    tx = Math.min(0, Math.max(w - w * sc, tx)); ty = Math.min(0, Math.max(h - h * sc, ty));
+    vp.style.touchAction = sc > 1 ? 'none' : 'pan-y';
+    stage.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + sc + ')'; }
+  function setMode(m, init){
+    mode = m; localStorage.setItem('reader_mode', m);
+    document.body.classList.toggle('mp-on', m === 'mushaf');
+    box.style.display = m === 'mushaf' ? '' : 'none';
+    document.querySelectorAll('#mp-toggle button').forEach(function(b){ b.classList.toggle('on', b.dataset.m === m); });
+    if (m === 'mushaf' && document.getElementById('view-reader').classList.contains('active')){ fit(); go(pageOf(curSurah, 1)); }
+  }
+  function go(p){
+    if (p < 1 || p > 604) return; page = p; sc = 1; tx = ty = 0; apply();
+    var my = ++loadSeq; document.getElementById('mp-num').textContent = 'صفحة ' + ar(p) + ' / ' + ar(604);
+    var msg = document.getElementById('mp-msg'); msg.textContent = 'جارٍ تحميل الصفحة…';
+    Promise.all([getRes(pad(p) + '.svg').then(function(r){ return r.text(); }), getRes(pad(p) + '.json').then(function(r){ return r.json(); })]).then(function(a){
+      if (my !== loadSeq) return;
+      pgEl.innerHTML = a[0]; polys = a[1]; msg.textContent = '';
+      var sv = pgEl.querySelector('svg'); if (sv && sv.getAttribute('viewBox')) ovEl.setAttribute('viewBox', sv.getAttribute('viewBox'));
+      ovEl.innerHTML = polys.map(function(o, i){ return '<polygon data-s="' + o.surahNumber + '" data-a="' + o.ayahNumber + '" points="' + o.polygon + '"></polygon>'; }).join('');
+      sync();
+      [p + 1, p - 1].forEach(function(q){ if (q > 0 && q < 605) { getRes(pad(q) + '.svg').catch(function(){}); getRes(pad(q) + '.json').catch(function(){}); } });
+      if (pend){ var t = pend; pend = null; tap(t[0], t[1]); }
+    }).catch(function(){ if (my === loadSeq) msg.textContent = 'الصفحة دي محتاجة إنترنت أول مرة، وبعدها تفتح بدون نت.'; });
+  }
+  function activeAyahs(){
+    var set = {};
+    document.querySelectorAll('#reader-text .ay.tf-on, #reader-text .ay.playing').forEach(function(e){ set[curSurah + ':' + (+e.dataset.i + 1)] = 1; });
+    return set;
+  }
+  function sync(){
+    if (!ovEl) return; var set = activeAyahs(), first = null;
+    ovEl.querySelectorAll('polygon').forEach(function(p){ var on = !!set[p.dataset.s + ':' + p.dataset.a]; p.classList.toggle('on', on); });
+    if (mode === 'mushaf' && document.body.classList.contains('mp-on')){
+      var pl = document.querySelector('#reader-text .ay.playing');
+      if (pl){ var ap = pageOf(curSurah, +pl.dataset.i + 1); if (ap !== page && pgEl.innerHTML) go(ap); }
+    }
+  }
+  function tap(s, a){
+    if (s !== curSurah){ pend = [s, a]; openSurah(s); setMode('mushaf'); go(pageOf(s, a)); return; }
+    var el = document.querySelector('#reader-text .ay[data-i="' + (a - 1) + '"]'); if (el) el.click();
+  }
+  function gestures(){
+    var ptrs = {}, d0 = 0, s0 = 1, moved = false, sx = 0, sy = 0, lt = 0;
+    vp.addEventListener('pointerdown', function(e){ vp.setPointerCapture(e.pointerId); ptrs[e.pointerId] = {x: e.clientX, y: e.clientY}; var k = Object.keys(ptrs);
+      if (k.length === 1){ moved = false; sx = e.clientX; sy = e.clientY; } else if (k.length === 2){ var a = ptrs[k[0]], b = ptrs[k[1]]; d0 = Math.hypot(a.x - b.x, a.y - b.y); s0 = sc; moved = true; } });
+    vp.addEventListener('pointermove', function(e){ var p = ptrs[e.pointerId]; if (!p) return; var k = Object.keys(ptrs), r = vp.getBoundingClientRect();
+      if (k.length === 2){ ptrs[e.pointerId] = {x: e.clientX, y: e.clientY}; var a = ptrs[k[0]], b = ptrs[k[1]], d = Math.hypot(a.x - b.x, a.y - b.y), ns = Math.max(1, Math.min(5, s0 * d / d0));
+        var cx = (a.x + b.x) / 2 - r.left, cy = (a.y + b.y) / 2 - r.top; tx = cx - (cx - tx) * ns / sc; ty = cy - (cy - ty) * ns / sc; sc = ns; apply(); return; }
+      var dx = e.clientX - p.x, dy = e.clientY - p.y; ptrs[e.pointerId] = {x: e.clientX, y: e.clientY};
+      if (Math.hypot(e.clientX - sx, e.clientY - sy) > 8) moved = true;
+      if (moved && sc > 1){ tx += dx; ty += dy; apply(); }
+      else if (moved && sc === 1 && Math.abs(e.clientX - sx) > 70 && Math.abs(e.clientX - sx) > 2 * Math.abs(e.clientY - sy)){ var dir = e.clientX < sx ? 1 : -1; sx = 1e9; go(page + dir * (document.dir === 'rtl' ? 1 : 1)); } });
+    function up(e){ var was = ptrs[e.pointerId]; delete ptrs[e.pointerId]; if (!was || moved || Object.keys(ptrs).length) return;
+      var now = Date.now(); if (now - lt < 300){ lt = 0; var r = vp.getBoundingClientRect(); if (sc > 1){ sc = 1; tx = ty = 0; } else { sc = 2.5; tx = (e.clientX - r.left) * (1 - 2.5); ty = (e.clientY - r.top) * (1 - 2.5); } apply(); return; } lt = now;
+      var t = document.elementFromPoint(e.clientX, e.clientY); if (t && t.tagName === 'polygon') tap(+t.dataset.s, +t.dataset.a); }
+    vp.addEventListener('pointerup', up); vp.addEventListener('pointercancel', function(e){ delete ptrs[e.pointerId]; });
+  }
+  var os = window.openSurah; window.openSurah = function(n){ var r = os.apply(this, arguments); if (box && mode === 'mushaf' && !pend){ fit(); go(pageOf(n, 1)); } return r; };
+  window.addEventListener('resize', function(){ if (box && mode === 'mushaf') fit(); });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
+})();

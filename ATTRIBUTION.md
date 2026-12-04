@@ -73,3 +73,5 @@ https://github.com/GoogleChrome/workbox/blob/v7/LICENSE. التوليد: `npm ru
 - الأدعية القرآنية (quranic_duaa): نص عثماني من Tanzil عبر api.alquran.cloud، المرجع في www/js/quranic-duas-data.js (حقل ref). سجل داخلي فقط.
 
 - أذكار بعد الصلاة (حصن المسلم الباب ٢٥): ٧ عناصر مخرّجة (صحيح مسلم/البخاري/أبو داود/ابن ماجه...)، المرجع في www/js/after-prayer-data.js (حقل ref). استُبعد عنصرا needs_review (الإخلاص مع المعوذتين، آية الكرسي) لحين المراجعة. سجل داخلي فقط.
+
+- مصحف الورق: صفحات SVG وإحداثيات الآيات من مشروع quran-ws/quran-svg (hafs/kfqc)، تُحمَّل عند الطلب من CDN المشروع وتُخزَّن في Cache API. سجل داخلي فقط.
