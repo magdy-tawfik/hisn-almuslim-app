@@ -744,7 +744,7 @@ main{padding:0 0 104px!important}
 .leaf::before,.leaf::after{display:none!important}
 .pagenum{color:var(--muted);font-size:11px}
 footer.amf{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:24px;
-  background:transparent;padding:8px 0 calc(10px + env(safe-area-inset-bottom));z-index:30}
+  background:transparent;padding:8px 0 calc(26px + env(safe-area-inset-bottom));z-index:30}
 footer.amf .circ{width:42px;height:42px;border-radius:50%;border:0;background:rgba(0,0,0,.07);color:var(--ink);
   font-size:17px;display:flex;align-items:center;justify-content:center;font-family:'Readex Pro',system-ui,sans-serif}
 footer.amf .circ.big{width:54px;height:54px;background:var(--emerald);color:#fff;font-size:19px}
@@ -793,7 +793,7 @@ footer.amf .circ:disabled{opacity:.3}
   var K_BG='mushaf_bg', K_MODE='mushaf_scroll';
   function get(k,d){try{return localStorage.getItem(k)||d}catch(e){return d}}
   function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
-  var bg=get(K_BG,'white'), mode=get(K_MODE,'v');
+  var bg=new URLSearchParams(location.search).get('bg')||get(K_BG,'white'), mode=new URLSearchParams(location.search).get('scroll')||get(K_MODE,'v');
   function paint(){
     document.documentElement.setAttribute('data-bg',bg);
     document.documentElement.setAttribute('data-scroll',mode);
@@ -912,7 +912,7 @@ body.has-player .leaf{padding-bottom:250px!important}
 #pill.tucked{transform:translateY(14px) scale(.96);opacity:.28}
 footer.amf{transition:transform .22s ease,opacity .22s ease}
 footer.amf.tucked{transform:translateY(10px);opacity:.45}
-#pg-num{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(4px + env(safe-area-inset-bottom));
+#pg-num{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(7px + env(safe-area-inset-bottom));
   font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;font-family:'Readex Pro',system-ui,sans-serif}
 </style>
 <script>
