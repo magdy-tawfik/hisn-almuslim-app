@@ -13,3 +13,11 @@ android/local.properties
 android/.idea/
 android/capacitor-cordova-android-plugins/build/
 *.iml
+
+# مخرجات الاختبارات
+playwright-report/
+test-results/
+
+# لقطات الشاشة المولّدة
+screenshots/
+.lighthouseci/

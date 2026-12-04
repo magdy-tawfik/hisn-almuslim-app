@@ -8,12 +8,41 @@
     "add:android": "npx cap add android",
     "sync": "npx cap sync android",
     "open:android": "npx cap open android",
-    "build:apk": "cd android && ./gradlew assembleRelease"
+    "build:apk": "cd android && ./gradlew assembleRelease",
+    "test": "npm run test:e2e",
+    "test:e2e": "playwright test",
+    "test:e2e:update": "playwright test --update-snapshots",
+    "lint": "eslint .",
+    "lint:html": "html-validate www/index.html",
+    "format": "prettier --write .",
+    "format:check": "prettier --check \"tests/**/*.mjs\" \"*.mjs\"",
+    "test:a11y": "playwright test tests/e2e/a11y.spec.mjs",
+    "size": "size-limit",
+    "lighthouse": "lhci autorun"
   },
   "dependencies": {
     "@capacitor/android": "^7.0.0",
     "@capacitor/cli": "^7.0.0",
     "@capacitor/core": "^7.0.0",
     "@capacitor/local-notifications": "^7.0.0"
-  }
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^10.0.0",
+    "@lhci/cli": "^0.16.1",
+    "@playwright/test": "^1.56.0",
+    "@size-limit/file": "^14.3.0",
+    "eslint": "^10.0.0",
+    "globals": "^16.0.0",
+    "html-validate": "^11.0.0",
+    "prettier": "^3.6.0",
+    "size-limit": "^14.3.0"
+  },
+  "size-limit": [
+    {
+      "name": "index.html (gzip)",
+      "path": "www/index.html",
+      "limit": "400 kB"
+    }
+  ]
 }

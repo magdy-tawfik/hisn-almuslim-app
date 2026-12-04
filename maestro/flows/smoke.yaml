@@ -1,0 +1,33 @@
+# اختبار دخان لتطبيق أندرويد: بيفتح التطبيق على محاكي، بيدوس على الزراير الحقيقية،
+# وبيتأكد إن الواجهة بتستجيب. ده اللي بيمسك مشاكل الـWebView اللي مش بتبان في المتصفح.
+appId: com.magdy.hisnalmuslim
+name: دخان — التطبيق بيفتح والزراير بتشتغل
+---
+- launchApp:
+    clearState: true
+- assertVisible: "الرئيسية"
+- takeScreenshot: 01-home
+
+# بلاطة على الرئيسية → قائمة الأبواب
+- tapOn: "أذكار اليوم والليلة"
+- assertVisible: "حصن المسلم.*كل الأبواب"
+- takeScreenshot: 02-hisn-list
+
+# أول باب في القائمة → شاشة الذكر
+- tapOn:
+    text: ".*أكملت.*"
+    index: 0
+- assertVisible: "اضغط للعدّ"
+- takeScreenshot: 03-section
+
+# زرار العدّ نفسه
+- tapOn:
+    text: "اضغط للعدّ"
+    index: 0
+- assertVisible: "اضغط للعدّ|تم بحمد الله"
+- takeScreenshot: 04-after-tap
+
+# الشريط السفلي شغال من أي شاشة
+- tapOn: "المفضلة"
+- assertVisible: "المفضلة"
+- takeScreenshot: 05-favorites

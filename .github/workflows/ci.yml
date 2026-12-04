@@ -1,0 +1,151 @@
+name: الاختبارات
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+
+      # كاش الحزم: أول رن بيدفع التمن، واللي بعده بيوفّر ~١٥ دقيقة
+      - name: كاش node_modules
+        uses: actions/cache@v4
+        with:
+          path: node_modules
+          key: nm-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+
+      - name: تثبيت الحزم
+        run: npm ci --no-audit --no-fund
+
+      - name: ESLint
+        run: npx eslint .
+
+      - name: Prettier
+        run: npx prettier --check "tests/**/*.mjs" "*.mjs"
+
+      # index.html لسه فيه مخالفات كثيرة من نسخة Muse.
+      # تقرير بس لحد ما الملف يتنضّف، وبعدها نشيل continue-on-error.
+      - name: html-validate (تقرير فقط)
+        continue-on-error: true
+        run: npx html-validate www/index.html
+
+      - name: ميزانية الحجم
+        run: npx size-limit
+
+      # بنستخدم كروم المثبّت على الرانر (channel: chrome) بدل تنزيل ١٥٠ ميجا
+      - name: اختبارات Playwright (واجهة + بيانات + وصولية + لقطات)
+        env:
+          PW_CHANNEL: chrome
+        run: npx playwright test
+
+      - name: Lighthouse CI (أداء ووصولية)
+        if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+        run: npx lhci autorun
+
+      - name: رفع التقارير واللقطات
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: reports
+          path: |
+            playwright-report/
+            test-results/
+            screenshots/
+          retention-days: 14
+          if-no-files-found: ignore
+
+  # اختبار التطبيق على محاكي أندرويد. مش إلزامي: الرانرز مش بتوفّر /dev/kvm دايمًا
+  # والمحاكي البرمجي بطيء. شغّله يدويًا من Actions → الاختبارات → Run workflow.
+  android-smoke:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: هل فيه تسريع هاردوير للمحاكي؟
+        run: |
+          ls -l /dev/kvm || echo "NO /dev/kvm"
+          egrep -c '(vmx|svm)' /proc/cpuinfo || true
+
+      - name: تجهيز Android SDK
+        run: |
+          yes | sdkmanager --licenses > /dev/null 2>&1 || true
+          if [ ! -d "$ANDROID_HOME/platforms/android-35" ]; then
+            sdkmanager "platforms;android-35" "build-tools;35.0.0"
+          fi
+
+      - name: تثبيت الحزم
+        run: npm ci --no-audit --no-fund
+
+      - name: مزامنة Capacitor
+        run: npx cap sync android
+
+      - name: بناء APK (debug)
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon --stacktrace
+
+      - name: تثبيت Maestro
+        run: |
+          curl -Ls "https://get.maestro.mobile.dev" | bash
+          echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
+
+      - name: تشغيل الـAPK على المحاكي واختباره بـMaestro
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          ANDROID_I_WANT_MY_TCG: 'yes'
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          force-avd-creation: true
+          disable-animations: true
+          emulator-boot-timeout: 1500
+          emulator-options: -no-snapshot -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
+          script: |
+            adb wait-for-device
+            adb install -r android/app/build/outputs/apk/debug/app-debug.apk
+            maestro test maestro/flows/smoke.yaml
+
+      - name: رفع لقطات Maestro
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: maestro-screenshots
+          path: |
+            *.png
+            /home/runner/.maestro/tests/**/*.png
+          retention-days: 14
+          if-no-files-found: ignore

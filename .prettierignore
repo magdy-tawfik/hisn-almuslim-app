@@ -1,0 +1,7 @@
+# ملفات التطبيق الحالية مش منسّقة بـPrettier ومش هنعيد تنسيقها من غير طلب
+www/
+android/
+package-lock.json
+playwright-report/
+test-results/
+*.md
