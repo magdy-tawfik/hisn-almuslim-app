@@ -66,5 +66,6 @@
   function end(e){ if (y0 === null) return; var d = y0 - e.clientY; y0 = null; sh.style.transition = '';
     var h = sh.offsetHeight; if (h < innerHeight * 0.22 || d < -90) close(); else sh.style.height = (h > innerHeight * 0.6 ? '88vh' : '38vh'); }
   grip.addEventListener('pointerup', end); grip.addEventListener('pointercancel', end);
+  var sv = window.showView; window.showView = function(v){ if (v !== 'reader') close(); return sv.apply(this, arguments); };
   var os = window.openSurah; window.openSurah = function(n){ close(); return os.apply(this, arguments); };
 })();
