@@ -71,7 +71,10 @@
     Promise.all([getRes(pad(p) + '.svg').then(function(r){ return r.text(); }), getRes(pad(p) + '.json').then(function(r){ return r.json(); })]).then(function(a){
       if (my !== loadSeq) return;
       pgEl.innerHTML = a[0]; polys = a[1]; msg.textContent = '';
-      var sv = pgEl.querySelector('svg'); if (sv && sv.getAttribute('viewBox')) ovEl.setAttribute('viewBox', sv.getAttribute('viewBox'));
+      var sv = pgEl.querySelector('svg');
+      try { if (sv && sv.getAttribute('viewBox')) { var vb = sv.getAttribute('viewBox').split(/[\s,]+/).map(Number);
+        if (vb[1] < -10) { var bb = sv.getBBox(); vb[1] = bb.y - 8; sv.setAttribute('viewBox', vb.join(' ')); sv.setAttribute('preserveAspectRatio', 'xMidYMin meet'); } } } catch (e) {}
+      if (sv && sv.getAttribute('viewBox')) ovEl.setAttribute('viewBox', sv.getAttribute('viewBox'));
       ovEl.innerHTML = polys.map(function(o, i){ return '<polygon data-s="' + o.surahNumber + '" data-a="' + o.ayahNumber + '" points="' + o.polygon + '"></polygon>'; }).join('');
       sync();
       [p + 1, p - 1].forEach(function(q){ if (q > 0 && q < 605) { getRes(pad(q) + '.svg').catch(function(){}); getRes(pad(q) + '.json').catch(function(){}); } });

@@ -1,0 +1,16 @@
+/* «عربي حديث» للصفحات المستقلة (القبلة، المصحف الرقمي القديم) */
+:root{--emerald:#0d5a45;--dark:#06281e;--gold:#c49a2e;--paper:#f7f3e8;--ink:#14231b;--muted:#5d6b62;--line:#e6d9b5;--gl:#d6b25a}
+[data-theme="dark"]{--paper:#09130f;--ink:#f1efe2;--muted:#a9bbb0;--line:#3b3a22;--emerald:#8fd4ae}
+body,html{font-family:"Cairo",system-ui,sans-serif;background:var(--paper)}
+header{background:linear-gradient(158deg,#06281e 0%,#0d5a45 60%,#12795c 100%)!important;border-bottom:2px solid #c49a2e;border-radius:0 0 26px 26px;color:#f6e9bd!important}
+header h1{color:#f6e9bd}
+header a,header button{background:rgba(255,255,255,.13)!important;border:1px solid rgba(232,201,119,.5)!important;color:#fff!important}
+.ring{border:3px solid var(--gl)!important;background:radial-gradient(circle,#fffdf7,#f3e9c8)!important;box-shadow:0 0 0 6px rgba(196,154,46,.15),inset 0 0 0 10px rgba(13,90,69,.06)}
+.needle b{border-bottom-color:#0d5a45!important}
+.needle span{border-color:#d6b25a!important}
+.hub{background:#d6b25a!important;border-color:#06281e!important}
+.num{color:#0d5a45!important}
+button,select{border:1.5px solid var(--gl)!important;background:#fffdf7!important;color:#0d5a45!important;font-weight:700}
+button.p{background:linear-gradient(150deg,#0d5a45,#12795c)!important;color:#f6e9bd!important}
+[data-theme="dark"] button,[data-theme="dark"] select{background:#10211a!important;color:#8fd4ae!important}
+main::before{content:"";display:block;height:14px;margin:0 auto 4px;width:140px;background:linear-gradient(90deg,transparent,#d6b25a,transparent) center/100% 1px no-repeat}
