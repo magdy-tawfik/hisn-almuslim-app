@@ -1,0 +1,60 @@
+name: APK نسخة release/all (Release منفصل)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: release/all
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: تجهيز Android SDK
+        run: |
+          yes | sdkmanager --licenses > /dev/null 2>&1 || true
+          if [ ! -d "$ANDROID_HOME/platforms/android-35" ]; then
+            sdkmanager "platforms;android-35" "build-tools;35.0.0"
+          fi
+
+      - run: npm ci
+      - run: npx cap sync android
+
+      - name: بناء APK (debug)
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: معلومات الملف
+        run: |
+          ls -lh android/app/build/outputs/apk/debug/
+          sha256sum android/app/build/outputs/apk/debug/app-debug.apk
+
+      - name: نشر Release (prerelease، تاج منفصل)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: apk-release-all
+          target_commitish: ${{ github.sha }}
+          name: حصن المسلم — نسخة 1.7 (release/all)
+          prerelease: true
+          body: |
+            نسخة **debug** من فرع release/all (versionName 1.7، versionCode 8)، مبنية على GitHub Actions.
+            موقّعة بمفتاح debug الافتراضي، ولا تُرفع على Google Play.
+          files: android/app/build/outputs/apk/debug/app-debug.apk
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
