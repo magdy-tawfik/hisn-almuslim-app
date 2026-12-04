@@ -12,31 +12,63 @@
     if (line) lines.push(line);
     return lines;
   }
+  var DIAC = /[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g;
+  var DIAC1 = /[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/;
+  function bare(t){ return String(t).replace(DIAC, '').replace(/\u0671/g, '\u0627').replace(/\s+/g, ' ').trim(); }
+  /* البسملة المدموجة في أول آية (لو موجودة) تتعرض سطر لوحدها فوق الآية — عرض بس، البيانات ما بتتغيرش */
+  function splitBasmala(t){
+    var n = bare(t), B = 'بسم الله الرحمن الرحيم';
+    if (n.indexOf(B) === 0 && n.slice(B.length).trim().length > 3){
+      var count = 0, i = 0;
+      for (; i < t.length && count < B.length; i++){ if (!DIAC1.test(t.charAt(i)) && t.charAt(i) !== ' ') count++; }
+      var rest = t.slice(i).replace(/^[\s،:]+/, '');
+      if (bare(rest).length > 3) return { bas: t.slice(0, i).trim(), rest: rest };
+    }
+    return { bas: '', rest: t };
+  }
+  function measure(ctx, text, size, maxW){
+    ctx.font = '400 ' + size + 'px "Scheherazade New", serif';
+    var lh = Math.round(size * 1.85);
+    return { lines: wrap(ctx, text, maxW), lh: lh, size: size };
+  }
+  function fit(ctx, text, size, maxW, availH){
+    var lay = measure(ctx, text, size, maxW);
+    while (lay.lines.length * lay.lh > availH && lay.size > 34) lay = measure(ctx, text, lay.size - 4, maxW);
+    return lay;
+  }
   function draw(text, surahName, ayahNo){
     window.__ayahDrawSrc = text;
     var c = document.createElement('canvas'); c.width = W; c.height = H;
     var ctx = c.getContext('2d');
     var g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#fff8ec'); g.addColorStop(1, '#ffeed3');
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-    /* إطار برتقالي */
     ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 6; ctx.strokeRect(46, 46, W - 92, H - 92);
     ctx.strokeStyle = 'rgba(245,158,11,.35)'; ctx.lineWidth = 2; ctx.strokeRect(66, 66, W - 132, H - 132);
     ctx.textAlign = 'center'; ctx.direction = 'rtl';
-    /* اسم السورة أعلى: Cairo من غير تشكيل (الكانفس بيكسر علامات التشكيل في Cairo) */
-    var bare = String(surahName).replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, '').replace(/\s+/g, ' ').trim();
+    /* اسم السورة: Cairo من غير تشكيل (الكانفس بيكسر التشكيل في Cairo) */
     ctx.fillStyle = '#b45309'; ctx.font = '700 42px Cairo, sans-serif';
-    ctx.fillText('سورة ' + bare, W / 2, 170);
-    /* الآية: نكبر الخط لأقصى درجة تسمح بيها المساحة */
-    var maxW = W - 240, top = 250, bottom = H - 320, size = 132, lines, lh;
-    do {
-      ctx.font = '400 ' + size + 'px "Scheherazade New", serif'; lh = size * 1.75;
-      lines = wrap(ctx, text, maxW); size -= 4;
-    } while (lines.length * lh > bottom - top && size > 34);
-    var total = lines.length * lh, y = top + (bottom - top - total) / 2 + lh * .72;
+    ctx.fillText('سورة ' + bare(surahName), W / 2, 170);
+
+    var maxW = W - 300, top = 240, bottom = H - 330;
+    var parts = splitBasmala(text);
+    var ay = fit(ctx, parts.rest, 96, maxW, bottom - top - 90);
+    var bas = parts.bas ? measure(ctx, parts.bas, Math.max(34, Math.round(ay.size * 0.62)), maxW) : null;
+    var gap = bas ? Math.round(ay.size * 0.9) : 0;
+    var total = ay.lines.length * ay.lh + (bas ? bas.lines.length * bas.lh + gap : 0);
+    var y = top + Math.max(0, (bottom - top - total) / 2);
+
+    if (bas){
+      ctx.font = '400 ' + bas.size + 'px "Scheherazade New", serif';
+      ctx.fillStyle = '#b98c2f';
+      bas.lines.forEach(function(l, k){ ctx.fillText(l, W / 2, y + bas.lh * .78 + k * bas.lh); });
+      y += bas.lines.length * bas.lh + gap;
+    }
+    ctx.font = '400 ' + ay.size + 'px "Scheherazade New", serif';
     ctx.fillStyle = '#3a2108';
-    lines.forEach(function(l, k){ ctx.fillText(l, W / 2, y + k * lh); });
+    ay.lines.forEach(function(l, k){ ctx.fillText(l, W / 2, y + ay.lh * .78 + k * ay.lh); });
+
     ctx.font = '700 46px Cairo, sans-serif'; ctx.fillStyle = '#e8730a';
-    ctx.fillText('﴿ ' + ar(ayahNo) + ' ﴾', W / 2, Math.min(y + (lines.length - 1) * lh + 110, H - 220));
+    ctx.fillText('﴿ ' + ar(ayahNo) + ' ﴾', W / 2, Math.min(y + ay.lines.length * ay.lh + 70, H - 230));
     ctx.font = '700 36px Cairo, sans-serif'; ctx.fillStyle = '#c2620a';
     ctx.fillText('حصن المسلم', W / 2, H - 110);
     return c;
