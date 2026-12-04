@@ -304,6 +304,73 @@
     return pp.request().then(function () { return true; }).catch(function () { return false; });
   }
 
+  /* ===== الودجت ===== */
+  var WIDGET_ADHKAR = [
+    "سبحان الله وبحمده، سبحان الله العظيم",
+    "لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير",
+    "اللهم صلّ وسلّم على نبينا محمد",
+    "أستغفر الله العظيم وأتوب إليه",
+    "لا حول ولا قوة إلا بالله",
+    "سبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر",
+    "اللهم إني أسألك العفو والعافية في الدنيا والآخرة",
+    "حسبي الله لا إله إلا هو، عليه توكلت وهو رب العرش العظيم",
+    "اللهم أعني على ذكرك وشكرك وحسن عبادتك",
+    "رضيت بالله رباً، وبالإسلام ديناً، وبمحمد ﷺ نبياً",
+    "لا إله إلا الله، وحده لا شريك له، له الملك وله الحمد، يحيي ويميت وهو حي لا يموت بيده الخير وهو على كل شيء قدير",
+    "سبحان الله وبحمده عدد خلقه، ورضا نفسه، وزنة عرشه، ومداد كلماته",
+    "اللهم صلّ على محمد وعلى آل محمد كما صليت على إبراهيم وعلى آل إبراهيم إنك حميد مجيد",
+    "أعوذ بكلمات الله التامات من شر ما خلق",
+    "اللهم إني أعوذ بك من الهم والحزن، والعجز والكسل، والبخل والجبن، وضلع الدين وغلبة الرجال",
+    "يا حي يا قيوم، برحمتك أستغيث، أصلح لي شأني كله ولا تكلني إلى نفسي",
+    "اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت",
+    "اللهم اجعلني من التوابين واجعلني من المتطهرين",
+    "سبحان الله والحمد لله ولا إله إلا الله والله أكبر، عدد ما خلق، وعدد ما أحيا",
+    "اللهم إني أسألك علماً نافعاً ورزقاً طيباً وعملاً متقبلاً",
+    "ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار",
+    "اللهم ثبّت قلبي على دينك",
+    "اللهم اغفر لي ولوالديّ وللمؤمنين والمؤمنات",
+    "سبحان الذي لا يسهو ولا ينسى، سبحان العليم الحكيم"
+  ];
+
+  function widgetPlugin() {
+    return (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.WidgetBridge) || null;
+  }
+
+  function upcoming(n) {
+    var now = Date.now(), out = [], d, i, day, t, when;
+    for (d = 0; d < 3 && out.length < (n || 8); d++) {
+      day = new Date();
+      day.setDate(day.getDate() + d);
+      t = timesFor(day);
+      for (i = 0; i < PRAYERS.length && out.length < (n || 8); i++) {
+        when = new Date(day.getFullYear(), day.getMonth(), day.getDate(), t[PRAYERS[i][0]].h, t[PRAYERS[i][0]].m, 0, 0);
+        if (when.getTime() > now + 1000) {
+          out.push({ name: PRAYERS[i][1], time: arTime(t[PRAYERS[i][0]]), at: when.getTime() });
+        }
+      }
+    }
+    return out;
+  }
+
+  function nextPrayer() {
+    var u = upcoming(1);
+    return u.length ? u[0] : null;
+  }
+
+  function pushWidget() {
+    var w = widgetPlugin();
+    if (!w || !w.setData) return Promise.resolve(false);
+    var list = upcoming(8);
+    if (!list.length) return Promise.resolve(false);
+    return w.setData({
+      nextName: list[0].name,
+      nextTime: list[0].time,
+      nextAt: list[0].at,
+      list: list,
+      adhkar: WIDGET_ADHKAR
+    }).then(function () { return true; }).catch(function () { return false; });
+  }
+
   /* ===== الواجهة ===== */
   var CSS = [
     "#ntf-sheet{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.45);display:none;direction:rtl}",
@@ -493,6 +560,9 @@
     saveSettings: saveSettings,
     buildSchedule: buildSchedule,
     reschedule: reschedule,
+    pushWidget: pushWidget,
+    nextPrayer: nextPrayer,
+    upcoming: upcoming,
     testNotification: testNotification,
     pendingCount: pendingCount,
     batteryStatus: batteryStatus,
@@ -505,6 +575,7 @@
     buildUI();
     refreshSummary();
     reschedule();
+    pushWidget();
     batteryStatus().then(function (ok) {
       if (ok === false) {
         var b = document.getElementById("ntf-perms");
