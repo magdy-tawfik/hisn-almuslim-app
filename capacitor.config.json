@@ -1,0 +1,9 @@
+{
+  "appId": "com.magdy.hisnalmuslim",
+  "appName": "حصن المسلم",
+  "webDir": "www",
+  "android": { "allowMixedContent": false },
+  "plugins": {
+    "LocalNotifications": { "smallIcon": "ic_stat_adhkar", "iconColor": "#0f6b4f" }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "hisn-almuslim-app",
+  "version": "1.6.0",
+  "private": true,
+  "description": "حصن المسلم — أذكار وقرآن: تطبيق أوفلاين مع مواقيت صلاة وتنبيهات",
+  "scripts": {
+    "serve": "npx --yes http-server www -p 8080 -c-1",
+    "add:android": "npx cap add android",
+    "sync": "npx cap sync android",
+    "open:android": "npx cap open android",
+    "build:apk": "cd android && ./gradlew assembleRelease"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/cli": "^7.0.0",
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/local-notifications": "^7.0.0"
+  }
+}
