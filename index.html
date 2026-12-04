@@ -434,7 +434,7 @@ nav button svg{width:24px;height:24px}
     <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c2.6 2.1 4.2 4 4.2 6.2H7.8C7.8 7 9.4 5.1 12 3z"></path><path d="M4.5 21v-7.5a7.5 7.5 0 0 1 15 0V21"></path><path d="M12 13.5V21M2.5 21h19"></path></svg></span>
     <div><h1>حصن المسلم</h1><div class="sub" id="today-line">الجمعة، 4 ديسمبر 2026م | 24 جمادى الآخرة 1448هـ</div></div>
   </div>
-  <button class="iconbtn" id="theme-btn" title="تبديل المظهر">🌙</button>
+  <span style="display:flex;gap:8px"><button class="iconbtn" id="night-btn" title="وضع الليل الهادئ">🕯️</button><button class="iconbtn" id="theme-btn" title="تبديل المظهر">🌙</button></span>
 </header>
 <main>
   <!-- HOME -->
@@ -455,8 +455,16 @@ nav button svg{width:24px;height:24px}
       <button class="tile tile-emerald" onclick="location.href='qibla.html'"><span class="tile-in">اتجاه القبلة<span class="tile-sub">بوصلة وزاوية من موقعك</span></span></button>
       <button class="tile tile-teal" onclick="openGlobalSearch()"><span class="tile-in">بحث شامل<span class="tile-sub">في الآيات والأذكار — يتحمل الأخطاء الإملائية</span></span></button>
       <button class="tile tile-brown" onclick="showView('prayer')"><span class="tile-in">مواقيت الصلاة<span class="tile-sub">القاهرة — الهيئة المصرية</span></span></button>
-      <button class="tile tile-teal" onclick="afterPrayerOpen()"><span class="tile-in">أذكار بعد الصلاة<span class="tile-sub">٧ أذكار تُقال بعد كل صلاة</span></span></button>
-      <button class="tile tile-emerald" onclick="qduaOpen()"><span class="tile-in">الأدعية القرآنية<span class="tile-sub">٣٤ دعاءً من القرآن الكريم</span></span></button>
+      <button class="tile tile-emerald" onclick="ruqyahOpen('menu')"><span class="tile-in">الرقية الشرعية<span class="tile-sub">من القرآن والسنة الصحيحة</span></span></button>
+      <button class="tile tile-mauve" onclick="tasbihOpen()"><span class="tile-in">عداد التسبيح<span class="tile-sub">عدّ محفوظ مع اهتزاز</span></span></button>
+      <button class="tile tile-brown" onclick="wirdOpen()"><span class="tile-in">وردي اليومي<span class="tile-sub" id="wird-sub">صباح وقرآن ومساء ونوم</span><span class="tile-bar"><i id="wird-bar" style="width: 0%;"></i></span></span></button>
+      <button class="tile tile-teal" onclick="statsOpen()"><span class="tile-in">إحصائياتي<span class="tile-sub">أذكارك وسورك وأيامك</span></span></button>
+      <button class="tile tile-mauve" onclick="asmaOpen()"><span class="tile-in">من أسماء الله الحسنى<span class="tile-sub">الأسماء الواردة في القرآن مع آياتها</span></span></button>
+      <button class="tile tile-brown" onclick="mawaqifOpen()"><span class="tile-in">أدعية المواقف<span class="tile-sub">همّ، مرض، رزق، سفر، علم</span></span></button>
+      <button class="tile tile-emerald" onclick="hifzOpen()"><span class="tile-in">وضع الحفظ<span class="tile-sub">أخفِ الكلمات وراجع نفسك</span></span></button>
+      <button class="tile tile-mauve" onclick="siraOpen()"><span class="tile-in">مواقف من السيرة<span class="tile-sub">لمحات من حياة النبي ﷺ</span></span></button>
+      <button class="tile tile-teal" onclick="situOpen()"><span class="tile-in">أذكار المواقف<span class="tile-sub">سفر، مطر، خوف، طعام، مسجد</span></span></button>
+      <button class="tile tile-teal" onclick="dailyVerseOpen()"><span class="tile-in">آية وذكر اليوم<span class="tile-sub" id="dv-tile-sub">آية وذكر جديدان كل يوم</span></span></button>
       <button class="tile tile-navy" onclick="openDuas()"><span class="tile-in">الأدعية والتحصينات<span class="tile-sub">من حصن المسلم</span></span></button>
       <button class="tile tile-teal" onclick="openFriday()"><span class="tile-in">أوراد يوم الجمعة<span class="tile-sub">سورة الكهف والصلوات</span></span></button>
     </div>
@@ -1004,13 +1012,13 @@ function goBack(){ showView(lastView); }
 const SECTIONS = {
   morning: { title: 'أذكار الصباح', sub: 'من بعد صلاة الفجر حتى شروق الشمس', items: () => DATA.morning },
   evening: { title: 'أذكار المساء', sub: 'من بعد صلاة العصر حتى غروب الشمس', items: () => DATA.evening },
-  salawat: { title: 'الصلوات على النبي ﷺ', sub: SALAWAT_VIRTUE + ' — حصن المسلم، الباب 107: فضل الصلاة على النبي ﷺ', items: () => SALAWAT },
+  salawat: { title: 'الصلوات على النبي ﷺ', sub: SALAWAT_VIRTUE, items: () => SALAWAT },
 };
 let curSection = null;
 function sectionInfo(key){
   if (SECTIONS[key]) return SECTIONS[key];
   const n = +key.slice(2), ch = DATA.chapters.find(c => c.n === n);
-  return { title: ch.ar, sub: 'حصن المسلم — الباب ' + arNum(ch.n), items: () => ch.items };
+  return { title: ch.ar, sub: '', items: () => ch.items };
 }
 function sectionProgress(key, items){
   let done = 0; items.forEach((it, i) => { if (remaining(key, i, it.r) === 0) done++; });
@@ -1334,8 +1342,8 @@ renderQuranIndex();
 renderCalendar();
 setInterval(() => { if (document.getElementById('view-prayer').classList.contains('active') || document.getElementById('view-home').classList.contains('active')) renderPrayer(); }, 1000);
 </script>
-<script src="js/offline-audio-config.js"></script><script src="js/offline-audio.js"></script><script src="js/quranic-duas-data.js"></script><script src="js/quranic-duas.js"></script><script src="js/after-prayer-data.js"></script><script src="js/after-prayer.js"></script><script src="js/notifications.js"></script><script src="js/search.js"></script><script src="js/notif-ui.js"></script>
-<link rel="stylesheet" href="css/fonts-base64.css"><link rel="stylesheet" href="css/fonts.css"><link rel="stylesheet" href="css/motion.css"><link rel="stylesheet" href="css/theme.css"><script src="js/ui-refresh.js"></script><script>
+<script src="js/offline-audio-config.js"></script><script src="js/offline-audio.js"></script><script src="js/dexie.min.js"></script><script src="js/ts-fsrs.umd.js"></script><script src="js/ruqyah.js"></script><script src="js/tasbih.js"></script><script src="js/wird.js"></script><script src="js/share-card.js"></script><script src="js/stats.js"></script><script src="js/asma-data.js"></script><script src="js/asma.js"></script><script src="js/duas-mawaqif-data.js"></script><script src="js/duas-mawaqif.js"></script><script src="js/hifz.js"></script><script src="js/sira-data.js"></script><script src="js/sira.js"></script><script src="js/situational.js"></script><script src="js/daily-verse.js"></script><script src="js/tafsir.js"></script><script src="js/night.js"></script><script src="js/notifications.js"></script><script src="js/search.js"></script><script src="js/notif-ui.js"></script>
+<link rel="stylesheet" href="css/fonts-base64.css"><link rel="stylesheet" href="css/fonts.css"><link rel="stylesheet" href="css/motion.css"><link rel="stylesheet" href="css/theme.css"><link rel="stylesheet" href="css/night.css"><script src="js/ui-refresh.js"></script><script>
 /* Service Worker (Workbox) لكاش الـapp shell في المتصفح فقط. الصوت لا يُكَش. */
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && !(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform())) {
   window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
