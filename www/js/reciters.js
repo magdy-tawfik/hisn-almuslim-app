@@ -120,6 +120,7 @@
         if(k>=0){
           var parts=vs[k].key.split(':'), sN=parseInt(parts[0],10), aN=parseInt(parts[1],10);
           if(vs[k].key!==hlKey){ hlKey=vs[k].key; if(window.__markAyah) window.__markAyah(sN,aN); }
+          curK=k; paintAyahBar();
           if(repeatAyah && t>=vs[k].to-0.12){ try{ audio.currentTime=vs[k].from+0.02; }catch(e){} }
         }
       }
@@ -158,7 +159,7 @@
     if (r.q && !(T.verses && T.surah === pSurah && T.qid === r.q)) {
       if (hlBusy) return; hlBusy = true;
       setStatus('بيحمّل توقيتات الآيات…');
-      loadTimings(r.q, pSurah).then(function(){ hlBusy = false; startPlay(build(pSurah)); })
+      loadTimings(r.q, pSurah).then(function(){ hlBusy = false; paintAyahBar(); startPlay(build(pSurah)); })
         .catch(function(){ hlBusy = false; T = {qid:r.q, surah:pSurah, verses:null, url:''};
           setStatus('التوقيت مش متاح دلوقتي — التظليل متوقف، الصوت شغال');
           startPlay(build(pSurah)); });
@@ -168,7 +169,23 @@
     startPlay(build(pSurah));
   }
   function pause() { if (audio) audio.pause(); }
-  function clearHl(){ hlKey=''; if(window.__clearAyah) window.__clearAyah(); }
+  var curK = -1;
+  function paintAyahBar(){
+    var row=$('ay-row'); if(!row) return;
+    var ok = !!(T.verses && T.surah===pSurah && list && list[idx] && list[idx].q===T.qid);
+    row.hidden = !ok; if(!ok) return;
+    var n=T.verses.length, k=curK<0?0:curK;
+    $('ay-lbl').textContent = 'الآية ' + ar(k+1) + ' من ' + ar(n);
+    $('ay-prev').disabled = k<=0; $('ay-next').disabled = k>=n-1;
+  }
+  function seekAyah(d){
+    if(!audio || !T.verses) return;
+    var k=Math.max(0,Math.min(T.verses.length-1,(curK<0?0:curK)+d));
+    try{ audio.currentTime=T.verses[k].from+0.02; }catch(e){}
+    curK=k; paintAyahBar();
+    if(audio.paused){ var p=audio.play(); if(p&&p.catch) p.catch(function(){}); }
+  }
+  function clearHl(){ curK=-1; hlKey=''; if(window.__clearAyah) window.__clearAyah(); paintAyahBar(); }
   function toggle() { if (audio && !audio.paused) pause(); else play(); }
   function goSurah(delta) {
     var s = pSurah + delta;
@@ -232,6 +249,8 @@
     $('p-play').onclick = toggle;
     $('ps-play').onclick = toggle;
     $('p-retry').onclick = function () { curSrc = ''; play(); };
+    $('ay-prev').onclick = function(){ seekAyah(-1); };
+    $('ay-next').onclick = function(){ seekAyah(1); };
     $('p-expand').onclick = function () { paintTime(); paintChips(); $('psheet').classList.add('open'); };
     var stop=document.getElementById('p-stop');
     if(stop) stop.onclick=function(){ try{ if(audio){ audio.pause(); audio.currentTime=0; } }catch(e){} clearHl();
