@@ -41,3 +41,8 @@
 **@acamarata/qibla** v1.3.0 (https://github.com/acamarata/qibla، commit
 94e12fe)، ترخيص MIT، حقوق Aric Camarata 2026. نص الترخيص في
 `www/vendor/qibla/LICENSE`. حُذف منها كود التتبع (telemetry).
+## 7. البحث الشامل
+
+`www/vendor/fuse/fuse.basic.min.mjs` هو **Fuse.js** v7.5.0
+(https://github.com/krisk/Fuse)، ترخيص Apache-2.0، حقوق Kiro Risk 2026. نص الترخيص في
+`www/vendor/fuse/LICENSE`. استُخدم الملف كما هو بدون تعديل.
