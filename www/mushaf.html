@@ -312,7 +312,8 @@
 
   function applySize(ay, size){
     const els=ay.querySelectorAll('.ln, .basmala');
-    for(let i=0;i<els.length;i++) els[i].style.fontSize=size+'px';
+    const lh=Math.round(size*2.05)+'px';
+    for(let i=0;i<els.length;i++){ els[i].style.fontSize=size+'px'; els[i].style.lineHeight=lh; }
     ay.style.fontSize=size+'px';
   }
 
