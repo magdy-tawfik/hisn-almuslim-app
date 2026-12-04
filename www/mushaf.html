@@ -202,7 +202,7 @@
 <div id="lic-sheet" role="dialog" aria-label="المصادر والتراخيص">
   <div class="panel">
     <div class="sh"><button class="close" id="lic-close" aria-label="إغلاق">✕</button><h2>المصادر والتراخيص</h2></div>
-    <p class="note">صور القراء من ويكيميديا كومنز، وكل صورة معاها ترخيصها. لو الترخيص بيلزم ذكر المصدر، المصدر هو ملف الصورة على كومنز (لينك «الملف» جنب كل اسم).</p>
+    <p class="note">المصدر: ويكيميديا كومنز — لكل صورة صفحة ملفها على كومنز (لينك «الملف» جنب الاسم) فيها اسم المؤلف ونص الترخيص زي ما هو مكتوب هنا. الصور اللي في الملكية العامة مش شرط ذكرها قانونًا، لكن سايبينها.</p>
     <div class="lbl">صور القراء — ١٩ صورة</div>
     <div id="lic-list"></div>
     <div class="lbl">مصادر التطبيق</div>
@@ -1120,7 +1120,9 @@ footer.amf #aa-btn{font-size:13px!important;font-weight:700;letter-spacing:-.5px
 #lic-sheet .row img{width:34px;height:34px;border-radius:50%;object-fit:cover;flex:0 0 34px;
   border:1px solid rgba(47,125,95,.18);background:#e8f2e6}
 #lic-sheet .row .nm{flex:1;min-width:0;font-size:13px;color:var(--ink);line-height:1.25}
-#lic-sheet .row .lc{display:block;font-size:10.5px;color:var(--muted);margin-top:1px}
+#lic-sheet .row .lc{display:block;font-size:10.5px;color:var(--muted);margin-top:1px;white-space:normal;line-height:1.4}
+#lic-sheet .row .lc2{display:block;font-size:10px;color:#b08968;margin-top:2px;line-height:1.4}
+[data-theme=dark] #lic-sheet .row .lc2{color:#c9a95f}
 #lic-sheet .row a{font-size:11px;color:var(--emerald);text-decoration:none;border:1px solid var(--line);
   border-radius:9px;padding:4px 9px;white-space:nowrap;flex:0 0 auto}
 [data-theme=dark] #lic-sheet .row a{color:#8fd3ae}
@@ -1192,38 +1194,18 @@ footer.amf .navarrow{display:none!important}
 <script>
 (function(){
   'use strict';
-  var L=[
-    ['sudais','عبد الرحمن السديس','GODL-India','Abdul Rahman Al-Sudais'],
-    ['muaiqly','ماهر المعيقلي','CC BY / CC BY-SA','Maher Al Muaiqly'],
-    ['shuraim','سعود الشريم','CC BY / CC BY-SA','Saud Al-Shuraim'],
-    ['ghamdi','سعد الغامدي','CC BY / CC BY-SA','Saad Al-Ghamdi'],
-    ['dosari','ياسر الدوسري','CC BY / CC BY-SA','Yasser Al-Dosari'],
-    ['ajmi','أحمد بن علي العجمي','CC BY / CC BY-SA','Ahmed Al-Ajmi'],
-    ['abdulbasit','عبد الباسط عبد الصمد','CC BY / CC BY-SA','Abdul Basit Abdus Samad'],
-    ['minshawi','محمد صديق المنشاوي','CC BY / CC BY-SA','Mohamed Siddiq El-Minshawi'],
-    ['husary','محمود خليل الحصري','CC BY / CC BY-SA','Mahmoud Khalil Al-Husary'],
-    ['afasy','مشاري راشد العفاسي','copyrighted free use','Mishary Rashid Alafasy'],
-    ['hudhaify','علي الحذيفي','CC BY / CC BY-SA','Ali Al-Hudhaify'],
-    ['balushi','البلوشي','CC BY / CC BY-SA','Balushi'],
-    ['kurdi','رعد محمد الكردي','CC BY / CC BY-SA','Raad Muhammad Al-Kurdi'],
-    ['mustafa_ismail','مصطفى إسماعيل','CC BY / CC BY-SA','Mustafa Ismail'],
-    ['buhtimi','البهتيمي','CC BY / CC BY-SA','Al-Buhtimi'],
-    ['nainaa','النعينع','CC BY / CC BY-SA','Al-Nainaa'],
-    ['juhani','عبدالله عواد الجهني','CC BY / CC BY-SA','Abdullah Al-Juhany'],
-    ['baleela','بليلة','CC BY / CC BY-SA','Baleela'],
-    ['rifai','هاني الرفاعي','CC BY / CC BY-SA','Hani Al-Rifai']
-  ];
-  function link(q){
-    return 'https://commons.wikimedia.org/w/index.php?title=Special:MediaSearch&type=image&search='+encodeURIComponent(q);
-  }
+  var L=[["ghamdi", "سعد الغامدي", "CC BY-SA 4.0", "الشيخ هيثم الدخين", "https://commons.wikimedia.org/wiki/File:Saad_al_Ghamdi.jpg", ""], ["sudais", "عبد الرحمن السديس", "GODL-India", "Prime Minister's Office", "https://commons.wikimedia.org/wiki/File:Abdul-Rahman_Al-Sudais_(Cropped,_2011).jpg", ""], ["shuraim", "سعود الشريم", "CC BY-SA 4.0", "Sobi2203", "https://commons.wikimedia.org/wiki/File:Saud_Shuraim_doing_the_Khutbah.png", ""], ["muaiqly", "ماهر المعيقلي", "CC BY-SA 4.0", "Real avdulmouhd", "https://commons.wikimedia.org/wiki/File:Professor_Maher_Al-Mu%27aiqly.jpg", ""], ["dosari", "ياسر الدوسري", "CC BY-SA 4.0", "MAL MALDIVE", "https://commons.wikimedia.org/wiki/File:Yasser_Al-Dosari_(cropped).jpg", ""], ["ajmi", "أحمد العجمي", "CC BY-SA 3.0", "أحمد زين", "https://commons.wikimedia.org/wiki/File:Ahmad_bin_Ali_Al-Ajmi.png", ""], ["abdulbasit", "عبد الباسط عبد الصمد", "Public domain", "غير معروف", "https://commons.wikimedia.org/wiki/File:Abdel_Basit_Abdel_Samad_1955.png", ""], ["minshawi", "محمد صديق المنشاوي", "Public domain", "غير معروف", "https://commons.wikimedia.org/wiki/File:Elminshwey.jpg", ""], ["husary", "محمود خليل الحصري", "Public domain", "Zubairkhan1", "https://commons.wikimedia.org/wiki/File:Hussary.jpg", ""], ["afasy", "مشاري العفاسي", "Copyrighted free use", "غير معروف — المصدر الأصلي: موقع quranic.ru", "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B8%D1%88%D0%B0%D1%80%D0%B8_%D0%A0%D0%B0%D8%B4%D0%B8%D0%B4.jpg", "أضعف ترخيص في القائمة، وذكر المصدر مطلوب."], ["hudhaify", "علي الحذيفي", "CC BY 3.0", "آيات", "https://commons.wikimedia.org/wiki/File:Ali_al-Hudhayfi.jpg", ""], ["balushi", "هزاع البلوشي", "CC BY-SA 4.0", "Ammar molla", "https://commons.wikimedia.org/wiki/File:%D9%87%D8%B2%D8%A7%D8%B9_%D8%A7%D9%84%D8%A8%D9%84%D9%88%D8%B4%D9%8A.jpg", ""], ["kurdi", "رعد محمد الكردي", "CC BY-SA 4.0", "Raadalkurdy", "https://commons.wikimedia.org/wiki/File:Raad_Mohammad_al_Kurdi.jpg", ""], ["mustafa_ismail", "مصطفى إسماعيل", "Public domain", "Riad Shehata", "https://commons.wikimedia.org/wiki/File:Mostafa_Ismaeel.jpg", ""], ["buhtimi", "كامل يوسف البهتيمي", "Public domain", "غير معروف", "https://commons.wikimedia.org/wiki/File:Kamil_Yusuf_Al-Bahtimi.jpg", ""], ["nainaa", "أحمد نعينع", "CC BY-SA 4.0", "NeinaaQari", "https://commons.wikimedia.org/wiki/File:DrAhmedNeinaa.jpg", ""], ["juhani", "عبد الله الجهني", "CC BY-SA 4.0", "الشيخ هيثم الدخين", "https://commons.wikimedia.org/wiki/File:Abdullah_Al_Juhany_(Cropped).png", ""], ["baleela", "بندر بليلة", "CC BY-SA 3.0", "محبين يحيى الزعبي", "https://commons.wikimedia.org/wiki/File:Bandar_Baleela_(cropped).jpg", ""], ["rifai", "محمد رفعت", "Public domain", "غير معروف", "https://commons.wikimedia.org/wiki/File:Muhammad_Rif%27at.jpg", ""]];
   var host=document.getElementById('lic-list');
   if(host){
     var h='';
     for(var i=0;i<L.length;i++){
       var r=L[i];
       h+='<div class="row"><img src="img/reciters/'+r[0]+'.jpg" alt="" loading="lazy">'
-        +'<div class="nm">'+r[1]+'<span class="lc">'+r[2]+'</span></div>'
-        +'<a href="'+link(r[3])+'" target="_blank" rel="noopener">الملف ↗</a></div>';
+        +'<div class="nm">'+r[1]
+        +'<span class="lc">'+r[2]+' · المؤلف: '+r[3]+'</span>'
+        +(r[5]?'<span class="lc2">'+r[5]+'</span>':'')
+        +'</div>'
+        +'<a href="'+r[4]+'" target="_blank" rel="noopener">الملف ↗</a></div>';
     }
     host.innerHTML=h;
   }
