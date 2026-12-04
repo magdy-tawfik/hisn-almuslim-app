@@ -54,3 +54,13 @@
 https://github.com/GoogleChrome/workbox، ترخيص MIT، حقوق Google LLC). نص الترخيص:
 https://github.com/GoogleChrome/workbox/blob/v7/LICENSE. التوليد: `npm run build:sw`.
 الكاش للـapp shell فقط (HTML/JS/CSS/خطوط/صور/بيانات التطبيق)، ولا يُكَش أي صوت.
+
+## 9. صوت الأوفلاين (الشيخ سعد الغامدي)
+
+تلاوة الشيخ سعد الغامدي (40kbps، ملف لكل آية) من مشروع «آيات» — جامعة الملك سعود
+(https://quran.ksu.edu.sa/ayat/). **ترخيص التسجيلات غير مؤكد**: وجدنا ذكر CC BY 3.0 في
+حزمة طرف ثالث (HaikuPorts) ولم نجد نصًا مكتوبًا من الجامعة نفسها. لا يُضمَّن أي صوت داخل
+التطبيق ولا في الـprecache؛ المستخدم ينزّل السورة بنفسه وتُخزَّن عنده في مخزن منفصل
+(`offline-audio-ghamadi-v1`) ويمكنه مسحها. الإعداد كله في `www/js/offline-audio-config.js`:
+`enabled:false` يقفل الميزة، وحذف الملفات الثلاثة (config وoffline-audio.js وaudio-sw.js)
+وسطور تحميلها في index.html وtools/build-sw.js يشيلها نهائيًا.

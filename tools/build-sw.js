@@ -12,6 +12,8 @@ generateSW({
   cleanupOutdatedCaches: true,
   ignoreURLParametersMatching: [/^utm_/, /^fbclid$/],
   runtimeCaching: [],
+  // صوت الأوفلاين: يُخدم من مخزن منفصل فقط لو نزّله المستخدم (لا precache للصوت)
+  importScripts: ['js/offline-audio-config.js', 'js/audio-sw.js'],
 }).then(({ count, size, warnings }) => {
   console.log(`precached ${count} files, ${(size / 1048576).toFixed(2)} MB`);
   warnings.forEach(w => console.warn(w));

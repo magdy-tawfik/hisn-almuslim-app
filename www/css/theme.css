@@ -174,3 +174,5 @@ nav button.on{background:linear-gradient(135deg,#0a7d63,#0f9d8a)}
 
 .notif-row{display:flex;align-items:flex-start;gap:10px;margin:8px 0;font-size:14px;line-height:1.7}
 .notif-row input{width:20px;height:20px;margin-top:4px;flex:none}
+.oa-r{display:flex;align-items:center;gap:8px;margin:6px 0}
+.oa-r input{width:18px;height:18px;flex:none;margin:0}
