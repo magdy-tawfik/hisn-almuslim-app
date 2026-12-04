@@ -34,3 +34,12 @@
 
 الخوارزمية في `www/js/notifications.js` مبنية على المعادلات الفلكية القياسية
 المستخدمة في PrayTimes.org، بمعاملات الهيئة المصرية العامة للمساحة.
+
+## 6. صوت الأذان
+
+ملف الأذان `android/app/src/main/res/raw/adhan.ogg`:
+
+- الملف: **Beautiful adhan.ogg** — ويكيميديا كومنز
+- الصفحة: https://commons.wikimedia.org/wiki/File:Beautiful_adhan.ogg
+- المؤلف: Adam-synagda
+- الترخيص: **CC0 1.0** (الملكية العامة) — الاستخدام التجاري والتعديل مسموح بدون شروط
