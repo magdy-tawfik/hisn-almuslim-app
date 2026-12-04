@@ -1,0 +1,186 @@
+/* الاتجاه «حديث وجرافيكي» — ستايل مستقل */
+/* ================= modern refresh (preview only) ================= */
+:root{
+  --bg:#f6f4ee; --card:#ffffff; --card2:#fbfaf6; --text:#132018; --muted:#5f6b63;
+  --line:#e9e3d5; --green:#0d5a45; --green-deep:#08372a; --green-soft:#12795c;
+  --green-bg:#e6f2ec; --gold:#b8912f; --gold-soft:#f8eeda; --gold-deep:#8a6a12;
+  --accent:#0d5a45; --btn:#0d5a45; --danger:#b3403a;
+  --shadow:0 14px 34px rgba(9,58,43,.10); --shadow-sm:0 2px 10px rgba(9,58,43,.06);
+  --r-lg:20px; --r-md:16px; --r-sm:12px;
+}
+html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{font-family:"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:15px;line-height:1.75;letter-spacing:0;background:var(--bg);color:var(--text);
+  padding-bottom:120px}
+h1,h2,h3,h4,.tile-in,.countdown,nav button,.ds b,.brand{font-family:"Readex Pro","IBM Plex Sans Arabic",system-ui,sans-serif}
+
+/* header */
+header{background:linear-gradient(158deg,#0a3a2b 0%,#0d5a45 58%,#15785c 100%);
+  border-radius:0 0 30px 30px;padding:20px 18px 24px;box-shadow:0 14px 34px rgba(8,54,38,.24);
+  align-items:center;gap:12px}
+header::before{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1' opacity='0.13'%3E%3Cpath d='M24.00 9.00 L26.91 16.98 L34.61 13.39 L31.02 21.09 L39.00 24.00 L31.02 26.91 L34.61 34.61 L26.91 31.02 L24.00 39.00 L21.09 31.02 L13.39 34.61 L16.98 26.91 L9.00 24.00 L16.98 21.09 L13.39 13.39 L21.09 16.98 Z M0.00 -15.00 L2.91 -7.02 L10.61 -10.61 L7.02 -2.91 L15.00 0.00 L7.02 2.91 L10.61 10.61 L2.91 7.02 L0.00 15.00 L-2.91 7.02 L-10.61 10.61 L-7.02 2.91 L-15.00 0.00 L-7.02 -2.91 L-10.61 -10.61 L-2.91 -7.02 Z M48.00 -15.00 L50.91 -7.02 L58.61 -10.61 L55.02 -2.91 L63.00 0.00 L55.02 2.91 L58.61 10.61 L50.91 7.02 L48.00 15.00 L45.09 7.02 L37.39 10.61 L40.98 2.91 L33.00 0.00 L40.98 -2.91 L37.39 -10.61 L45.09 -7.02 Z M0.00 33.00 L2.91 40.98 L10.61 37.39 L7.02 45.09 L15.00 48.00 L7.02 50.91 L10.61 58.61 L2.91 55.02 L0.00 63.00 L-2.91 55.02 L-10.61 58.61 L-7.02 50.91 L-15.00 48.00 L-7.02 45.09 L-10.61 37.39 L-2.91 40.98 Z M48.00 33.00 L50.91 40.98 L58.61 37.39 L55.02 45.09 L63.00 48.00 L55.02 50.91 L58.61 58.61 L50.91 55.02 L48.00 63.00 L45.09 55.02 L37.39 58.61 L40.98 50.91 L33.00 48.00 L40.98 45.09 L37.39 37.39 L45.09 40.98 Z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:96px 96px;opacity:.9;pointer-events:none}
+header::after{content:"";position:absolute;left:22px;right:22px;bottom:11px;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(232,201,119,.6),transparent);pointer-events:none}
+.brand{gap:13px}
+.brand>div{min-width:0}
+.brand-mark{width:48px;height:48px;border-radius:17px;
+  background:linear-gradient(150deg,rgba(255,255,255,.20),rgba(255,255,255,.05));
+  border:1px solid rgba(232,201,119,.5);color:#eccb7c;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 6px 16px rgba(0,0,0,.18)}
+header h1{font-size:19px;font-weight:700;letter-spacing:-.2px;color:#fff}
+.sub{font-size:11px;font-weight:400;color:rgba(255,255,255,.75);margin-top:3px;letter-spacing:0;white-space:nowrap;overflow:hidden}
+header .iconbtn{width:44px;height:44px;min-width:44px;padding:0;border-radius:999px;
+  background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.24);color:#fff;
+  box-shadow:none;transition:transform .18s ease,background .18s ease}
+header .iconbtn:active{transform:scale(.92);background:rgba(255,255,255,.22)}
+
+main{padding:18px 16px 0}
+
+/* date + next prayer card */
+.date-strip{display:flex;gap:0;margin:0 0 16px;background:var(--card);
+  border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow-sm);overflow:hidden}
+.date-strip .ds,.ds{flex:1;min-width:0;background:none;border:0;border-radius:0;
+  padding:15px 12px 14px;text-align:center;position:relative;display:flex;flex-direction:column;justify-content:center}
+.date-strip .ds + .ds::before{content:"";position:absolute;top:14px;bottom:14px;
+  inset-inline-start:0;width:1px;background:linear-gradient(180deg,transparent,var(--line),transparent)}
+.ds h3{margin:0 0 2px;font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.2px}
+.ds b{display:block;font-size:13.5px;font-weight:600;line-height:1.5}
+.ds span{font-size:11.5px;color:var(--muted);line-height:1.6}
+.countdown{font-size:27px;font-weight:600;color:var(--green);letter-spacing:0;
+  padding:5px 0 1px;font-variant-numeric:tabular-nums}
+.muted{font-size:11.5px!important;color:var(--muted)}
+
+/* tiles -> cards */
+.tile,.tile-teal,.tile-navy,.tile-brown,.tile-mauve{display:flex;align-items:center;gap:14px;
+  background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:20px;
+  box-shadow:var(--shadow-sm);margin:0 0 12px;padding:15px 16px;text-align:right;
+  font-weight:600;transition:transform .18s cubic-bezier(.2,.7,.2,1),box-shadow .18s ease}
+.tile:active{transform:scale(.985);box-shadow:0 1px 4px rgba(9,58,43,.08)}
+.tile::before{display:none}
+.tile::after{content:"";flex:0 0 auto;width:8px;height:8px;border-inline-start:1.7px solid #c2cbc5;
+  border-block-end:1.7px solid #c2cbc5;transform:rotate(45deg)}
+.tile .ic{flex:0 0 auto;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;
+  background:var(--ic-bg,#e6f2ec);color:var(--ic-fg,#0d5a45)}
+.tile .tile-in{flex:1;min-width:0;display:block;padding:0;font-size:16px;font-weight:600;
+  line-height:1.45;color:var(--text);text-align:right}
+.tile .tile-sub{display:block;font-size:12px;font-weight:400;color:var(--muted);
+  margin-top:4px;opacity:1;line-height:1.65;text-align:right}
+.tile-bar{height:5px;border-radius:6px;background:#edf0ec;margin:9px 0 0;max-width:none;width:100%}
+.tile-bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#15805f,#0d5a45)}
+
+.tile-teal{--ic-bg:#e5f2ec;--ic-fg:#0d5a45}
+.tile-navy{--ic-bg:#e8eef8;--ic-fg:#2b4f8a}
+.tile-brown{--ic-bg:#f8eeda;--ic-fg:#a4762b}
+.tile-mauve{--ic-bg:#f1ecf4;--ic-fg:#7b6486}
+
+/* featured tile */
+#view-home > button.tile:first-of-type{background:linear-gradient(152deg,#0a3a2b 0%,#0d5a45 55%,#15785c 100%);
+  border:0;color:#fff;padding:20px 18px;box-shadow:0 16px 32px rgba(10,58,43,.26);position:relative;overflow:hidden}
+#view-home > button.tile:first-of-type::before{content:"";display:block;position:absolute;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23e8c977' stroke-width='1' opacity='0.30'%3E%3Cpath d='M24.00 9.00 L26.91 16.98 L34.61 13.39 L31.02 21.09 L39.00 24.00 L31.02 26.91 L34.61 34.61 L26.91 31.02 L24.00 39.00 L21.09 31.02 L13.39 34.61 L16.98 26.91 L9.00 24.00 L16.98 21.09 L13.39 13.39 L21.09 16.98 Z M0.00 -15.00 L2.91 -7.02 L10.61 -10.61 L7.02 -2.91 L15.00 0.00 L7.02 2.91 L10.61 10.61 L2.91 7.02 L0.00 15.00 L-2.91 7.02 L-10.61 10.61 L-7.02 2.91 L-15.00 0.00 L-7.02 -2.91 L-10.61 -10.61 L-2.91 -7.02 Z M48.00 -15.00 L50.91 -7.02 L58.61 -10.61 L55.02 -2.91 L63.00 0.00 L55.02 2.91 L58.61 10.61 L50.91 7.02 L48.00 15.00 L45.09 7.02 L37.39 10.61 L40.98 2.91 L33.00 0.00 L40.98 -2.91 L37.39 -10.61 L45.09 -7.02 Z M0.00 33.00 L2.91 40.98 L10.61 37.39 L7.02 45.09 L15.00 48.00 L7.02 50.91 L10.61 58.61 L2.91 55.02 L0.00 63.00 L-2.91 55.02 L-10.61 58.61 L-7.02 50.91 L-15.00 48.00 L-7.02 45.09 L-10.61 37.39 L-2.91 40.98 Z M48.00 33.00 L50.91 40.98 L58.61 37.39 L55.02 45.09 L63.00 48.00 L55.02 50.91 L58.61 58.61 L50.91 55.02 L48.00 63.00 L45.09 55.02 L37.39 58.61 L40.98 50.91 L33.00 48.00 L40.98 45.09 L37.39 37.39 L45.09 40.98 Z'/%3E%3C/g%3E%3C/svg%3E");background-size:104px 104px;opacity:.62;pointer-events:none}
+#view-home > button.tile:first-of-type::after{display:none}
+#view-home > button.tile:first-of-type .ic{position:relative;width:48px;height:48px;border-radius:15px;
+  background:rgba(255,255,255,.13);border:1px solid rgba(232,201,119,.38);color:#eccb7c}
+#view-home > button.tile:first-of-type .tile-in{position:relative;color:#fff;font-size:19px;font-weight:700}
+#view-home > button.tile:first-of-type .tile-sub{position:relative;color:rgba(255,255,255,.78);font-size:12px}
+
+/* grid */
+.tile-grid{gap:12px}
+.tile-grid .tile{padding:14px 14px 15px;border-radius:18px;flex-direction:column;align-items:flex-start;
+  justify-content:flex-start;gap:10px;text-align:right}
+.tile-grid .tile::after{display:none}
+.tile-grid .tile .ic{width:38px;height:38px;border-radius:12px}
+.tile-grid .tile .tile-in{flex:0 0 auto;padding:0;font-size:14px;font-weight:600;line-height:1.4}
+.tile-grid .tile .tile-sub{font-size:11px;margin-top:3px;line-height:1.6}
+
+.home-note{font-size:11px;line-height:1.9;color:#8b948d;text-align:right;padding:18px 2px 6px;
+  border-top:1px solid var(--line);margin-top:8px}
+
+/* bottom nav */
+nav{background:rgba(255,255,255,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border:1px solid rgba(233,227,213,.9);border-radius:24px;padding:7px;
+  box-shadow:0 12px 30px rgba(9,58,43,.14)}
+nav button{font-size:10.5px;font-weight:600;letter-spacing:.1px;color:#79837c;
+  border-radius:18px;padding:8px 4px 6px;gap:4px}
+nav button svg{width:22px;height:22px}
+nav button.on{background:linear-gradient(150deg,#0d5a45,#12795c);color:#fff;
+  box-shadow:0 8px 18px rgba(13,90,69,.26)}
+
+
+/* ---- quran player ---- */
+.qplayer{background:linear-gradient(158deg,#0a3a2b 0%,#0d5a45 58%,#14765a 100%);
+  border-radius:22px;border:1px solid rgba(232,201,119,.18);padding:16px 16px 14px;
+  box-shadow:0 18px 34px rgba(10,58,43,.26);overflow:hidden;top:86px}
+.qplayer::before{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23e8c977' stroke-width='1' opacity='0.30'%3E%3Cpath d='M24.00 9.00 L26.91 16.98 L34.61 13.39 L31.02 21.09 L39.00 24.00 L31.02 26.91 L34.61 34.61 L26.91 31.02 L24.00 39.00 L21.09 31.02 L13.39 34.61 L16.98 26.91 L9.00 24.00 L16.98 21.09 L13.39 13.39 L21.09 16.98 Z M0.00 -15.00 L2.91 -7.02 L10.61 -10.61 L7.02 -2.91 L15.00 0.00 L7.02 2.91 L10.61 10.61 L2.91 7.02 L0.00 15.00 L-2.91 7.02 L-10.61 10.61 L-7.02 2.91 L-15.00 0.00 L-7.02 -2.91 L-10.61 -10.61 L-2.91 -7.02 Z M48.00 -15.00 L50.91 -7.02 L58.61 -10.61 L55.02 -2.91 L63.00 0.00 L55.02 2.91 L58.61 10.61 L50.91 7.02 L48.00 15.00 L45.09 7.02 L37.39 10.61 L40.98 2.91 L33.00 0.00 L40.98 -2.91 L37.39 -10.61 L45.09 -7.02 Z M0.00 33.00 L2.91 40.98 L10.61 37.39 L7.02 45.09 L15.00 48.00 L7.02 50.91 L10.61 58.61 L2.91 55.02 L0.00 63.00 L-2.91 55.02 L-10.61 58.61 L-7.02 50.91 L-15.00 48.00 L-7.02 45.09 L-10.61 37.39 L-2.91 40.98 Z M48.00 33.00 L50.91 40.98 L58.61 37.39 L55.02 45.09 L63.00 48.00 L55.02 50.91 L58.61 58.61 L50.91 55.02 L48.00 63.00 L45.09 55.02 L37.39 58.61 L40.98 50.91 L33.00 48.00 L40.98 45.09 L37.39 37.39 L45.09 40.98 Z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:92px 92px;opacity:.45;pointer-events:none}
+.qp-row{flex-wrap:wrap;gap:12px;justify-content:center;row-gap:14px}
+.qp-info{flex:1 1 100%;min-width:0;order:0}
+.qp-line1{justify-content:flex-start;gap:8px}
+.qp-surah{font-size:17px;font-weight:700;letter-spacing:-.2px;color:#fff}
+.qp-progress-label{background:rgba(242,217,138,.14);border:1px solid rgba(242,217,138,.28);
+  color:#ffe9a8;padding:3px 10px;border-radius:999px;font-size:10.5px;font-weight:500}
+.qp-status{font-size:11px;color:rgba(255,255,255,.66);margin-top:6px;line-height:1.5}
+.qp-dot{width:7px;height:7px;background:rgba(242,217,138,.55)}
+.qp-play{order:1;width:54px;height:54px;border:0;border-radius:50%;
+  background:linear-gradient(150deg,#f6e0a4,#d9b45a 58%,#b98a1d);color:#08372a;
+  box-shadow:0 10px 22px rgba(0,0,0,.30),inset 0 1px 0 rgba(255,255,255,.5)}
+.qp-play svg{width:24px;height:24px}
+.qp-btn{order:2;width:42px;height:42px;background:rgba(255,255,255,.10);
+  border:1px solid rgba(255,255,255,.18);color:#fff}
+.qp-btn svg{width:17px;height:17px}
+.qp-progress-track{position:static;height:6px;margin-top:16px;border-radius:999px;
+  background:rgba(255,255,255,.16);overflow:hidden}
+.qp-progress-track i{border-radius:999px;background:linear-gradient(90deg,#f2d98a,#e0b95f)}
+.qplayer.is-playing .qp-play{box-shadow:0 10px 26px rgba(242,217,138,.35),inset 0 1px 0 rgba(255,255,255,.5)}
+
+/* motion */
+@keyframes riseIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+#view-home > *{animation:riseIn .55s cubic-bezier(.2,.75,.2,1) both}
+#view-home > *:nth-child(2){animation-delay:.04s}
+#view-home > *:nth-child(3){animation-delay:.08s}
+#view-home > *:nth-child(4){animation-delay:.12s}
+#view-home > *:nth-child(5){animation-delay:.16s}
+#view-home > *:nth-child(6){animation-delay:.2s}
+html.capture *{animation:none!important;transition:none!important}
+
+/* ===== الطابع اللوني ===== */
+:root{--bg:#f2f5f7;--card:#fff;--text:#101820;--muted:#5b6a75;--line:#e2e8ec;
+ --green:#0a7d63;--gold:#f0a01a;--shadow:0 16px 34px rgba(10,40,60,.10);--shadow-sm:0 4px 14px rgba(10,40,60,.07)}
+header{background:linear-gradient(140deg,#04241c 0%,#0a5b48 45%,#0f9d8a 100%);border-radius:0 0 34px 34px;padding:22px 20px 26px}
+header h1{font-size:21px;font-weight:700}
+.tile,.tile-teal,.tile-navy,.tile-brown,.tile-mauve{border:0;color:#fff;padding:18px;border-radius:24px;
+ margin-bottom:14px;box-shadow:0 12px 26px rgba(10,40,60,.16)}
+.tile-teal{background:linear-gradient(135deg,#0f9d8a,#0a7d63)}
+.tile-navy{background:linear-gradient(135deg,#3b4fd8,#2432a8)}
+.tile-brown{background:linear-gradient(135deg,#f0a01a,#e07a12)}
+.tile-mauve{background:linear-gradient(135deg,#8b5cf6,#6d3fd4)}
+.tile .tile-in{color:#fff;font-weight:700}
+.tile .tile-sub{color:rgba(255,255,255,.85)}
+.tile .ic{background:rgba(255,255,255,.20);color:#fff}
+.tile::after{border-inline-start-color:rgba(255,255,255,.75);border-block-end-color:rgba(255,255,255,.75)}
+.tile-bar{background:rgba(255,255,255,.32)}.tile-bar i{background:#fff}
+#view-home>button.tile:first-of-type{background:linear-gradient(135deg,#04241c,#0f9d8a 85%);
+ box-shadow:0 16px 32px rgba(6,60,48,.34);padding:22px 18px}
+nav button.on{background:linear-gradient(135deg,#0a7d63,#0f9d8a)}
+.tile-grid{gap:13px}
+.tile-grid .tile{padding:16px}
+
+/* أقسام أضيفت بعد ما اتعمل الستايل — أي .tile جديد لازم ياخد جراديينت، وإلا بيطلع أبيض على أبيض */
+.tile-emerald{background:linear-gradient(135deg,#0d8f5f,#0a6b46)}
+.tile-gold{background:linear-gradient(135deg,#c9962b,#a4761c)}
+.tile-slate{background:linear-gradient(135deg,#3d4a57,#27313b)}
+.tile:not(.tile-teal):not(.tile-navy):not(.tile-brown):not(.tile-mauve):not(.tile-emerald):not(.tile-gold):not(.tile-slate){background:linear-gradient(135deg,#0a7d63,#064e3f)}
+
+.notif-row{display:flex;align-items:flex-start;gap:10px;margin:8px 0;font-size:14px;line-height:1.7}
+.notif-row input{width:20px;height:20px;margin-top:4px;flex:none}
+.oa-r{display:flex;align-items:center;gap:8px;margin:6px 0}
+.oa-r input{width:18px;height:18px;flex:none;margin:0}
+
+/* الآيات والأذكار: Scheherazade New (محلي، woff2) */
+.ayah,.dhikr-text,#reader-text{font-family:"Scheherazade New","IBM Plex Sans Arabic",serif;letter-spacing:0;word-spacing:0}
+.ayah{font-size:27px;line-height:2.2}
+.dhikr-text{font-size:25px;line-height:2.1}
+/* وضع الحفظ: الكلمة المخفية */
+.hw{display:inline-block;background:var(--line);color:transparent;border-radius:8px;padding:0 6px;cursor:pointer;user-select:none}
+.hw.rev{background:var(--gold-soft);color:inherit}

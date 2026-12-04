@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f6b4f">
+<title>اتجاه القبلة — حصن المسلم</title>
+<style>
+:root{--emerald:#0f6b4f;--dark:#0b5340;--gold:#e8c46a;--paper:#fdfaf1;--ink:#16241d;--muted:#6b7a72;--line:#e6dfcc}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+header{display:flex;align-items:center;gap:8px;padding:12px;background:linear-gradient(160deg,var(--emerald),var(--dark));color:#fff}
+header h1{font-size:16px;margin:0;flex:1}
+header a{color:#fff;text-decoration:none;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:7px 10px;font-size:13px}
+main{max-width:480px;margin:0 auto;padding:16px}
+.dial{position:relative;width:min(80vw,320px);aspect-ratio:1;margin:8px auto 16px}
+.ring{position:absolute;inset:0;border-radius:50%;border:3px solid var(--emerald);background:radial-gradient(circle,#fff,#f3ecd6);transition:transform .15s linear}
+.ring i{position:absolute;top:6px;left:50%;transform:translateX(-50%);font-style:normal;font-weight:700;color:#b3403a}
+.needle{position:absolute;inset:0;transition:transform .15s linear}
+.needle b{position:absolute;left:50%;top:10%;width:0;height:0;margin-left:-14px;border-left:14px solid transparent;border-right:14px solid transparent;border-bottom:70px solid var(--emerald)}
+.needle span{position:absolute;left:50%;top:2%;width:20px;height:20px;margin-left:-10px;background:#111;border:2px solid var(--gold);border-radius:3px}
+.hub{position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px;border-radius:50%;background:var(--gold);border:2px solid var(--dark)}
+.num{text-align:center;font-size:34px;font-weight:700;color:var(--emerald);font-variant-numeric:tabular-nums}
+.sub{text-align:center;color:var(--muted);font-size:13px;line-height:1.9}
+#status{text-align:center;font-weight:600;margin:6px 0;min-height:24px}
+#status.ok{color:var(--emerald)}
+.row{display:flex;gap:8px;margin:12px 0}
+button,select{flex:1;font:inherit;padding:10px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+button.p{background:var(--emerald);color:#fff;border-color:var(--emerald)}
+.note{font-size:12px;color:var(--muted);text-align:center;margin-top:18px}
+</style>
+</head>
+<body>
+<header><a href="index.html">رجوع</a><h1>اتجاه القبلة</h1></header>
+<main>
+  <div class="dial">
+    <div class="ring" id="ring"><i>ش</i></div>
+    <div class="needle" id="needle"><span></span><b></b></div>
+    <div class="hub"></div>
+  </div>
+  <div class="num" id="deg">--°</div>
+  <div class="sub" id="where">اختار مدينتك أو حدّد موقعك</div>
+  <div id="status"></div>
+  <div class="row">
+    <button class="p" id="gps">حدّد موقعي</button>
+    <button id="comp">شغّل البوصلة</button>
+  </div>
+  <div class="row"><select id="city"><option value="">أو اختار مدينة…</option></select></div>
+  <div class="note">الزاوية محسوبة بالقوس الدائري الأكبر من موقعك للكعبة (من الشمال الحقيقي).
+    البوصلة تحتاج حساس جهاز؛ ابعد عن المعادن وعايِر الجهاز بحركة ٨. الأرقام تقريبية، وتأكد بعلامة المسجد القريب.</div>
+</main>
+<script src="vendor/qibla/qibla.js"></script>
+<script>
+var CITIES=[["القاهرة",30.0444,31.2357],["الإسكندرية",31.2001,29.9187],["قليوب",30.1792,31.2058],["أسوان",24.0889,32.8998],["المدينة المنورة",24.4672,39.6111],["الرياض",24.7136,46.6753],["دبي",25.2048,55.2708],["عمّان",31.9454,35.9284],["إسطنبول",41.0082,28.9784],["لندن",51.5072,-0.1276],["نيويورك",40.7128,-74.006]];
+var $=function(i){return document.getElementById(i)};
+var qibla=null,heading=null;
+CITIES.forEach(function(c,i){var o=document.createElement('option');o.value=i;o.textContent=c[0];$('city').appendChild(o)});
+function setLoc(lat,lng,label){
+  qibla=Qibla.qiblaAngle(lat,lng);
+  var km=Qibla.distanceKm(lat,lng,Qibla.KAABA[0],Qibla.KAABA[1]);
+  $('deg').textContent=qibla.toFixed(1)+'°';
+  $('where').textContent=label+' — المسافة للكعبة ≈ '+Math.round(km).toLocaleString('ar-EG')+' كم';
+  draw();
+}
+function draw(){
+  if(qibla==null)return;
+  var h=heading==null?0:heading;
+  $('ring').style.transform='rotate('+(-h)+'deg)';
+  $('needle').style.transform='rotate('+(qibla-h)+'deg)';
+  if(heading!=null){
+    var d=Math.abs(((qibla-heading+540)%360)-180);
+    var st=$('status');
+    if(d<=3){st.textContent='✓ أنت متجه للقبلة';st.className='ok'}
+    else{st.textContent='لف '+Math.round(d)+'° تقريبًا';st.className=''}
+  }
+}
+$('city').onchange=function(){var c=CITIES[this.value];if(c)setLoc(c[1],c[2],c[0])};
+$('gps').onclick=function(){
+  if(!navigator.geolocation){$('status').textContent='المتصفح لا يدعم تحديد الموقع';return}
+  $('status').textContent='جاري تحديد الموقع…';
+  navigator.geolocation.getCurrentPosition(function(p){
+    $('status').textContent='';setLoc(p.coords.latitude,p.coords.longitude,'موقعك الحالي');
+  },function(){$('status').textContent='تعذّر تحديد الموقع. اختار مدينة من القائمة.'},{timeout:10000});
+};
+function onOri(e){
+  var h=null;
+  if(typeof e.webkitCompassHeading==='number')h=e.webkitCompassHeading;
+  else if(e.alpha!=null&&(e.absolute||e.type==='deviceorientationabsolute'))h=(360-e.alpha)%360;
+  if(h!=null){heading=h;draw()}
+}
+$('comp').onclick=function(){
+  function start(){
+    window.addEventListener('deviceorientationabsolute',onOri,true);
+    window.addEventListener('deviceorientation',onOri,true);
+    $('status').textContent='البوصلة شغالة';
+  }
+  if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function'){
+    DeviceOrientationEvent.requestPermission().then(function(r){if(r==='granted')start();else $('status').textContent='تم رفض إذن البوصلة'}).catch(function(){$('status').textContent='تعذّر تشغيل البوصلة'});
+  }else start();
+};
+</script>
+</body>
+</html>

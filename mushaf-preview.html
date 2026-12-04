@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مصحف المدينة — تجربة mushaf.js</title>
+<link rel="stylesheet" href="vendor/mushaf/mushaf.min.css">
+<style>
+  :root { --emerald: #0f6b4f; --emerald-dark: #0b5340; --gold: #e8c46a; --ink: #10231c; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #f6f3ea; color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
+  header { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 8px;
+    padding: 10px 14px; background: linear-gradient(160deg, var(--emerald), var(--emerald-dark));
+    color: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.15); }
+  header h1 { font-size: 16px; margin: 0; font-weight: 600; flex: 1; }
+  header button { background: rgba(255,255,255,.14); color: #fff; border: 1px solid rgba(255,255,255,.25);
+    border-radius: 10px; padding: 6px 10px; font-size: 13px; font-family: inherit; }
+  header button:active { background: rgba(255,255,255,.3); }
+  #page-label { font-size: 13px; color: var(--gold); min-width: 58px; text-align: center; }
+  #mushaf { padding: 10px 8px 40px; max-width: 760px; margin: 0 auto; }
+  #status { text-align: center; color: #6b7a72; font-size: 13px; padding: 20px; }
+  footer { text-align: center; font-size: 12px; color: #6b7a72; padding: 0 16px 24px; line-height: 1.7; }
+  footer a { color: var(--emerald); }
+</style>
+</head>
+<body>
+<header>
+  <span style="background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:8px;padding:3px 7px;font-size:11px">محتاج إنترنت</span>
+  <button id="next" aria-label="الصفحة التالية">›</button>
+  <span id="page-label">—</span>
+  <button id="prev" aria-label="الصفحة السابقة">‹</button>
+  <button id="kahf">الكهف</button>
+</header>
+
+<div id="status">بيحمّل المصحف…</div>
+<div id="mushaf"></div>
+<footer>
+  عرض تجريبي لمكتبة <a href="https://github.com/YouBar/mushaf-js">mushaf.js</a> (رخصة MIT) —
+  مصحف المدينة (حفص عن عاصم، طبعة مجمع الملك فهد V2).
+  بيانات الصفحات والخطوط بتتحمّل من cdn.mushafjs.com.
+</footer>
+
+<script src="vendor/mushaf/mushaf.min.js"></script>
+<script>
+  (async () => {
+    const status = document.getElementById('status');
+    const label = document.getElementById('page-label');
+    try {
+      const mushaf = new Mushaf.Mushaf({
+        container: '#mushaf',
+        onPageChange: (p) => { label.textContent = 'صفحة ' + p; },
+        onAyahClick: (a) => { status.textContent = 'آية ' + a.surah + ':' + a.ayah; },
+      });
+      await mushaf.init();
+      await mushaf.renderPage(1);
+      status.textContent = '';
+      window.__mushaf = mushaf;
+      document.getElementById('next').onclick = () => mushaf.nextPage();
+      document.getElementById('prev').onclick = () => mushaf.previousPage();
+      document.getElementById('kahf').onclick = () => mushaf.goToSurah(18);
+      window.__ready = true;
+    } catch (e) {
+      status.textContent = 'فشل التحميل: ' + (e && e.message ? e.message : e);
+      window.__error = String(e);
+    }
+  })();
+</script>
+</body>
+</html>

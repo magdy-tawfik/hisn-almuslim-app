@@ -1,0 +1,22 @@
+/* وضع الليل الهادئ: ألوان دافئة قليلة الضوء الأزرق وخط أكبر */
+html[data-night="1"]{
+  --bg:#15100a; --card:#211910; --card2:#1b150d; --text:#f2e0c0; --muted:#b9a27c;
+  --line:#3b2d1b; --green:#e0b070; --green-deep:#2a1c0d; --green-soft:#c98f45;
+  --green-bg:#2d2112; --gold:#e6b866; --gold-soft:#3a2b14; --gold-deep:#e6b866;
+  --accent:#e0b070; --btn:#8a5a22; --btn-text:#fff3dc; --danger:#d99a8a;
+  --shadow:0 12px 30px rgba(0,0,0,.5); --shadow-sm:0 4px 14px rgba(0,0,0,.4);
+  --grad:linear-gradient(135deg,#1c130a 0%,#3a2610 55%,#4d3314 100%);
+}
+html[data-night="1"] body{background:var(--bg)}
+html[data-night="1"] .tile{filter:sepia(.6) saturate(.75) brightness(.78)}
+html[data-night="1"] .dhikr-text{font-size:26px;line-height:2.2}
+html[data-night="1"] .ayah{font-size:28px;line-height:2.3}
+html[data-night="1"] .muted,html[data-night="1"] .note{font-size:15.5px}
+html[data-night="1"] .tile-in{font-size:112%}
+html[data-night="1"] header{background:var(--grad) !important}
+html[data-night="1"] nav{background:#1b150d !important;border-color:var(--line) !important}
+html[data-night="1"] nav button{color:var(--muted) !important}
+html[data-night="1"] nav button.on{background:linear-gradient(135deg,#7a4f1e,#a9712d) !important;color:#fff3dc !important}
+html[data-night="1"] .tapbtn,html[data-night="1"] .qplayer{filter:sepia(.6) saturate(.75) brightness(.8)}
+html[data-night="1"] .iconbtn{background:var(--card);color:var(--text)}
+#night-btn{font-size:20px}
