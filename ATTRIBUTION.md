@@ -79,3 +79,5 @@ https://github.com/GoogleChrome/workbox/blob/v7/LICENSE. التوليد: `npm ru
 Dexie 4.4.7 (Apache-2.0)، ملف js/dexie.min.js، يُستخدم لتخزين تقدم وضع الحفظ في IndexedDB. سجل داخلي، لا يظهر للمستخدم.
 
 - ts-fsrs (MIT): المراجعة المتباعدة في وضع الحفظ (js/ts-fsrs.umd.js). سجل داخلي فقط.
+## مواقف من السيرة
+٢٥ موقفًا في js/sira-data.js، المرجع والدرجة في الحقل ref ولا يُعرضان. استُبعدت المواقف التي عليها needs_review. الملخصات صياغة بلا تشكيل، والأقوال المنقولة في الحقل q.
