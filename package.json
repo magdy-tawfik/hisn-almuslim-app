@@ -8,12 +8,16 @@
     "add:android": "npx cap add android",
     "sync": "npx cap sync android",
     "open:android": "npx cap open android",
-    "build:apk": "cd android && ./gradlew assembleRelease"
+    "build:apk": "cd android && ./gradlew assembleRelease",
+    "build:sw": "node tools/build-sw.js"
   },
   "dependencies": {
     "@capacitor/android": "^7.0.0",
     "@capacitor/cli": "^7.0.0",
     "@capacitor/core": "^7.0.0",
     "@capacitor/local-notifications": "^7.0.0"
+  },
+  "devDependencies": {
+    "workbox-build": "^7.4.1"
   }
 }
