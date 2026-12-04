@@ -50,3 +50,4 @@ jobs:
           path: |
             smoke.png
             logcat.txt
+# 2.4

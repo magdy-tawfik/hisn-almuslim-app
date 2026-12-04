@@ -1,0 +1,12 @@
+/* مكونات مستخرجة من Qahera UI Kit (MIT): switch و input، بألوان تطبيقنا */
+.qhr-switch{display:inline-flex;align-items:center;gap:12px;cursor:pointer;user-select:none}
+.qhr-switch-input{position:absolute;opacity:0;width:0;height:0}
+.qhr-switch-track{flex:none;width:46px;height:28px;border-radius:9999px;position:relative;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);transition:background-color .18s,border-color .18s}
+.qhr-switch-thumb{position:absolute;inset-block-start:2px;inset-inline-start:2px;width:22px;height:22px;border-radius:50%;background:#f6d98c;box-shadow:0 1px 4px rgba(0,0,0,.4);transition:transform .18s}
+.qhr-switch-input:checked+.qhr-switch-track{background:#14b8a6;border-color:#5eead4}
+.qhr-switch-input:checked+.qhr-switch-track .qhr-switch-thumb{transform:translateX(-18px)}
+[dir=ltr] .qhr-switch-input:checked+.qhr-switch-track .qhr-switch-thumb{transform:translateX(18px)}
+.qhr-switch-input:focus-visible+.qhr-switch-track{box-shadow:0 0 0 3px rgba(246,217,140,.45)}
+.qhr-input{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:14px;color:inherit;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:12px;padding-block:9px;padding-inline:14px;transition:border-color .15s,box-shadow .15s}
+.qhr-input::placeholder{opacity:.6}
+.qhr-input:focus{outline:none;border-color:#f6d98c;box-shadow:0 0 0 3px rgba(246,217,140,.28)}

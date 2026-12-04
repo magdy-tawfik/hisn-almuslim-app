@@ -43,7 +43,7 @@
     el.innerHTML = '<button class="iconbtn" onclick="showView(\'home\')">‹ رجوع</button>' +
       '<div class="card"><h2>آية اليوم</h2><p class="ayah">' + a.text + ' ﴿' + ar(a.n) + '﴾</p><div class="muted">' + a.surah + '</div></div>' +
       '<div class="card"><h2>ذكر اليوم</h2><p class="dhikr-text">' + dk + '</p></div>' +
-      '<div class="card"><h2 style="font-size:17px">إشعار يومي</h2><label style="display:flex;align-items:center;gap:10px;margin:8px 0"><input type="checkbox" id="dv-on" ' + (s.on ? 'checked' : '') + ' onchange="dailyVerseSave()"> فعّل الإشعار اليومي</label>' +
+      '<div class="card"><h2 style="font-size:17px">إشعار يومي</h2><label class="qhr-switch" style="margin:8px 0"><input type="checkbox" role="switch" class="qhr-switch-input" id="dv-on" ' + (s.on ? 'checked' : '') + ' onchange="dailyVerseSave()"><span class="qhr-switch-track"><span class="qhr-switch-thumb"></span></span> <span>فعّل الإشعار اليومي</span></label>' +
       '<div style="display:flex;align-items:center;gap:8px">الوقت <span style="display:flex;direction:ltr;align-items:center;gap:6px"><select id="dv-h" onchange="dailyVerseSave()" style="padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:17px">' + sel(24, 1, +s.time.split(':')[0]) + '</select> : <select id="dv-m" onchange="dailyVerseSave()" style="padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:17px">' + sel(60, 5, +s.time.split(':')[1]) + '</select> : </span></div>' +
       '<div class="muted" style="margin-top:8px" id="dv-note">' + note + '</div></div>';
   }

@@ -10,6 +10,13 @@ import com.getcapacitor.BridgeActivity;
 public class MainActivity extends BridgeActivity {
     @Override public void onCreate(Bundle b) { super.onCreate(b); handleWidget(getIntent()); }
 
+    @Override public void onDestroy() {
+        android.webkit.WebView wv = null;
+        try { if (getBridge() != null) wv = getBridge().getWebView(); } catch (Exception ignored) { }
+        super.onDestroy();
+        if (wv != null) { try { wv.removeAllViews(); wv.destroy(); } catch (Exception ignored) { } }
+    }
+
     @Override protected void onNewIntent(Intent intent) { super.onNewIntent(intent); setIntent(intent); handleWidget(intent); }
 
     /** الضغط على الودجت: يفتح شاشة آية اليوم أو الأذكار عبر window.__widgetOpen في التطبيق. */

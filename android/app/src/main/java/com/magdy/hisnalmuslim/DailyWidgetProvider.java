@@ -30,7 +30,7 @@ public class DailyWidgetProvider extends AppWidgetProvider {
         super.onReceive(c, i);
         String a = i == null ? null : i.getAction();
         if (TICK.equals(a) || Intent.ACTION_DATE_CHANGED.equals(a) || Intent.ACTION_TIME_CHANGED.equals(a)
-                || Intent.ACTION_TIMEZONE_CHANGED.equals(a) || Intent.ACTION_BOOT_COMPLETED.equals(a)) {
+                || Intent.ACTION_TIMEZONE_CHANGED.equals(a) || Intent.ACTION_MY_PACKAGE_REPLACED.equals(a) || Intent.ACTION_BOOT_COMPLETED.equals(a)) {
             AppWidgetManager m = AppWidgetManager.getInstance(c);
             int[] ids = m.getAppWidgetIds(new ComponentName(c, DailyWidgetProvider.class));
             if (ids.length > 0) { for (int id : ids) m.updateAppWidget(id, build(c)); scheduleNext(c); }
@@ -49,14 +49,16 @@ public class DailyWidgetProvider extends AppWidgetProvider {
         return PendingIntent.getBroadcast(c, 9, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 
-    /** تحديث بعد منتصف الليل بخمس دقائق (تنبيه غير دقيق، ما يحتاج إذن). */
+    /** منبّه واحد للمرة الجاية فقط (بعد منتصف الليل بخمس دقائق)، ويجدول اللي بعده عند وصوله. */
     static void scheduleNext(Context c) {
         AlarmManager am = (AlarmManager) c.getSystemService(Context.ALARM_SERVICE);
         if (am == null) return;
         Calendar t = Calendar.getInstance();
         t.add(Calendar.DAY_OF_YEAR, 1);
         t.set(Calendar.HOUR_OF_DAY, 0); t.set(Calendar.MINUTE, 5); t.set(Calendar.SECOND, 0); t.set(Calendar.MILLISECOND, 0);
-        am.set(AlarmManager.RTC, t.getTimeInMillis(), tickIntent(c));
+        PendingIntent pi = tickIntent(c);
+        try { am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, t.getTimeInMillis(), pi); }
+        catch (SecurityException e) { am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, t.getTimeInMillis(), pi); }
     }
 
     /** نفس dayNo في daily-verse.js: أيام منذ 1970 لتاريخ اليوم المحلي. */
