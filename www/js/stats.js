@@ -14,6 +14,9 @@
   function box(n, l){ return '<div style="flex:1;min-width:42%;text-align:center;padding:12px 6px"><div style="font-size:30px;font-weight:800;color:var(--gold-deep)"><span class="cu" data-n="' + n + '">' + ar(n) + '</span></div><div class="muted">' + l + '</div></div>'; }
   function lsJSON(k){ try { return JSON.parse(localStorage.getItem(k)) || null; } catch(e){ return null; } }
   function cu(){ try { if (!window.countUp) return; el.querySelectorAll('.cu').forEach(function(n){ var v = +n.getAttribute('data-n') || 0; if (!v) return; var c = new countUp.CountUp(n, v, { duration: 1.1, formattingFn: ar }); c.start(); }); } catch(e){} }
+  var WN=[['morning','الصباح','#ff8a00'],['quran','القرآن','#ffc83d'],['evening','المساء','#9bd68a'],['sleep','النوم','#4fc3b5']];
+  function segs(wd){ var a=[],i; for(i=0;i<4;i++){ a.push((wd[WN[i][0]]?WN[i][2]:'#f3e7d3')+' '+(i*25)+'% '+((i+1)*25-1.2)+'%'); a.push('transparent '+((i+1)*25-1.2)+'% '+((i+1)*25)+'%'); } return 'conic-gradient('+a.join(',')+')'; }
+  function legend(wd){ return WN.map(function(w){ return '<span><i style="background:'+(wd[w[0]]?w[2]:'#f3e7d3')+'"></i>'+w[1]+'</span>'; }).join(''); }
   function FR(){ return window.frappe || window['frappe-charts'] || null; }
   function chart(vals){ try { var h = document.getElementById('st-chart'); if (!h || !FR()) return; var v = vals.slice().reverse();
     new (FR().Chart)(h, { type: 'line', height: 170, colors: [document.documentElement.getAttribute("data-look")==="kindah" ? "#f08a1c" : "#f6d98c"], lineOptions: { regionFill: 1, hideDots: 0, dotSize: 4 }, data: { labels: v.map(function(x){ return x[0]; }), datasets: [{ name: 'أذكار', values: v.map(function(x){ return x[1]; }) }] },
@@ -28,7 +31,7 @@
     var tapsAll = sum(function(d){ return d.t; }), surahs = {}; Object.keys(st.days).forEach(function(k){ st.days[k].s.forEach(function(n){ surahs[n] = 1; }); });
     var wd = wr && wr.days && wr.days[key()] || {}, wdone = ['morning','quran','evening','sleep'].filter(function(k){ return wd[k]; }).length, pc = Math.round(wdone / 4 * 100);
     el.innerHTML = '<button class="iconbtn" onclick="showView(\'home\')">‹ رجوع</button>' +
-      '<div class="card"><h2>تقدّمك اليوم</h2><div class="donut" style="--p:' + pc + '"><b>' + ar(pc) + '٪</b></div><div class="donut-cap">أكملت ' + ar(wdone) + ' من ٤ في وردك اليومي</div></div>' +
+      '<div class="card"><h2>تقدّمك اليوم</h2><div class="donut-wrap"><div class="donut" style="--p:' + pc + ';--seg:' + segs(wd) + '"><b>' + ar(pc) + '٪</b></div><div class="donut-leg">' + legend(wd) + '</div></div><div class="donut-cap">أكملت ' + ar(wdone) + ' من ٤ في وردك اليومي</div></div>' +
       '<div class="card"><h2>إحصائياتي</h2><div class="muted">تُحسب على جهازك فقط</div><div style="display:flex;flex-wrap:wrap;margin-top:6px">' +
       box(day().t, 'ذكر اليوم') + box(sum(function(d){ return d.t; }), 'إجمالي الأذكار') + box(useStreak(), 'أيام متتالية بالتطبيق') + box(Object.keys(surahs).length, 'سورة فتحتها من ١١٤') + extra + '</div></div>' +
       '<div class="card"><h2 style="font-size:17px">أذكار آخر ٧ أيام</h2><div id="st-chart" style="direction:ltr;margin-top:6px">' + (FR() ? '' : '<div style="display:flex;gap:4px;margin-top:8px">' + bars + '</div>') + '</div></div>';

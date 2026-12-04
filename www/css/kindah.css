@@ -106,3 +106,38 @@ html[data-look="kindah"] #hd-drawer>:first-child,html[data-look="kindah"] #hd-dr
 html[data-look="kindah"] nav.nav5{border-radius:24px}
 html[data-look="kindah"] nav.nav5 button.on::after{content:"";position:absolute;bottom:2px;width:4px;height:4px;border-radius:50%;background:#ff8a00}
 html[data-look="kindah"] .donut{background:conic-gradient(#ff8a00 calc(var(--p)*1%),#f3e7d3 0)}
+.kh-img{width:72px;height:72px;border-radius:14px;overflow:hidden;flex:none}.kh-img svg{display:block}
+html[data-look="kindah"] header .brand-mark,html[data-look="kindah"] header>span{display:none!important}
+html[data-look="kindah"] header{min-height:110px;padding-bottom:44px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 80' fill='%23fff' fill-opacity='.28'%3E%3Cpath d='M60 18c14 9 20 18 20 28H40c0-10 6-19 20-28zM30 76V46h80v30zM18 76V30h8v46zM94 76V30h8v46z' transform='translate(-6 4)'/%3E%3Cpath d='M20 12a8 8 0 1 0 8 8 6 6 0 1 1-8-8z'/%3E%3C/svg%3E"),linear-gradient(135deg,#ffb020,#ff8a00)!important;background-repeat:no-repeat;background-position:left 14px bottom 6px,0 0;background-size:120px,auto}
+html[data-look="kindah"] header h1{font-size:22px}
+html[data-look="kindah"] header .sub{opacity:.9}
+.donut-wrap{display:flex;align-items:center;justify-content:center;gap:18px}
+html[data-look="kindah"] .donut{background:var(--seg,conic-gradient(#ff8a00 calc(var(--p)*1%),#f3e7d3 0))!important;-webkit-mask:none;margin:8px 0}
+html[data-look="kindah"] .donut::before{inset:16px}
+.donut-leg{display:flex;flex-direction:column;gap:8px;font-size:13px}
+.donut-leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:6px}
+.donut-wrap .donut{margin:8px 0}
+html[data-look="kindah"] .frappe-chart .line-graph-path{stroke-width:2.5px!important}
+html[data-look="kindah"] .frappe-chart .region-fill{fill:#ff8a00!important;fill-opacity:.2!important}
+html[data-look="kindah"] .frappe-chart .data-point-circle,html[data-look="kindah"] .frappe-chart circle{fill:#ff8a00!important}
+html[data-look="kindah"] #prayer-countdown{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='24' cy='24' r='20'/%3E%3Cpath d='m31 17-4 10-10 4 4-10z' fill='%23fff' fill-opacity='.4'/%3E%3C/svg%3E"),linear-gradient(135deg,#ffb020,#ff8a00);background-repeat:no-repeat;background-position:left 18px center,0 0;background-size:52px,auto}
+/* باقي الشاشات: القرآن والتفسير والكروت */
+html[data-look="kindah"] #view-quran,html[data-look="kindah"] #view-reader,html[data-look="kindah"] .view{color:#2b2b2b}
+html[data-look="kindah"] .ayah,html[data-look="kindah"] .dhikr .ar,html[data-look="kindah"] .ar,html[data-look="kindah"] .reader-ayah{color:#2b2b2b}
+html[data-look="kindah"] .tafsir,html[data-look="kindah"] .tafsir-box{background:#fff7e8;color:#2b2b2b;border-radius:16px}
+html[data-look="kindah"] #tf-sheet,html[data-look="kindah"] .sheet,html[data-look="kindah"] .panel,html[data-look="kindah"] [id$="-sheet"]{background:#fff!important;color:#2b2b2b;border-radius:24px 24px 0 0}
+html[data-look="kindah"] .graph-svg-tip{background:#fff!important;color:#2b2b2b!important;border:1px solid #f3e3c8}
+html[data-look="kindah"] .graph-svg-tip ul.data-point-list li,html[data-look="kindah"] .graph-svg-tip strong{color:#2b2b2b!important}
+html[data-look="kindah"] #view-stats .card div[style*="font-size:30px"]{color:#ff8a00!important}
+html[data-look="kindah"] [style*="gold-deep"]{color:#ff8a00}
+html[data-look="kindah"] #toast-wrap>*{background:#2b2b2b;color:#fff}
+html[data-look="kindah"] #prayer-countdown{padding-left:80px;padding-right:14px;font-size:19px}
+html[data-look="kindah"] header{background-size:84px,auto}
+html[data-look="kindah"] #hd-drawer .hd-head{background:#fff!important;border-bottom:1px solid #f3e3c8}
+html[data-look="kindah"] input::placeholder{color:#a89884!important}
+html[data-look="kindah"]{--grad:linear-gradient(135deg,#ffb020,#ff8a00);--green:#ff8a00}
+html[data-look="kindah"] .playbtn,html[data-look="kindah"] .tapbtn{background:linear-gradient(135deg,#ffb020,#ff8a00)!important;color:#fff!important;box-shadow:0 10px 24px rgba(255,138,0,.35)}
+html[data-look="kindah"] .qplayer,html[data-look="kindah"] .qplayer.card{background:linear-gradient(135deg,#ffb020,#ff8a00)!important;border:0;color:#fff}
+html[data-look="kindah"] .tile-bar i,html[data-look="kindah"] .progress i{background:linear-gradient(90deg,#ffb020,#ff8a00)}
+html[data-look="kindah"] .tile-bar,html[data-look="kindah"] .progress{background:#f3e7d3}
+html[data-look="kindah"] .ayah .ay.playing{background:#fff0d6;border:1.5px solid #ffb020}
