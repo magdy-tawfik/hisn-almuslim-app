@@ -67,3 +67,5 @@ https://github.com/GoogleChrome/workbox/blob/v7/LICENSE. التوليد: `npm ru
 (`offline-audio-ghamadi-v1`) ويمكنه مسحها. الإعداد كله في `www/js/offline-audio-config.js`:
 `enabled:false` يقفل الميزة، وحذف الملفات الثلاثة (config وoffline-audio.js وaudio-sw.js)
 وسطور تحميلها في index.html وtools/build-sw.js يشيلها نهائيًا.
+
+- Scheherazade New وCairo (OFL، من google/fonts، subset بـpyftsubset): www/fonts. سجل داخلي فقط. جُرّب Amiri وAmiri Quran ولم يناسبا نص المصحف (علامات مزاحة).

@@ -176,3 +176,9 @@ nav button.on{background:linear-gradient(135deg,#0a7d63,#0f9d8a)}
 .notif-row input{width:20px;height:20px;margin-top:4px;flex:none}
 .oa-r{display:flex;align-items:center;gap:8px;margin:6px 0}
 .oa-r input{width:18px;height:18px;flex:none;margin:0}
+
+/* الآيات: Scheherazade New (تعرض علامات المصحف سليمة). الأذكار: أميري */
+.ayah,#reader-text{font-family:"Scheherazade New","IBM Plex Sans Arabic",serif;letter-spacing:0;word-spacing:0}
+.dhikr-text{font-family:"Amiri","IBM Plex Sans Arabic",serif;letter-spacing:0;word-spacing:0}
+.ayah{font-size:27px;line-height:2.2}
+.dhikr-text{font-size:24px;line-height:2.15}
