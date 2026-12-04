@@ -110,7 +110,7 @@ label{font-size:14px;color:var(--muted);display:block;margin:12px 0 5px;font-wei
 .listrow .grow{flex:1;min-width:0}
 .listrow .meta{font-size:12.5px;color:var(--muted);margin-top:2px}
 .listrow .chev{color:var(--gold);font-size:19px;font-weight:800}
-.ayah{font-size:23px;line-height:2.2;font-weight:500}
+.ayah{font-size:var(--quran-fs,23px);line-height:2.2;font-weight:500}
 .ayah .an{color:var(--gold);font-size:15px;font-weight:800;white-space:nowrap}
 .today{background:var(--grad)!important;border-color:transparent!important;color:#fff}
 .today .h{color:#fff}
@@ -319,6 +319,12 @@ body[data-view="home"] .brand-mark{background:#eef7f4!important;border-color:#d5
 [data-theme="dark"] body[data-view="home"] header .iconbtn{background:#12211a!important;border-color:#1d3a2b!important;color:#eef4ea!important}
 [data-theme="dark"] body[data-view="home"] .brand-mark{background:#123024!important;border-color:#26493a!important;color:#e8c46a!important}
 </style>
+<style id="quran-fs-css">
+.fs-bar{display:flex;align-items:center;justify-content:center;gap:12px;margin:10px 0}
+.fs-btn{width:46px;height:46px;border-radius:14px;border:1.5px solid currentColor;background:transparent;color:inherit;font-size:22px;font-weight:700;line-height:1;display:flex;align-items:center;justify-content:center;padding:0}
+.fs-btn:disabled{opacity:.35}
+.fs-lbl{font-size:13px;opacity:.75;min-width:70px;text-align:center}
+</style>
 </head>
 <body>
 <div id="root" style="display: contents;">
@@ -428,7 +434,7 @@ label{font-size:14px;color:var(--muted);display:block;margin:12px 0 5px;font-wei
 .listrow .grow{flex:1;min-width:0}
 .listrow .meta{font-size:12.5px;color:var(--muted);margin-top:2px}
 .listrow .chev{color:var(--gold);font-size:19px;font-weight:800}
-.ayah{font-size:23px;line-height:2.2;font-weight:500}
+.ayah{font-size:var(--quran-fs,23px);line-height:2.2;font-weight:500}
 .ayah .an{color:var(--gold);font-size:15px;font-weight:800;white-space:nowrap}
 .today{background:var(--grad)!important;border-color:transparent!important;color:#fff}
 .today .h{color:#fff}
@@ -652,6 +658,11 @@ nav button svg{width:24px;height:24px}
         </div>
       </div>
       <div class="qp-progress-track"><i id="qp-progress-fill" style="width:0%"></i></div>
+    </div>
+    <div class="fs-bar" id="fs-bar">
+      <button class="fs-btn" id="fs-minus" onclick="quranFontStep(-1)" aria-label="تصغير نص القرآن">−</button>
+      <span class="fs-lbl" id="fs-lbl">حجم النص</span>
+      <button class="fs-btn" id="fs-plus" onclick="quranFontStep(1)" aria-label="تكبير نص القرآن">+</button>
     </div>
     <div class="card"><p class="ayah" id="reader-text"></p></div>
     <div class="rowbtns"><button onclick="quranNav(-1)">‹ السورة السابقة</button><button onclick="quranNav(1)">السورة التالية ›</button></div>
@@ -1581,6 +1592,24 @@ document.addEventListener('click', function(e){
     }
   };
   window.addEventListener('load', function(){ setTimeout(window.renderHomeProgress, 120); });
+})();
+</script>
+<script>
+(function(){
+  var MIN=17, MAX=36, KEY='quran_font_px', DEF=23;
+  function getPx(){ var v=0; try{ v=parseInt(localStorage.getItem(KEY)||'0',10)||0; }catch(e){} return v? Math.max(MIN,Math.min(MAX,v)) : DEF; }
+  function apply(px){
+    px=Math.max(MIN,Math.min(MAX,px));
+    document.documentElement.style.setProperty('--quran-fs', px+'px');
+    try{ localStorage.setItem(KEY,String(px)); }catch(e){}
+    var m=document.getElementById('fs-minus'), p=document.getElementById('fs-plus'), l=document.getElementById('fs-lbl');
+    if(m) m.disabled = (px<=MIN);
+    if(p) p.disabled = (px>=MAX);
+    if(l) l.textContent = 'حجم النص ' + px;
+  }
+  window.quranFontStep=function(d){ apply(getPx()+d); };
+  window.quranFontInit=function(){ apply(getPx()); };
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',window.quranFontInit); else window.quranFontInit();
 })();
 </script>
 </body>
