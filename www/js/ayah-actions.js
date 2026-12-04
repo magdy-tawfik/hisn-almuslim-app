@@ -13,6 +13,7 @@
     return lines;
   }
   function draw(text, surahName, ayahNo){
+    window.__ayahDrawSrc = text;
     var c = document.createElement('canvas'); c.width = W; c.height = H;
     var ctx = c.getContext('2d');
     var g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#fff8ec'); g.addColorStop(1, '#ffeed3');
@@ -21,9 +22,10 @@
     ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 6; ctx.strokeRect(46, 46, W - 92, H - 92);
     ctx.strokeStyle = 'rgba(245,158,11,.35)'; ctx.lineWidth = 2; ctx.strokeRect(66, 66, W - 132, H - 132);
     ctx.textAlign = 'center'; ctx.direction = 'rtl';
-    /* اسم السورة أعلى */
-    ctx.fillStyle = '#b45309'; ctx.font = '700 40px Cairo, sans-serif';
-    ctx.fillText('سُورَةُ ' + surahName, W / 2, 170);
+    /* اسم السورة أعلى: Cairo من غير تشكيل (الكانفس بيكسر علامات التشكيل في Cairo) */
+    var bare = String(surahName).replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, '').replace(/\s+/g, ' ').trim();
+    ctx.fillStyle = '#b45309'; ctx.font = '700 42px Cairo, sans-serif';
+    ctx.fillText('سورة ' + bare, W / 2, 170);
     /* الآية: نكبر الخط لأقصى درجة تسمح بيها المساحة */
     var maxW = W - 240, top = 250, bottom = H - 320, size = 132, lines, lh;
     do {
