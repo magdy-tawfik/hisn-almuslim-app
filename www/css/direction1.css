@@ -66,3 +66,14 @@ html[data-look="kindah"] .d1-ring{border-radius:50%}
 html[data-look="kindah"] .d1-beads #tb-n{color:#4a2c0a!important}
 html[data-look="kindah"] .d1-beads .num b{font-size:64px!important}
 html[data-look="kindah"] #view-home>#d1-home{display:block!important}
+/* محتوى: فقه وعمرة وكلمات */
+.c2-head{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.c2-head b{font-size:17px;color:#4a2c0a}
+.c2-n{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#f7a81c,#e8730a);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
+.c2-sum{margin:4px 0 10px;color:#6b4a22;line-height:1.9}
+.c2-hadith{margin:8px 0;padding:10px 14px;background:#fff7e8;border-radius:14px;border-inline-start:4px solid #f59e0b;font-family:'Scheherazade New',serif;font-size:20px;line-height:2.1;color:#3a2108}
+.c2-tk{font-family:Cairo,sans-serif;font-size:12px;color:#9a7b57;margin-top:6px}
+.c2-note{margin-top:6px}
+.c2-word{display:inline-block;background:#fff0d9;color:#e8730a;font-weight:800;font-size:20px;border-radius:999px;padding:4px 18px;margin-bottom:8px}
+.c2-ayah{font-family:'Scheherazade New',serif;font-size:24px;line-height:2.1;text-align:center;margin:6px 0;color:#3a2108}
+.c2-mean{background:#fff7e8;border-radius:14px;padding:10px 14px;color:#4a2c0a;font-weight:600}
