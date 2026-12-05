@@ -2,4 +2,9 @@
 <resources>
     <color name="widget_text">#FFFFFFFF</color>
     <color name="widget_gold">#FFF6D98C</color>
+    <color name="widget_hijri_bg">#FFFDF7</color>
+    <color name="widget_hijri_line">#F2E2C6</color>
+    <color name="widget_hijri_text">#FF4A2C0A</color>
+    <color name="widget_hijri_muted">#FF9A7B57</color>
+    <color name="widget_hijri_year">#FFA8896A</color>
 </resources>
