@@ -111,3 +111,8 @@ Dexie 4.4.7 (Apache-2.0)، ملف js/dexie.min.js، يُستخدم لتخزين 
 - توقيتات كل كلمة داخل الآية من مشروع **quran-align** — الكود MIT، وملفات التوقيتات بترخيص CC BY 4.0.
   https://github.com/cpfair/quran-align
 - الملف المستخدم `www/data/align/alafasy.json` (مشتق من `Alafasy_128kbps.json` بإذن الترخيص نفسه)، والصوت لكل آية من EveryAyah.
+
+
+## صور القراء
+
+- `www/img/reciters/minshawy.jpg` — صورة الشيخ محمد صديق المنشاوي، من ويكيميديا كومنز: File:Elminshwey.jpg (الملكية العامة، PD-Egypt).

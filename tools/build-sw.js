@@ -11,7 +11,7 @@ generateSW({
   clientsClaim: true,
   cleanupOutdatedCaches: true,
   ignoreURLParametersMatching: [/^utm_/, /^fbclid$/],
-  runtimeCaching: [{ urlPattern: /\/data\/tafsir\/(saadi|ibnkathir)\//, handler: 'CacheFirst', options: { cacheName: 'tafsir-extra', cacheableResponse: { statuses: [200] } } }, { urlPattern: /\/data\/tajweed\//, handler: 'CacheFirst', options: { cacheName: 'tajweed-extra', cacheableResponse: { statuses: [200] } } }],
+  runtimeCaching: [{ urlPattern: /cdn\.islamic\.network\/quran\/audio\/128\/ar\.minshawi\//, handler: 'CacheFirst', options: { cacheName: 'audio-minshawi-v1', cacheableResponse: { statuses: [200] }, expiration: { maxEntries: 6236 } } }, { urlPattern: /\/data\/tafsir\/(saadi|ibnkathir)\//, handler: 'CacheFirst', options: { cacheName: 'tafsir-extra', cacheableResponse: { statuses: [200] } } }, { urlPattern: /\/data\/tajweed\//, handler: 'CacheFirst', options: { cacheName: 'tajweed-extra', cacheableResponse: { statuses: [200] } } }],
   // صوت الأوفلاين: يُخدم من مخزن منفصل فقط لو نزّله المستخدم (لا precache للصوت)
   importScripts: ['js/offline-audio-config.js', 'js/audio-sw.js'],
 }).then(({ count, size, warnings }) => {
