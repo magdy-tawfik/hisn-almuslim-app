@@ -2,7 +2,7 @@
 (function(){
   var el;
   function ar(n){ return String(n).replace(/\d/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; }); }
-  function where(it){ return 'سورة ' + DATA.quran[it.n - 1][1] + ' — ' + (it.a.length > 1 ? 'الآيات ' + ar(it.a[0]) + '–' + ar(it.a[it.a.length - 1]) : 'الآية ' + ar(it.a[0])); }
+  function where(it){ return 'سورة ' + (window.surahName ? window.surahName(it.n) : DATA.quran[it.n - 1][1]) + ' — ' + (it.a.length > 1 ? 'الآيات ' + ar(it.a[0]) + '–' + ar(it.a[it.a.length - 1]) : 'الآية ' + ar(it.a[0])); }
   window.qduaOpen = function(i){
     if (i === undefined || i === null){
       el.innerHTML = '<button class="iconbtn" onclick="showView(\'home\')">‹ رجوع</button>' +

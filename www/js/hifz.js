@@ -4,7 +4,7 @@
   var F = window.FSRS, sched = F ? F.fsrs(F.generatorParameters({ enable_fuzz: true })) : null;
   var LEVELS = [0, 25, 50, 75, 100], el, cur = null;
   function ar(n){ return String(n).replace(/\d/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; }); }
-  function sname(n){ return DATA.quran[n - 1][1]; }
+  function sname(n){ return (window.surahName ? window.surahName(n) : DATA.quran[n - 1][1]); }
   function setup(saved){
     var done = {}; saved.forEach(function(r){ done[r.surah] = r; });
     var opts = DATA.quran.map(function(q){ return '<option value="' + q[0] + '">' + q[0] + '. ' + q[1] + '</option>'; }).join('');

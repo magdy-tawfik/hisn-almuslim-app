@@ -24,7 +24,7 @@
   }
   function show(){
     var b = document.getElementById('tf-body'); tabs();
-    document.getElementById('tf-title').textContent = 'سورة ' + DATA.quran[cur.s - 1][1] + ' — آية ' + arNum(cur.i + 1);
+    document.getElementById('tf-title').textContent = 'سورة ' + (window.surahName ? window.surahName(cur.s) : DATA.quran[cur.s - 1][1]) + ' — آية ' + arNum(cur.i + 1);
     if (!installed(cur.tab)){
       b.innerHTML = '<div style="text-align:center;padding:24px"><button id="tf-dl" style="background:#0e7a63;color:#fff;border:0;border-radius:14px;padding:12px 22px;font:inherit">نزّل التفسير</button><div id="tf-st" style="margin-top:10px;color:#789;font-size:14px"></div></div>';
       document.getElementById('tf-dl').onclick = download; return;
