@@ -99,3 +99,15 @@ Dexie 4.4.7 (Apache-2.0)، ملف js/dexie.min.js، يُستخدم لتخزين 
   https://github.com/TheAbubakrAbu/Quran-Tajweed-Engine
 - ألوان الأحكام هي ألوان الكتالوج القياسي في المصحف المجوَّد كما وردت في `tajweed-rules.json` من نفس المصدر.
 - المواضع محسوبة على نص القرآن الموجود في التطبيق نفسه (وليس منقولًا جاهزًا)، فالفهارس مضبوطة على نصنا.
+
+## الحديث
+
+- بيانات الحديث (الأربعون النووية، الأربعون القدسية، والكتب الستة عند التحميل) من مشروع **hadith-api** — The Unlicense (ملك عام).
+  https://github.com/fawazahmed0/hadith-api
+- النووية والقدسية مضمّنتان في `www/js/hadith-data.js`، والكتب الستة تُحمَّل من jsDelivr (`cdn.jsdelivr.net/gh/fawazahmed0/hadith-api`) وتُخزَّن في IndexedDB على الجهاز. سجل داخلي فقط.
+
+## توقيتات الكلمات في التلاوة
+
+- توقيتات كل كلمة داخل الآية من مشروع **quran-align** — الكود MIT، وملفات التوقيتات بترخيص CC BY 4.0.
+  https://github.com/cpfair/quran-align
+- الملف المستخدم `www/data/align/alafasy.json` (مشتق من `Alafasy_128kbps.json` بإذن الترخيص نفسه)، والصوت لكل آية من EveryAyah.
