@@ -227,3 +227,49 @@ body.pf-open{overflow:hidden}
 .pf-bar>i{position:absolute;top:0;right:0;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#f7a81c,#e8730a);transition:width .15s linear}
 .pf-bar .pf-range{position:absolute;left:0;right:0;top:-7px;height:20px;width:100%;background:transparent!important;margin:0}
 .pf-vol .pf-bar{height:5px}
+
+/* ===== ٢.٨: فهرس السور ===== */
+.q-hero{background:linear-gradient(180deg,#fff7e8,#fdead0);border-radius:0 0 30px 30px;padding:14px 18px 16px;margin:-8px -16px 14px;box-shadow:0 10px 24px rgba(245,158,11,.14)}
+.q-hero-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.q-hero-txt{flex:1;min-width:0}
+.q-rec{font-size:13px;color:#b07a3a;font-weight:700}
+.q-title{font-size:22px;font-weight:800;color:#4a2c0a;margin:2px 0 4px;line-height:1.4}
+.q-meta{display:flex;align-items:center;gap:8px;color:#a8896a;font-size:12.5px;font-weight:600}
+.q-sep{width:3px;height:3px;border-radius:50%;background:#d9c3a3;display:inline-block}
+.q-photo{width:74px;height:74px;border-radius:50%;overflow:hidden;flex:none;background:#ffe9c7;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 6px 16px rgba(245,158,11,.22)}
+.q-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.q-letter{font-size:30px;font-weight:800;color:#e8730a;line-height:1}
+.q-actions{display:flex;gap:10px;margin-top:14px}
+.q-btn{flex:1;border:0;border-radius:999px;padding:13px 10px;font:inherit;font-size:14.5px;font-weight:800}
+.q-btn.solid{background:linear-gradient(135deg,#f7a81c,#e8730a);color:#fff;box-shadow:0 8px 18px rgba(232,115,10,.3)}
+.q-btn.ghost{background:rgba(255,255,255,.9);color:#7a4a12;box-shadow:0 4px 14px rgba(245,158,11,.14)}
+#view-quran #quran-search{margin-top:2px}
+.qs-row{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;padding:14px 2px;font:inherit;color:#4a2c0a;border-bottom:1px solid #f2e2c6;position:relative}
+.qs-num{font-size:13px;color:#b07a3a;font-weight:700;width:26px;flex:none;text-align:center}
+.qs-name{flex:1;text-align:start;font-size:16.5px;font-weight:700}
+.qs-row.on .qs-name{color:#e8730a}
+.qs-time{display:none;font-size:12px;color:#a8896a;font-variant-numeric:tabular-nums}
+.qs-wave{display:none;width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#f7a81c,#e8730a);align-items:center;justify-content:center;gap:2px;flex:none}
+.qs-wave i{display:block;width:2.5px;border-radius:2px;background:#fff;height:8px}
+.qs-row.on .qs-wave i{animation:qsWave 1s ease-in-out infinite}
+.qs-wave i:nth-child(2){height:13px;animation-delay:.1s}
+.qs-wave i:nth-child(3){height:13px;animation-delay:.2s}
+.qs-wave i:nth-child(4){height:8px;animation-delay:.3s}
+.qs-row.on .qs-time{display:block}
+.qs-row.on .qs-wave{display:flex}
+.qs-tools{display:flex;gap:12px;color:#c39a63;flex:none}
+.qs-ic{display:flex;align-items:center;justify-content:center;width:24px;height:24px}
+.qs-fav.on{color:#e8730a}
+.qs-dl.on{color:#16a34a}
+.qs-row.dl::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:var(--dl,0%);background:#e8730a;transition:width .2s}
+@keyframes qsWave{0%,100%{transform:scaleY(.55)}50%{transform:scaleY(1)}}
+.q-sheet{position:fixed;inset:0;z-index:130;background:rgba(74,44,10,.35);display:flex;align-items:flex-end}
+.q-sheet-in{background:#fffaf0;width:100%;border-radius:26px 26px 0 0;padding:18px 18px calc(env(safe-area-inset-bottom,0px) + 18px)}
+.q-sheet-h{font-weight:800;font-size:16px;color:#4a2c0a;margin-bottom:12px;text-align:center}
+.q-sheet-opts{display:flex;flex-wrap:wrap;gap:8px}
+.q-sheet-opts button{flex:1 1 30%;border:0;border-radius:999px;background:#f4e7d2;color:#7a4a12;font:inherit;font-weight:700;padding:12px}
+.q-sheet-off{width:100%;margin-top:12px;border:0;border-radius:999px;background:#fff;color:#a8896a;font:inherit;font-weight:700;padding:12px}
+.q-title{font-size:19.5px}
+.q-photo{width:68px;height:68px}
+.qs-name{line-height:1.75}
+.qs-row{padding:13px 2px}
