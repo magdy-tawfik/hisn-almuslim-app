@@ -7,7 +7,11 @@
   function load(){ var s = { on: false, time: '07:00' }; try { var o = JSON.parse(localStorage.getItem(KEY)); if (o) for (var k in o) s[k] = o[k]; } catch(e){} return s; }
   function save(s){ try { localStorage.setItem(KEY, JSON.stringify(s)); } catch(e){} }
   function dayNo(d){ d = d || new Date(); return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000); }
-  function ayahFor(d){ var p = AYAT[dayNo(d) % AYAT.length], q = DATA.quran[p[0] - 1]; return { text: q[3][p[1] - 1], surah: q[1], n: p[1] }; }
+  var POOL = null;  /* نفس قائمة الودجت: data/daily-verses.json (تولّدها tools/gen_daily_verses.py) */
+  try { fetch('data/daily-verses.json').then(function(r){ return r.json(); }).then(function(j){ if (j && j.verses && j.verses.length) POOL = j.verses; }).catch(function(){}); } catch(e){}
+  function ayahFor(d){ var n = dayNo(d);
+    if (POOL && POOL.length){ var v = POOL[n % POOL.length]; return { text: v.t, surah: v.s, n: v.n }; }
+    var p = AYAT[n % AYAT.length], q = DATA.quran[p[0] - 1]; return { text: q[3][p[1] - 1], surah: q[1], n: p[1] }; }
   function dhikrFor(d){ var pool = DATA.morning.filter(function(x){ return x.t.length < 260; }); var it = pool[dayNo(d) % pool.length]; return String(it.t).replace(/<[^>]*>/g, ''); }
   function todayItem(d){ var even = dayNo(d) % 2 === 0; return even ? { title: 'آية اليوم', body: ayahFor(d).text } : { title: 'ذكر اليوم', body: dhikrFor(d) }; }
   function plugin(){ return (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.LocalNotifications) || null; }

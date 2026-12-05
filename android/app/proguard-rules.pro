@@ -27,3 +27,11 @@
 -keepattributes *Annotation*,Signature,InnerClasses,EnclosingMethod
 -keepclassmembers class * { @android.webkit.JavascriptInterface <methods>; }
 -dontwarn com.getcapacitor.**
+
+# جسر الودجت: بينده من جافاسكريبت بالاسم، فالـR8 مايشيلهوش
+-keepclassmembers class com.magdy.hisnalmuslim.MainActivity$WidgetBridge {
+    public *;
+}
+-keepclassmembers class * {
+    @android.webkit.JavascriptInterface <methods>;
+}

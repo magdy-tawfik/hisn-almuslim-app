@@ -317,3 +317,15 @@ Dexie 4.4.7 (Apache-2.0)، ملف js/dexie.min.js، يُستخدم لتخزين 
 - `android/app/src/main/res/raw/adhan.ogg` — تسجيل أذان من ويكيميديا كومنز: File:Beautiful adhan.ogg، رافعه Adam-synagda، بترخيص **CC0 1.0** (ملك عام، بدون شرط نسب). الملف مقصوص عند ٣٨ ثانية ومحوَّل إلى مونو لتقليل الحجم.
   https://commons.wikimedia.org/wiki/File:Beautiful_adhan.ogg
 - `android/app/src/main/res/raw/tone.ogg` — نغمة قصيرة من صنعنا (نوتتان)، بلا حقوق طرف ثالث.
+
+## ودجت آية اليوم — مصادر المنطق
+
+- **نمط تثبيت الودجت من جوه التطبيق** (`requestPinAppWidget` مع فحص الدعم وبديل لو اللانشر مش بيدعمه):
+  مبني على نمط مستخدم في **PoswalNoor** (https://github.com/officialtofeekposwal/PoswalNoor، MIT).
+  الكود في `WidgetPinHelper.java` مكتوب هنا من الأول، مش منسوخ.
+- **فكرة الجدولة**: منبّه يومي واحد غير دقيق (`AlarmManager.setWindow` حول منتصف الليل) مع
+  `updatePeriodMillis` كشبكة أمان، وإعادة تسليح المنبّه قبل إعادة الرسم. المنطق ده شائع في ودجتات
+  أندرويد اليومية، ومنها **Taqwa** (https://github.com/MohamedAbulgasem/Taqwa، GPL-3.0) — لم يُنقل
+  منها أي كود، والتنفيذ هنا بـRemoteViews لا بـGlance.
+- **نص الآيات** في `www/data/daily-verses.json` مأخوذ من نص القرآن داخل التطبيق نفسه (Tanzil، انظر القسم ١)،
+  وتولّده `tools/gen_daily_verses.py` — لا نص جديد ولا تعديل على النص القرآني.

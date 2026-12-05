@@ -28,7 +28,7 @@
     bd = document.createElement('div'); bd.id = 'hd-backdrop'; bd.onclick = close;
     dr = document.createElement('aside'); dr.id = 'hd-drawer'; dr.setAttribute('aria-label', 'القائمة');
     var h = '<div class="hd-head"><b>كل الأقسام</b><button class="hd-x" aria-label="إغلاق">✕</button></div><div class="hd-body"><button class="hd-search" onclick="openGlobalSearch()">🔍 بحث في الآيات والأذكار</button>';
-    dr.innerHTML = h + '<button class="hd-search" onclick="location.href=\'hadith.html\'">📖 الحديث — الأربعون النووية والقدسية والكتب الستة</button></div>';
+    dr.innerHTML = h + '<button class="hd-search" onclick="location.href=\'hadith.html\'">📖 الحديث — الأربعون النووية والقدسية والكتب الستة</button>'+pinBtn()+'</div>';
     var body = dr.querySelector('.hd-body'), used = {};
     GROUPS.forEach(function(g){
       var sec = document.createElement('div'); sec.className = 'hd-sec'; sec.innerHTML = '<h4>' + g[0] + '</h4>';
@@ -59,4 +59,9 @@
   }
   window.hdOpen = open; window.hdClose = close;
   if (document.readyState === 'complete') build(); else window.addEventListener('load', function(){ setTimeout(build, 50); });
+
+  /* زرار تثبيت ودجت آية اليوم: على أندرويد بينده الجسر الأصلي، وعلى الويب بيشرح الخطوات. */
+  function pinBtn(){
+    return '<button class="hd-search" onclick="(function(){try{if(window.HisnWidget&&HisnWidget.pinAyahWidget())return;}catch(e){}alert(\'اضغط مطوّلاً على الشاشة الرئيسية ← الودجتات ← حصن المسلم ← آية اليوم\');})()">📌 ثبّت ودجت آية اليوم</button>';
+  }
 })();
