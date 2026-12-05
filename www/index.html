@@ -213,6 +213,7 @@ nav button svg{width:24px;height:24px}
 .qp-btn:disabled{opacity:.35;cursor:default}
 .qp-btn:disabled:active{transform:none}
 </style>
+<style>.dalail-fig{margin:14px 0;text-align:center}.dalail-fig img{max-width:100%;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.12)}</style>
 </head>
 <body>
 <div id="root" style="display: contents;">
@@ -1373,7 +1374,7 @@ function openDalail(idx){
   if (sec.names){
     body.innerHTML = '<div class="names-grid">' + sec.names.map((n, i) => '<div class="name-cell">' + arNum(i+1) + ' — ' + n + '</div>').join('') + '</div>';
   } else {
-    body.innerHTML = sec.paras.map(p => p.startsWith('ابتداء') ? '<div class="dalail-marker">' + p + '</div>' : '<p class="dalail-p">' + p + '</p>').join('');
+    body.innerHTML = sec.paras.map(p => p.startsWith('IMG:') ? '<figure class="dalail-fig"><img src="' + p.slice(4) + '" alt="رسم المقصورة الشريفة"></figure>' : p.startsWith('ابتداء') ? '<div class="dalail-marker">' + p + '</div>' : '<p class="dalail-p">' + p + '</p>').join('');
   }
   store.set('adhkar_dalail_last', {idx});
   showView('dalail-reader');
