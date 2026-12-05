@@ -54,7 +54,7 @@
     if (s.on && 'Notification' in window && Notification.permission === 'default') Notification.requestPermission().then(function(){ apply(); render(); });
     else { apply(); render(); }
   };
-  window.__widgetOpen = function(t){ try { if (t === 'verse') dailyVerseOpen(); else if (t === 'dhikr') openSection('morning'); window.__pw = null; } catch(e){} };
+  window.__widgetOpen = function(t){ try { if (t === 'verse') dailyVerseOpen(); else if (t === 'dhikr') openSection('morning'); else if (t === 'calendar') showView('calendar'); window.__pw = null; } catch(e){} };
   window.dailyVerse = { todayItem: todayItem, show: show, apply: apply };
   function mk(){ el = document.createElement('section'); el.className = 'view'; el.id = 'view-dverse'; document.getElementById('view-home').parentNode.appendChild(el);
     var sub = document.getElementById('dv-tile-sub'); if (sub) sub.textContent = ayahFor().text.slice(0, 60) + '…'; apply(); }

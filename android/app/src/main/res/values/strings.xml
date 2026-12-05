@@ -5,4 +5,5 @@
     <string name="widget_desc">آية اليوم وذكر اليوم</string>
     <string name="package_name">com.magdy.hisnalmuslim</string>
     <string name="custom_url_scheme">com.magdy.hisnalmuslim</string>
+    <string name="widget_hijri_desc">التقويم الهجري — اسم اليوم والتاريخ الهجري والميلادي</string>
 </resources>
