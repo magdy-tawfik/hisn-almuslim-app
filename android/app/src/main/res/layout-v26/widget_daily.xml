@@ -16,7 +16,7 @@
             <TextView android:id="@+id/w_verse" android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:fontFamily="@font/scheherazade" android:textColor="@color/widget_text"
                 android:textSize="15sp" android:autoSizeTextType="uniform"
-                android:autoSizeMinTextSize="9sp" android:autoSizeMaxTextSize="16sp" android:autoSizeStepGranularity="1sp"
+                android:autoSizeMinTextSize="9sp" android:autoSizeMaxTextSize="14sp" android:autoSizeStepGranularity="1sp"
                 android:gravity="center_vertical|start" android:textDirection="rtl" android:maxLines="3"
                 android:ellipsize="end" android:lineSpacingMultiplier="0.8"/>
             <TextView android:id="@+id/w_ref" android:layout_width="match_parent" android:layout_height="wrap_content"
@@ -36,7 +36,7 @@
         <TextView android:id="@+id/w_dhikr" android:layout_width="0dp" android:layout_height="wrap_content"
             android:layout_weight="1" android:fontFamily="@font/scheherazade" android:textColor="@color/widget_text"
             android:textSize="15sp" android:autoSizeTextType="uniform"
-            android:autoSizeMinTextSize="9sp" android:autoSizeMaxTextSize="16sp" android:autoSizeStepGranularity="1sp"
+            android:autoSizeMinTextSize="9sp" android:autoSizeMaxTextSize="14sp" android:autoSizeStepGranularity="1sp"
             android:gravity="center_vertical|start" android:textDirection="rtl" android:maxLines="3"
             android:ellipsize="end" android:lineSpacingMultiplier="0.8"/>
     </LinearLayout>
