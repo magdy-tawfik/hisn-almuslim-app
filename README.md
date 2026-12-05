@@ -64,6 +64,10 @@ docs/PLAN.md                ما تم إنجازه وما تبقّى
 
 الريبو هو مخرج النشر الوحيد المتفق عليه. لا يوجد نشر على Google Play ولا أي مدفوعات.
 
+## سجل الشغل
+
+كل نسخة وكل قرار وسببه مسجّلين بالترتيب في [`WORKLOG.md`](WORKLOG.md).
+
 ## تحميل وتجربة
 
 - **APK جاهز للتثبيت (debug):** https://github.com/magdy-tawfik/hisn-almuslim-app/releases/tag/apk-latest
