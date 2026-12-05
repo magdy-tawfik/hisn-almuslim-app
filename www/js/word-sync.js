@@ -2,8 +2,8 @@
    مفيش أي اسم قارئ في الواجهة — النسبة في ATTRIBUTION.md. */
 (function(){
   'use strict';
-  var ALIGN_URL = 'data/align/alafasy.json';
-  var AUDIO = 'https://everyayah.com/data/Alafasy_128kbps/';
+  var ALIGN_URL = 'data/align/minshawi.json';
+  var AUDIO = 'https://everyayah.com/data/Minshawy_Murattal_128kbps/';
   var KEY = 'wordsync:v1';
   var on = localStorage.getItem(KEY) === '1';
   var align = null, loading = null;
