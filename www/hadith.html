@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f59e0b">
+<title>الحديث — حصن المسلم</title>
+<link rel="stylesheet" href="css/fonts.css"><link rel="stylesheet" href="css/fonts-base64.css"><link rel="stylesheet" href="css/modern-pages.css"><link rel="stylesheet" href="css/dir1-pages.css">
+<style>
+  main{max-width:560px;margin:0 auto;padding:14px 14px 90px}
+  .srch{display:flex;gap:8px;margin:6px 0 14px}
+  .srch input{flex:1;padding:12px 14px;border-radius:14px;border:1px solid var(--d1-line);background:#fff;color:var(--d1-ink);font:inherit}
+  .book{display:flex;align-items:center;gap:10px}
+  .book .nm{flex:1;font-weight:800;color:var(--d1-brown);font-size:15px}
+  .book .ct{font-size:12px;color:var(--d1-muted);margin-top:2px}
+  .book button{flex:0 0 auto;padding:9px 14px;font-size:13px}
+  .hd-head{display:flex;align-items:center;gap:8px;margin:2px 0 12px}
+  .hd-head b{font-size:16px;color:var(--d1-brown)}
+  .hd-head button{padding:7px 12px;font-size:13px}
+  .n{display:inline-block;background:#fff3dd;color:var(--d1-brown);border-radius:10px;padding:2px 9px;font-size:12px;font-weight:800}
+  mark.hl{background:#ffe0a8;color:inherit;border-radius:4px;padding:0 2px}
+  #more{display:block;width:100%;margin:10px 0}
+  .modal{position:fixed;inset:0;background:rgba(58,33,8,.72);display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px;padding:16px;z-index:50}
+  .modal.on{display:flex}
+  .modal img{max-width:92%;max-height:66vh;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.4)}
+  .mrow{display:flex;gap:8px}
+  .mrow button{padding:10px 16px;font-size:13px}
+  .prog{height:6px;background:#ffe6c0;border-radius:4px;overflow:hidden;margin-top:8px}
+  .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f59e0b,#ea580c);transition:width .2s}
+</style>
+</head>
+<body>
+<header><a href="index.html">رجوع</a><h1>الحديث</h1></header>
+<main>
+  <div class="srch"><input id="q" type="search" placeholder="ابحث في الأحاديث المحمّلة…"><button id="qgo" class="p">بحث</button></div>
+  <div id="list"></div>
+</main>
+<div class="modal" id="modal"><img id="mimg" alt=""><div class="mrow"><button class="p" id="mshare">مشاركة</button><button id="msave">حفظ الصورة</button><button id="mclose">إغلاق</button></div></div>
+<script src="js/hadith-data.js"></script>
+<script src="js/hadith.js"></script>
+</body>
+</html>

@@ -66,3 +66,97 @@ html[data-look="kindah"] .d1-ring{border-radius:50%}
 html[data-look="kindah"] .d1-beads #tb-n{color:#4a2c0a!important}
 html[data-look="kindah"] .d1-beads .num b{font-size:64px!important}
 html[data-look="kindah"] #view-home>#d1-home{display:block!important}
+/* محتوى: فقه وعمرة وكلمات */
+.c2-head{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.c2-head b{font-size:17px;color:#4a2c0a}
+.c2-n{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#f7a81c,#e8730a);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
+.c2-sum{margin:4px 0 10px;color:#6b4a22;line-height:1.9}
+.c2-hadith{margin:8px 0;padding:10px 14px;background:#fff7e8;border-radius:14px;border-inline-start:4px solid #f59e0b;font-family:'Scheherazade New',serif;font-size:20px;line-height:2.1;color:#3a2108}
+.c2-tk{font-family:Cairo,sans-serif;font-size:12px;color:#9a7b57;margin-top:6px}
+.c2-note{margin-top:6px}
+.c2-word{display:inline-block;background:#fff0d9;color:#e8730a;font-weight:800;font-size:20px;border-radius:999px;padding:4px 18px;margin-bottom:8px}
+.c2-ayah{font-family:'Scheherazade New',serif;font-size:24px;line-height:2.1;text-align:center;margin:6px 0;color:#3a2108}
+.c2-mean{background:#fff7e8;border-radius:14px;padding:10px 14px;color:#4a2c0a;font-weight:600}
+
+/* زر «اقرأ الحديث»: الكارت مقفول افتراضيًا ويفتح على المتن */
+.c2-btn{margin:2px 0 0;background:#fff0d9;color:#c2620a;border:1px solid #f6c98a;border-radius:999px;padding:6px 18px;font-family:Cairo,sans-serif;font-size:13px;font-weight:700;cursor:pointer}
+.c2-btn:active{transform:scale(.97)}
+.c2-body{margin-top:10px}
+.c2-body[hidden]{display:none}
+
+/* زر التجويد في القارئ */
+.tj-btn{background:#fff0d9;color:#c2620a;border:1px solid #f6c98a;border-radius:999px;padding:5px 18px;font-family:Cairo,sans-serif;font-size:13px;font-weight:700;cursor:pointer}
+.tj-btn.on{background:linear-gradient(135deg,#f7a81c,#e8730a);color:#fff;border-color:#e8730a}
+.tj{font-weight:inherit}
+
+/* المشغل: شريط رفيع فوق التاب بار، ما يغطّي الآيات. الكامل يفتح بشيت. */
+#view-reader.active{padding-bottom:118px}
+#view-reader.active .qplayer{position:fixed;left:10px;right:10px;bottom:var(--qp-bot,72px);top:auto;z-index:60;padding:5px 10px 6px;border-radius:18px}
+#view-reader.active .qplayer .qp-play{width:36px;height:36px}
+#view-reader.active .qplayer .qp-play svg{width:16px;height:16px}
+#view-reader.active .qplayer .qp-line1{font-size:13px}
+#view-reader.active .qplayer .qp-progress-track{height:2px;margin-top:4px}
+#view-reader.active .qplayer .qp-status{display:none}
+#view-reader.active .qplayer .qp-btn{display:none}
+#view-reader.active .qplayer .qp-progress-track{position:static;height:3px;border-radius:3px;margin-top:6px}
+#view-reader.active .qplayer.qp-open{padding:12px 12px 10px;border-radius:24px}
+#view-reader.active .qplayer.qp-open .qp-btn{display:inline-flex}
+.qp-more{display:none;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.16);color:#fff;align-items:center;justify-content:center;padding:0;cursor:pointer;flex:0 0 auto}
+.qp-more svg{width:18px;height:18px;transition:transform .2s}
+#view-reader.active .qplayer .qp-more{display:inline-flex}
+#view-reader.active .qplayer.qp-open .qp-more svg{transform:rotate(180deg)}
+.qp-backdrop{display:none;position:fixed;inset:0;background:rgba(58,33,8,.34);z-index:55}
+.qp-backdrop.on{display:block}
+
+#view-reader.active .qp-dock{display:block;position:fixed;left:0;right:0;bottom:0;height:var(--qp-dock-h,130px);background:#fff8ec;z-index:5;pointer-events:none}
+.qp-dock{display:none}
+
+/* صف المشغل في وضع الشريط: سطر واحد، من غير لف */
+#view-reader.active .qplayer .qp-row{flex-wrap:nowrap!important;align-items:center;gap:10px}
+#view-reader.active .qplayer .qp-info{flex:1 1 auto;min-width:0}
+#view-reader.active .qplayer .qp-line1{display:flex;flex-wrap:nowrap;gap:8px;align-items:center;overflow:hidden;white-space:nowrap;margin:0}
+#view-reader.active .qplayer .qp-surah{font-size:14px;font-weight:800}
+#view-reader.active .qplayer .qp-progress-label{font-size:12px;opacity:.92}
+#view-reader.active .qplayer .qp-play{width:34px;height:34px;box-shadow:0 3px 10px rgba(0,0,0,.18)}
+#view-reader.active .qplayer .qp-play svg{width:15px;height:15px}
+#view-reader.active .qplayer .qp-more{width:30px;height:30px}
+#view-reader.active .qplayer .qp-more svg{width:15px;height:15px}
+
+.rd-tools{display:flex;justify-content:center;gap:8px;margin-top:10px}
+.qs-backdrop{display:none;position:fixed;inset:0;background:rgba(58,33,8,.34);z-index:70}
+.qs-backdrop.on{display:block}
+.qs-sheet{position:fixed;left:0;right:0;bottom:0;z-index:71;background:#fff8ec;border-radius:26px 26px 0 0;padding:10px 18px calc(env(safe-area-inset-bottom,0px) + 18px);box-shadow:0 -10px 30px rgba(160,90,10,.22);transform:translateY(105%);transition:transform .25s ease}
+.qs-sheet.on{transform:translateY(0)}
+.qs-grip{width:44px;height:4px;border-radius:4px;background:#f0d9b4;margin:0 auto 12px}
+.qs-sheet h3{margin:0 0 10px;font-size:16px;color:#4a2c0a;text-align:center}
+.qs-preview{font-family:'Scheherazade New',serif;color:#3a2108;text-align:center;margin:0 0 14px;line-height:1.9}
+.qs-opts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.qs-opt{background:#fff;border:1px solid #f3e3c8;border-radius:14px;padding:9px 4px;font-family:Cairo,sans-serif;font-size:13px;color:#7a5a35;cursor:pointer}
+.qs-opt.on{background:linear-gradient(135deg,#f7a81c,#e8730a);border-color:#e8730a;color:#fff;font-weight:800}
+.qs-done{width:100%;background:#fff0d9;border:1px solid #f6c98a;border-radius:14px;padding:11px;font-family:Cairo,sans-serif;font-size:14px;font-weight:700;color:#c2620a;cursor:pointer}
+
+/* تظليل نتائج البحث */
+mark.hl{background:#ffe2ab;color:#7a3f00;border-radius:5px;padding:0 2px;font-weight:700}
+
+/* شيت أفعال الآية + معاينة صورة الآية */
+.ay-act{display:block;width:100%;background:#fff;border:1px solid #f3e3c8;border-radius:14px;padding:13px;margin-bottom:8px;font-family:Cairo,sans-serif;font-size:14px;font-weight:700;color:#7a5a35;cursor:pointer}
+.ay-modal{position:fixed;inset:0;z-index:120;background:rgba(40,22,4,.82);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:16px}
+.ay-modal img{max-width:92%;max-height:70vh;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+.ay-modal-btns{display:flex;gap:10px}
+.ay-modal-btns button{background:#fff8ec;color:#c2620a;border:1px solid #f6c98a;border-radius:14px;padding:10px 18px;font-family:Cairo,sans-serif;font-weight:700;font-size:14px;cursor:pointer}
+
+/* المفضلة ككروت تتسحب */
+.fv-h{margin:16px 4px 10px;font-size:15px;color:#8a6a45}
+.fv-deck{display:flex;flex-direction:column;gap:10px}
+.fv-card{position:relative;overflow:hidden;border-radius:22px}
+.fv-in{background:#fff;border-radius:22px;padding:14px 16px;box-shadow:0 6px 18px rgba(245,158,11,.14);transition:transform .22s ease,opacity .22s ease;touch-action:pan-y}
+.fv-card.out{max-height:0;margin:-5px 0;transition:max-height .22s ease,margin .22s ease}
+.fv-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.fv-badge{background:#fff0d9;color:#c2620a;border-radius:999px;padding:3px 12px;font-size:12px;font-weight:800}
+.fv-star{background:none;border:0;padding:2px;color:#f59e0b;cursor:pointer;width:28px;height:28px}
+.fv-star svg{width:20px;height:20px}
+.fv-title{font-size:16px;font-weight:800;color:#4a2c0a;margin-bottom:4px}
+.fv-sub{font-size:14px;color:#7a5a35;line-height:1.8;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.fv-hint{font-size:11px;color:#b99b78;margin-top:8px}
+.fv-undo{position:fixed;left:14px;right:14px;bottom:calc(var(--qp-bot,72px) + 10px);background:#4a2c0a;color:#fff;border-radius:16px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;font-family:Cairo,sans-serif;font-size:14px;z-index:90;box-shadow:0 8px 24px rgba(74,44,10,.35)}
+.fv-undo button{background:#f7a81c;border:0;border-radius:12px;color:#4a2c0a;font-weight:800;padding:7px 16px;font-family:Cairo,sans-serif;cursor:pointer}

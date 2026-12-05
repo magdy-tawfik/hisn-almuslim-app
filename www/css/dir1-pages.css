@@ -1,0 +1,69 @@
+/* الاتجاه ١ (كريمي/برتقالي) للصفحات المستقلة: القبلة، الحديث، وغيرها.
+   بيتحمّل بعد modern-pages.css عشان يغلب عليه. */
+:root{
+  --d1-cream:#fff8ec; --d1-cream2:#ffeed3;
+  --d1-orange:#f59e0b; --d1-orange-d:#ea580c;
+  --d1-brown:#b45309; --d1-ink:#3a2108; --d1-muted:#8a6a45;
+  --d1-line:rgba(180,83,9,.18); --d1-card:#fffdf8;
+}
+html,body{
+  background:linear-gradient(#fff8ec,#ffeed3) fixed!important;
+  color:var(--d1-ink)!important;
+  font-family:"Cairo",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif!important;
+}
+header{
+  display:flex;align-items:center;gap:10px;padding:12px 14px;min-height:56px;
+}
+header h1{margin:0;flex:1;text-align:right;line-height:1.6}
+header{
+  background:linear-gradient(135deg,#f59e0b,#fb923c)!important;
+  color:#fff!important;border:0!important;border-radius:0 0 22px 22px!important;
+  box-shadow:0 8px 24px rgba(234,88,12,.18)!important;
+}
+header h1{color:#fff!important;font-weight:800;font-size:17px}
+header a,header button{
+  background:rgba(255,255,255,.22)!important;border:1px solid rgba(255,255,255,.5)!important;
+  color:#fff!important;border-radius:12px!important;text-decoration:none;
+}
+main{color:var(--d1-ink)}
+button,select{
+  background:#fff!important;border:1px solid var(--d1-line)!important;
+  color:var(--d1-brown)!important;font-weight:700;border-radius:14px!important;
+}
+select option{color:var(--d1-ink)}
+button.p{
+  background:linear-gradient(135deg,#f59e0b,#ea580c)!important;color:#fff!important;
+  border:0!important;box-shadow:0 8px 20px rgba(234,88,12,.28)!important;
+}
+.num{color:var(--d1-brown)!important}
+.sub,.note{color:var(--d1-muted)!important}
+#status.ok{color:#15803d}
+/* البوصلة */
+.ring{
+  border:3px solid rgba(245,158,11,.55)!important;
+  background:radial-gradient(circle,#fffdf8,#ffedd0)!important;
+  box-shadow:0 10px 30px rgba(234,88,12,.12)!important;
+}
+.ring i{color:#c2410c!important}
+.needle b{border-bottom-color:#ea580c!important}
+.needle span{background:#7c2d12!important;border-color:#f59e0b!important}
+.hub{background:#f59e0b!important;border-color:#7c2d12!important}
+/* عناصر عامة للصفحات الجديدة (الحديث) */
+.card{background:var(--d1-card);border:1px solid var(--d1-line);border-radius:18px;padding:14px;margin:12px 0;
+  box-shadow:0 6px 18px rgba(180,83,9,.06)}
+.card h3{margin:0 0 8px;font-size:15px;color:var(--d1-brown)}
+.txt{font-family:"Scheherazade New",serif;font-size:22px;line-height:1.95;color:var(--d1-ink);text-align:right}
+.meta{font-size:12px;color:var(--d1-muted);margin-top:8px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.rowbtns{display:flex;gap:8px;margin-top:10px}
+.rowbtns button{flex:1;font-size:13px;padding:9px}
+/* إبرة القبلة: مؤشر رفيع بسهم بدل المخروط */
+.needle b{
+  top:12%!important;height:38%!important;width:10px!important;margin-left:-5px!important;
+  background:linear-gradient(180deg,#f59e0b,#ea580c)!important;
+  border:0!important;border-radius:6px!important;
+}
+.needle b::after{
+  content:'';position:absolute;left:50%;top:-12px;margin-left:-10px;
+  border-left:10px solid transparent;border-right:10px solid transparent;border-bottom:16px solid #ea580c;
+}
+.needle span{top:7%!important}

@@ -89,3 +89,25 @@ Dexie 4.4.7 (Apache-2.0)، ملف js/dexie.min.js، يُستخدم لتخزين 
 - مصحف الورق: صفحات SVG وإحداثيات الآيات من مشروع quran-ws/quran-svg (hafs/kfqc)، تُحمَّل عند الطلب من CDN المشروع وتُخزَّن في Cache API. سجل داخلي فقط.
 
 - آيات تريح القلب (comforting_verses): ٢٧ آية بنص عثماني من Tanzil عبر api.alquran.cloud، البيانات في www/js/comfort-data.js. سجل داخلي فقط.
+
+- الفقه المبسط ومناسك العمرة: الأحاديث من صحيح البخاري ومسلم عبر sunnah.com، والتخريج (الكتاب والرقم والدرجة) محفوظ في www/js/content2-data.js (حقلا k وg) ولا يظهر في الواجهة. أدلة بصيغة عناوين أبواب مخفية في الواجهة.
+- معاني الكلمات: نص عثماني من Tanzil، والمعنى مقتبس من التفسير الميسر (مجمع الملك فهد). سجل داخلي فقط.
+
+## تلوين التجويد
+
+- بيانات تلوين التجويد (مواضع الأحكام لكل آية) محسوبة بمحرّك **Quran-Tajweed-Engine** — MIT License، © 2026 Abubakr Elmallah، مأخوذة أصلًا من تطبيق **Al-Islam | Islamic Pillars** (MIT، © 2025 Abubakr Elmallah).
+  https://github.com/TheAbubakrAbu/Quran-Tajweed-Engine
+- ألوان الأحكام هي ألوان الكتالوج القياسي في المصحف المجوَّد كما وردت في `tajweed-rules.json` من نفس المصدر.
+- المواضع محسوبة على نص القرآن الموجود في التطبيق نفسه (وليس منقولًا جاهزًا)، فالفهارس مضبوطة على نصنا.
+
+## الحديث
+
+- بيانات الحديث (الأربعون النووية، الأربعون القدسية، والكتب الستة عند التحميل) من مشروع **hadith-api** — The Unlicense (ملك عام).
+  https://github.com/fawazahmed0/hadith-api
+- النووية والقدسية مضمّنتان في `www/js/hadith-data.js`، والكتب الستة تُحمَّل من jsDelivr (`cdn.jsdelivr.net/gh/fawazahmed0/hadith-api`) وتُخزَّن في IndexedDB على الجهاز. سجل داخلي فقط.
+
+## توقيتات الكلمات في التلاوة
+
+- توقيتات كل كلمة داخل الآية من مشروع **quran-align** — الكود MIT، وملفات التوقيتات بترخيص CC BY 4.0.
+  https://github.com/cpfair/quran-align
+- الملف المستخدم `www/data/align/alafasy.json` (مشتق من `Alafasy_128kbps.json` بإذن الترخيص نفسه)، والصوت لكل آية من EveryAyah.

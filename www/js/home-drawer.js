@@ -2,7 +2,7 @@
 (function(){
   var KEEP = ["showView('quran')", "location.href='mushaf.html'", "showView('hisn')", "showView('prayer')", "location.href='qibla.html'"];
   var GROUPS = [
-    ['الأذكار والعبادة', ["openSection('morning')", "openSection('evening')", "openSection('salawat')", 'afterPrayerOpen()', 'situOpen()', 'dailyVerseOpen()', 'openFriday()', 'wirdOpen()', 'tasbihOpen()', 'comfortOpen()']],
+    ['الأذكار والعبادة', ["openSection('morning')", "openSection('evening')", "openSection('salawat')", 'afterPrayerOpen()', 'situOpen()', 'dailyVerseOpen()', 'openFriday()', 'wirdOpen()', 'tasbihOpen()', 'comfortOpen()', 'fiqhOpen()', 'umrahOpen()', 'wordsOpen()']],
     ['الأدعية', ['qduaOpen()', 'openDuas()', 'mawaqifOpen()', "ruqyahOpen('menu')"]],
     ['تعلّم وتابع', ['asmaOpen()', 'siraOpen()', 'hifzOpen()', "showView('dalail')", "showView('calendar')", 'statsOpen()']]
   ];
@@ -28,7 +28,7 @@
     bd = document.createElement('div'); bd.id = 'hd-backdrop'; bd.onclick = close;
     dr = document.createElement('aside'); dr.id = 'hd-drawer'; dr.setAttribute('aria-label', 'القائمة');
     var h = '<div class="hd-head"><b>كل الأقسام</b><button class="hd-x" aria-label="إغلاق">✕</button></div><div class="hd-body"><button class="hd-search" onclick="openGlobalSearch()">🔍 بحث في الآيات والأذكار</button>';
-    dr.innerHTML = h + '</div>';
+    dr.innerHTML = h + '<button class="hd-search" onclick="location.href=\'hadith.html\'">📖 الحديث — الأربعون النووية والقدسية والكتب الستة</button></div>';
     var body = dr.querySelector('.hd-body'), used = {};
     GROUPS.forEach(function(g){
       var sec = document.createElement('div'); sec.className = 'hd-sec'; sec.innerHTML = '<h4>' + g[0] + '</h4>';
