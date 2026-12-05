@@ -74,6 +74,8 @@ html[data-look="kindah"] #view-home>#d1-home{display:block!important}
 .c2-hadith{margin:8px 0;padding:10px 14px;background:#fff7e8;border-radius:14px;border-inline-start:4px solid #f59e0b;font-family:'Scheherazade New',serif;font-size:20px;line-height:2.1;color:#3a2108}
 .c2-tk{font-family:Cairo,sans-serif;font-size:12px;color:#9a7b57;margin-top:6px}
 .c2-note{margin-top:6px}
+.c2-gn{font-family:Cairo,sans-serif;font-size:12px;color:#9a7b57;margin:2px 0 8px}
+.c2-fn{margin-top:8px;font-size:12px;line-height:1.9;color:#8a6a45}
 .c2-word{display:inline-block;background:#fff0d9;color:#e8730a;font-weight:800;font-size:20px;border-radius:999px;padding:4px 18px;margin-bottom:8px}
 .c2-ayah{font-family:'Scheherazade New',serif;font-size:24px;line-height:2.1;text-align:center;margin:6px 0;color:#3a2108}
 .c2-mean{background:#fff7e8;border-radius:14px;padding:10px 14px;color:#4a2c0a;font-weight:600}

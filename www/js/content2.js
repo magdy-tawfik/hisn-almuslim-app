@@ -14,11 +14,11 @@
   function stepsView(id, title, sub, data){
     els[id].innerHTML = '<button class="iconbtn" onclick="showView(\'home\')">‹ رجوع</button>' +
       '<div class="card"><h2>' + title + '</h2><div class="muted">' + sub + '</div></div>' +
-      data.map(function(s, i){
+      data.filter(function(s){ return s.display !== false; }).map(function(s, i){
         var ev = s.e.filter(function(e){ return !e.chap; }).map(function(e){
-          return '<blockquote class="c2-hadith">' + esc(e.mt || e.t) + (window.SHOW_TAKHRIJ ? '<div class="c2-tk">' + esc(e.k) + ' — ' + esc(e.g) + '</div>' : '') + '</blockquote>'; }).join('');
+          return '<blockquote class="c2-hadith">' + esc(e.mt || e.t) + (window.SHOW_TAKHRIJ ? '<div class="c2-tk">' + esc(e.k) + ' — ' + esc(e.g) + '</div>' : '') + '</blockquote>' + (e.gn ? '<div class="muted c2-gn">' + esc(e.gn) + '</div>' : ''); }).join('');
         var btn = ev ? '<button class="c2-btn" type="button" aria-expanded="false" onclick="c2Toggle(this)">اقرأ الحديث</button><div class="c2-body" hidden>' + ev + '</div>' : '';
-        return '<div class="dhikr c2-step"><div class="c2-head"><span class="c2-n">' + ar(i + 1) + '</span><b>' + esc(s.h) + '</b></div><p class="c2-sum">' + esc(s.s) + '</p>' + btn + (s.n ? '<div class="muted c2-note">' + esc(s.n) + '</div>' : '') + '</div>'; }).join('');
+        return '<div class="dhikr c2-step"><div class="c2-head"><span class="c2-n">' + ar(i + 1) + '</span><b>' + esc(s.h) + '</b></div><p class="c2-sum">' + esc(s.s) + '</p>' + btn + (s.n ? '<div class="muted c2-note">' + esc(s.n) + '</div>' : '') + (s.fn ? '<div class="muted c2-fn">' + esc(s.fn) + '</div>' : '') + '</div>'; }).join('');
     showView(id);
   }
   window.fiqhOpen = function(){ stepsView('fiqh', 'فقه مبسط', 'العبادة خطوة بخطوة بأدلتها من السنة', window.FIQH_DATA); };
