@@ -35,6 +35,7 @@
     var old = $('q-timer-sheet'); if (old) old.remove();
     var d = document.createElement('div');
     d.id = 'q-timer-sheet'; d.className = 'q-sheet';
+    d.style.cssText = 'position:fixed;inset:0;z-index:130;background:rgba(60,35,8,.45);display:flex;align-items:flex-end';
     d.innerHTML = '<div class="q-sheet-in"><div class="q-sheet-h">تشغيل مع مؤقت</div>' +
       '<div class="q-sheet-opts">' +
         [15,30,45,60,90].map(function(m){ return '<button type="button" data-m="' + m + '">' + ar(m) + ' دقيقة</button>'; }).join('') +

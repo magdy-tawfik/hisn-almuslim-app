@@ -273,3 +273,7 @@ body.pf-open{overflow:hidden}
 .q-photo{width:68px;height:68px}
 .qs-name{line-height:1.75}
 .qs-row{padding:13px 2px}
+.q-sheet{background:rgba(60,35,8,.45)}
+.q-sheet-in{height:auto;max-height:86vh;overflow-y:auto}
+.pf-bar>i{right:auto;left:0}
+.pf-range{direction:ltr}
