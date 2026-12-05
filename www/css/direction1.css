@@ -162,13 +162,13 @@ mark.hl{background:#ffe2ab;color:#7a3f00;border-radius:5px;padding:0 2px;font-we
 .fv-undo button{background:#f7a81c;border:0;border-radius:12px;color:#4a2c0a;font-weight:800;padding:7px 16px;font-family:Cairo,sans-serif;cursor:pointer}
 
 /* ===== ٢.٨: هيدر قصير + كارت النهارده ===== */
-html[data-look="kindah"] header{min-height:104px!important;padding-top:calc(env(safe-area-inset-top,0px) + 34px)!important;padding-bottom:12px!important;border-radius:0 0 24px 24px!important}
+html[data-look="kindah"] header{min-height:104px!important;padding-top:calc(max(env(safe-area-inset-top,0px),var(--sb,0px)) + 40px)!important;padding-bottom:10px!important;border-radius:0 0 24px 24px!important}
 html[data-look="kindah"] body:has(#view-home.active) header{min-height:112px}
 html[data-look="kindah"] header h1{font-size:19px!important;line-height:1.35}
 html[data-look="kindah"] header .sub,html[data-look="kindah"] header #today-line{font-size:11.5px!important;font-weight:600;line-height:1.5}
 html[data-look="kindah"] header .brand{gap:8px;align-items:center}
 html[data-look="kindah"] header .brand-mark svg{width:20px;height:20px}
-html[data-look="kindah"] #d1-btns{top:calc(env(safe-area-inset-top,0px) + 6px)}
+html[data-look="kindah"] #d1-btns{top:calc(max(env(safe-area-inset-top,0px),var(--sb,0px)) + 8px)}
 html[data-look="kindah"] #d1-btns button{width:34px;height:34px}
 #d1-today{display:none}
 html[data-look="kindah"] #d1-today{display:flex;flex-direction:column;align-items:center;width:100%;border:1px solid #f2e2c6;background:linear-gradient(180deg,#fffdf7,#fff6e6);border-radius:26px;padding:16px 16px 12px;margin:0 0 14px;box-shadow:0 10px 26px rgba(245,158,11,.14);font:inherit;text-align:center;position:relative;z-index:2}
