@@ -606,7 +606,24 @@ nav button svg{width:24px;height:24px}
       <label class="notif-row qhr-switch"><input type="checkbox" role="switch" class="qhr-switch-input" id="nt-enabled" onchange="notifUiSave()"><span class="qhr-switch-track"><span class="qhr-switch-thumb"></span></span> <span>تفعيل التنبيهات</span></label>
       <label class="notif-row qhr-switch"><input type="checkbox" role="switch" class="qhr-switch-input" id="nt-prayer" onchange="notifUiSave()"><span class="qhr-switch-track"><span class="qhr-switch-thumb"></span></span> <span>تنبيه عند دخول وقت كل صلاة</span></label>
       <label class="notif-row qhr-switch"><input type="checkbox" role="switch" class="qhr-switch-input" id="nt-adhkar" onchange="notifUiSave()"><span class="qhr-switch-track"><span class="qhr-switch-thumb"></span></span> <span>تذكير أذكار الصباح (بعد الشروق بساعة) والمساء (بعد العصر بساعة)</span></label>
+      <label>صوت الإشعار</label>
+      <select id="nt-sound" onchange="notifUiSave()">
+        <option value="adhan">أذان (٣٨ ثانية)</option>
+        <option value="tone">نغمة قصيرة</option>
+        <option value="silent">صامت</option>
+      </select>
+      <label>تنبيه قبل الصلاة</label>
+      <select id="nt-pre" onchange="notifUiSave()">
+        <option value="0">بدون</option>
+        <option value="5">٥ دقايق قبلها</option>
+        <option value="10">١٠ دقايق قبلها</option>
+      </select>
       <div class="muted" id="nt-status" style="margin-top:6px"></div>
+      <div class="rowbtns"><button onclick="notifUiTest()">جرّب إشعار الصلاة</button></div>
+      <div id="nt-perm-row" style="display:none">
+        <div class="muted" id="nt-perm-text" style="margin-top:10px"></div>
+        <div class="rowbtns"><button onclick="notifUiAskExact()">اسمح بالتنبيه في المعاد بالظبط</button></div>
+      </div>
       <div id="nt-preview"></div>
     </div>
     <div class="card"><div class="muted" style="text-align:center" id="prayer-date">الجمعة، 4 ديسمبر 2026م — 24 جمادى الآخرة 1448هـ</div>

@@ -116,3 +116,9 @@ Dexie 4.4.7 (Apache-2.0)، ملف js/dexie.min.js، يُستخدم لتخزين 
 ## صور القراء
 
 - `www/img/reciters/minshawy.jpg` — صورة الشيخ محمد صديق المنشاوي، من ويكيميديا كومنز: File:Elminshwey.jpg (الملكية العامة، PD-Egypt).
+
+## صوت الأذان
+
+- `android/app/src/main/res/raw/adhan.ogg` — تسجيل أذان من ويكيميديا كومنز: File:Beautiful adhan.ogg، رافعه Adam-synagda، بترخيص **CC0 1.0** (ملك عام، بدون شرط نسب). الملف مقصوص عند ٣٨ ثانية ومحوَّل إلى مونو لتقليل الحجم.
+  https://commons.wikimedia.org/wiki/File:Beautiful_adhan.ogg
+- `android/app/src/main/res/raw/tone.ogg` — نغمة قصيرة من صنعنا (نوتتان)، بلا حقوق طرف ثالث.
