@@ -19,7 +19,7 @@
   function legend(wd){ return WN.map(function(w){ return '<span><i style="background:'+(wd[w[0]]?w[2]:'#f3e7d3')+'"></i>'+w[1]+'</span>'; }).join(''); }
   function FR(){ return window.frappe || window['frappe-charts'] || null; }
   function chart(vals){ try { var h = document.getElementById('st-chart'); if (!h || !FR()) return; var v = vals.slice().reverse();
-    new (FR().Chart)(h, { type: 'bar', height: 190, colors: [document.documentElement.getAttribute("data-look")==="kindah" ? "#f7a81c" : "#f6d98c"], lineOptions: { regionFill: 1, hideDots: 0, dotSize: 4 }, data: { labels: v.map(function(x){ return x[0]; }), datasets: [{ name: 'أذكار', values: v.map(function(x){ return x[1]; }) }] },
+    new (FR().Chart)(h, { type: 'bar', height: 190, colors: [document.documentElement.getAttribute("data-skin")==="muse" ? "#e3c078" : (document.documentElement.getAttribute("data-look")==="kindah" ? "#f7a81c" : "#f6d98c")], lineOptions: { regionFill: 1, hideDots: 0, dotSize: 4 }, data: { labels: v.map(function(x){ return x[0]; }), datasets: [{ name: 'أذكار', values: v.map(function(x){ return x[1]; }) }] },
       axisOptions: { xIsSeries: true, yAxisMode: 'tick' }, tooltipOptions: { formatTooltipY: function(d){ return ar(d); } } }); } catch(e){} }
   var TD = ['سُبْحَانَ اللَّهِ','الْحَمْدُ لِلَّهِ','اللَّهُ أَكْبَرُ','لَا إِلَهَ إِلَّا اللَّهُ','أَسْتَغْفِرُ اللَّهَ','الصلاة على النبي ﷺ'];
   function d1top(vals, tas){

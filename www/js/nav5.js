@@ -3,11 +3,11 @@
   var I = function(p){ return '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + p + '</svg>'; };
   var TABS = [
     ['home', 'الرئيسية', "showView('home')", I('<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/>')],
-    ['stats', 'إحصائيات', 'statsOpen()', I('<path d="M5 20V11M12 20V4M19 20v-7"/>')],
     ['adhkar', 'الأذكار', "showView('hisn')", I('<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M8 8h7M8 12h7"/>')],
-    ['more', 'المزيد', 'hdOpen()', I('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6"/>')]
+    ['fav', 'المفضلة', "showView('favorites')", I('<path d="M12 20s-7-4.4-7-9.3A4 4 0 0 1 12 8a4 4 0 0 1 7 2.7C19 15.6 12 20 12 20z"/>')],
+    ['settings', 'الإعدادات', 'msSettingsOpen()', I('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/>')]
   ];
-  var MAP = { home:'home', stats:'stats', tasbih:'adhkar', quran:'more', reader:'more', hisn:'adhkar', section:'adhkar', prayer:'more', calendar:'more' };
+  var MAP = { home:'home', hisn:'adhkar', section:'adhkar', favorites:'fav', 'ms-settings':'settings', prayer:'settings', calendar:'adhkar', stats:'adhkar', wird:'adhkar', quran:'adhkar', reader:'adhkar' };
   function build(){
     var nav = document.querySelector('nav'); if (!nav) return;
     nav.classList.add('nav5');
