@@ -1,0 +1,127 @@
+/* Hisn Almuslim — شاشات ميوز بالبكسل (منقولة من muse-pixel-screens) */
+@font-face{font-family:'Amiri';font-style:normal;font-weight:400;font-display:block;src:url('../assets/muse-pixel/amiri-400-arabic.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:'Amiri';font-style:normal;font-weight:400;font-display:block;src:url('../assets/muse-pixel/amiri-400-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:'Amiri';font-style:normal;font-weight:700;font-display:block;src:url('../assets/muse-pixel/amiri-700-arabic.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:'Amiri';font-style:normal;font-weight:700;font-display:block;src:url('../assets/muse-pixel/amiri-700-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122}
+
+/* حاوية الشاشة: وحدة تخطيط مستقلة عن إعداد حجم الذكر */
+.mpx{--u:calc(100vw / 57.6);position:relative !important;width:100vw !important;max-width:none !important;
+  margin-left:calc(50% - 50vw) !important;margin-right:calc(50% - 50vw) !important;
+  overflow:visible !important;direction:rtl !important}
+
+.mpx.mpx-list{position:relative !important;width:100vw !important;height:calc(100vw * 1024 / 576) !important;overflow:hidden !important;background:
+    radial-gradient(ellipse 80% 55% at 50% 44%, rgba(0,0,0,0) 42%, rgba(0,0,0,.08) 100%),
+    #050d0a url('../assets/muse-pixel/bg.png') center / cover no-repeat !important;font-family:'Cairo',system-ui,sans-serif !important}
+.mpx.mpx-list .mp-tt{position:absolute !important;top:calc(14.6 * var(--u)) !important;left:0 !important;right:0 !important;margin:0 !important;text-align:center !important;font-family:'Amiri',serif !important;font-weight:700 !important;font-size:calc(4.35 * var(--u)) !important;line-height:1 !important;color:#f4e0b0 !important;background:linear-gradient(180deg,#f9ecc6 0%,#e6c78d 52%,#bf9550 100%) !important;-webkit-background-clip:text !important;background-clip:text !important;-webkit-text-fill-color:transparent !important;filter:drop-shadow(0 calc(.2 * var(--u)) calc(1.1 * var(--u)) rgba(214,168,92,.25)) !important;z-index:2 !important}
+.mpx.mpx-list .mp-sb{position:absolute !important;top:calc(19.55 * var(--u)) !important;left:0 !important;right:0 !important;margin:0 !important;text-align:center !important;font-size:calc(1.62 * var(--u)) !important;font-weight:400 !important;color:#d8bf92 !important;z-index:2 !important}
+.mpx.mpx-list .mp-pn{position:absolute !important;left:calc(7.1 * var(--u)) !important;top:calc(8.6 * var(--u)) !important;width:calc(42.4 * var(--u)) !important;height:calc(76.65 * var(--u)) !important;border-radius:calc(2.8 * var(--u)) !important;z-index:1 !important;background:
+    radial-gradient(ellipse 40% 22% at 34% 10%, rgba(230,190,115,.055) 0%, rgba(230,190,115,.02) 45%, rgba(230,190,115,0) 72%),
+    radial-gradient(ellipse 62% 26% at 16% 5%, rgba(255,228,175,.02), rgba(0,0,0,0) 72%),
+    linear-gradient(178deg, rgba(11,28,21,.93) 0%, rgba(8,22,17,.68) 42%, rgba(6,17,13,.72) 100%) !important;border:calc(.1 * var(--u)) solid rgba(230,198,140,.09) !important;border-top-color:rgba(255,236,190,.30) !important;box-shadow:0 0 calc(5 * var(--u)) rgba(0,0,0,.28), inset 0 calc(.1 * var(--u)) 0 rgba(255,236,190,.18) !important}
+.mpx.mpx-list .mp-cds{position:absolute !important;top:calc(24.75 * var(--u)) !important;left:calc(11.65 * var(--u)) !important;width:calc(34.35 * var(--u)) !important;z-index:2 !important}
+.mpx.mpx-list .mp-cd{position:absolute !important;left:0 !important;width:calc(34.35 * var(--u)) !important;height:calc(13.5 * var(--u)) !important;border-radius:calc(1.6 * var(--u)) !important;border:calc(.1 * var(--u)) solid rgba(226,192,132,.52) !important;background:linear-gradient(180deg,rgba(17,40,29,.92) 0%,rgba(10,26,18,.94) 100%) !important;box-shadow:0 0 calc(2.6 * var(--u)) rgba(0,0,0,.45), 0 0 calc(3.2 * var(--u)) rgba(226,186,120,.34), inset 0 calc(.1 * var(--u)) 0 rgba(255,236,190,.38), inset 0 calc(1.4 * var(--u)) calc(2.6 * var(--u)) calc(-1.4 * var(--u)) rgba(230,190,115,.22), inset 0 0 calc(3.2 * var(--u)) rgba(196,156,90,.05) !important}
+.mpx.mpx-list .mp-cd::before{content:'' !important;position:absolute !important;inset:calc(.65 * var(--u)) !important;border-radius:calc(1.1 * var(--u)) !important;border:calc(.1 * var(--u)) solid rgba(226,192,132,.26) !important}
+.mpx.mpx-list .mp-cd .mp-gl{position:absolute !important;inset:0 !important;border-radius:inherit !important;pointer-events:none !important;background:radial-gradient(ellipse 34% 62% at 14% 50%, rgba(246,214,145,.24), rgba(246,214,145,0) 70%), radial-gradient(ellipse 59% 78% at 50% 43%, rgba(230,190,115,.44), rgba(0,0,0,0) 72%) !important}
+.mpx.mpx-list .mp-cd:nth-child(1) .mp-bg{background:radial-gradient(circle at 50% 40%, rgba(255,214,140,.22), rgba(0,0,0,0) 74%) !important}
+.mpx.mpx-list .mp-cd:nth-child(4){background:linear-gradient(180deg,rgba(16,38,28,.94) 0%,rgba(8,24,17,.96) 100%) !important}
+.mpx.mpx-list .mp-cd:nth-child(1) .mp-md{filter:brightness(1.2) drop-shadow(0 0 calc(.55 * var(--u)) rgba(246,214,145,.35)) !important}
+.mpx.mpx-list .mp-cd:nth-child(1) .mp-gl{background:radial-gradient(ellipse 34% 62% at 14% 50%, rgba(246,214,145,.16), rgba(246,214,145,0) 70%), radial-gradient(ellipse 59% 78% at 50% 78%, rgba(230,190,115,.30), rgba(0,0,0,0) 72%) !important}
+.mpx.mpx-list .mp-cd:nth-child(2) .mp-gl{background:radial-gradient(ellipse 34% 62% at 14% 50%, rgba(246,214,145,.24), rgba(246,214,145,0) 70%), radial-gradient(ellipse 59% 78% at 50% 45%, rgba(230,190,115,.30), rgba(0,0,0,0) 72%) !important}
+.mpx.mpx-list .mp-cd:nth-child(3) .mp-gl{background:radial-gradient(ellipse 34% 62% at 14% 50%, rgba(246,214,145,.24), rgba(246,214,145,0) 70%), radial-gradient(ellipse 59% 78% at 50% 48%, rgba(230,190,115,.46), rgba(0,0,0,0) 72%) !important}
+.mpx.mpx-list .mp-cd:nth-child(4) .mp-gl{background:radial-gradient(ellipse 34% 62% at 14% 50%, rgba(246,214,145,.10), rgba(246,214,145,0) 70%), radial-gradient(ellipse 59% 78% at 50% 30%, rgba(230,190,115,.06), rgba(0,0,0,0) 72%) !important}
+.mpx.mpx-list .mp-cd:nth-child(2) .mp-bg{background:radial-gradient(circle at 50% 40%, rgba(255,214,140,.24), rgba(0,0,0,0) 74%) !important}
+.mpx.mpx-list .mp-cd:nth-child(3) .mp-bg{background:radial-gradient(circle at 50% 40%, rgba(255,214,140,.46), rgba(0,0,0,0) 74%) !important}
+.mpx.mpx-list .mp-cd:nth-child(4) .mp-bg{background:radial-gradient(circle at 50% 40%, rgba(255,214,140,.20), rgba(0,0,0,0) 74%) !important}
+.mpx.mpx-list .mp-st{position:absolute !important;left:calc(4.7 * var(--u)) !important;top:calc(-.1 * var(--u)) !important;bottom:calc(-.1 * var(--u)) !important;width:calc(.1 * var(--u)) !important;background:linear-gradient(180deg,rgba(228,196,136,0) 0%,rgba(228,196,136,.45) 12%,rgba(228,196,136,.45) 88%,rgba(228,196,136,0) 100%) !important}
+.mpx.mpx-list .mp-md{position:absolute !important;left:calc(2.3 * var(--u)) !important;top:50% !important;transform:translateY(-50%) !important;width:calc(5.2 * var(--u)) !important;height:calc(6.4 * var(--u)) !important;filter:brightness(1.45) drop-shadow(0 0 calc(.55 * var(--u)) rgba(246,214,145,.55)) !important}
+.mpx.mpx-list .
+.mp-dk{position:absolute !important;left:calc(9.15 * var(--u)) !important;top:calc(3.1 * var(--u)) !important;font-family:'Amiri',serif !important;font-weight:700 !important;font-size:calc(2.73 * var(--u)) !important;line-height:1 !important;white-space:nowrap !important;background:linear-gradient(180deg,#f8f3d4 0%,#efe7bb 45%,#e2d79c 100%) !important;-webkit-background-clip:text !important;background-clip:text !important;-webkit-text-fill-color:transparent !important;filter:drop-shadow(calc(.045 * var(--u)) 0 0 rgba(230,195,130,.85)) drop-shadow(calc(-.045 * var(--u)) 0 0 rgba(230,195,130,.85)) drop-shadow(0 calc(.08 * var(--u)) calc(.25 * var(--u)) rgba(0,0,0,.65)) !important}
+.mpx.mpx-list .mp-ds{position:absolute !important;left:calc(9.15 * var(--u)) !important;top:calc(7.7 * var(--u)) !important;font-family:'Amiri',serif !important;font-weight:700 !important;font-size:calc(1.6 * var(--u)) !important;line-height:1 !important;white-space:nowrap !important;color:#ede8c0 !important}
+.mpx.mpx-list .mp-bg{position:absolute !important;right:calc(1.55 * var(--u)) !important;top:calc(2.65 * var(--u)) !important;width:calc(6.8 * var(--u)) !important;height:calc(6.8 * var(--u)) !important;border-radius:50% !important;border:calc(0.15 * var(--u)) solid #f0d49a !important;display:flex !important;flex-direction:column !important;align-items:center !important;justify-content:flex-start !important;gap:0 !important;padding-top:calc(1.05 * var(--u)) !important;box-sizing:border-box !important;background:radial-gradient(circle at 50% 40%, rgba(255,214,140,.20), rgba(0,0,0,0) 74%) !important;box-shadow:0 0 calc(1.5 * var(--u)) rgba(246,214,145,.30), inset 0 0 calc(1.1 * var(--u)) rgba(246,214,145,.10) !important}
+.mpx.mpx-list .mp-bg .num{font-weight:700 !important;font-size:calc(2.0 * var(--u)) !important;line-height:.95 !important;letter-spacing:calc(-.08 * var(--u)) !important;color:#f8e8c0 !important}
+.mpx.mpx-list .mp-bg .of{font-family:'Amiri',serif !important;font-weight:700 !important;font-size:calc(1.16 * var(--u)) !important;line-height:1.2 !important;margin-top:calc(.3 * var(--u)) !important;color:#e2c79b !important}
+.mpx.mpx-list .mp-bg .pct{font-family:'Cairo',sans-serif !important;font-size:calc(0.98 * var(--u)) !important;line-height:1.2 !important;margin-top:calc(.28 * var(--u)) !important;color:#d9c096 !important}
+.mpx.mpx-list .mp-br{position:absolute !important;left:calc(1.95 * var(--u)) !important;right:calc(2.05 * var(--u)) !important;bottom:calc(1.7 * var(--u)) !important;height:calc(0.35 * var(--u)) !important;border-radius:calc(1 * var(--u)) !important;direction:ltr !important;background:rgba(226,192,132,.18) !important}
+.mpx.mpx-list .mp-br i{display:block !important;height:100% !important;border-radius:calc(1 * var(--u)) !important;background:linear-gradient(90deg,#fff6da 0%,#f0d49a 45%,#c9a45f 100%) !important;box-shadow:0 0 calc(1.3 * var(--u)) rgba(246,214,145,.88) !important}
+
+/* ===== الشاشة الثانية ===== */
+.mpx.mpx-detail{position:relative !important;width:100vw !important;height:calc(100vw * 1024 / 576) !important;overflow:hidden !important;background:
+    radial-gradient(ellipse 80% 55% at 50% 44%, rgba(0,0,0,0) 42%, rgba(0,0,0,.40) 100%),
+    #050d0a url('../assets/muse-pixel/bg.png') center / cover no-repeat !important;font-family:'Cairo',system-ui,sans-serif !important}
+.mpx.mpx-detail .mp-pn{position:absolute !important;left:calc(8.3 * var(--u)) !important;top:calc(11.2 * var(--u)) !important;width:calc(41 * var(--u)) !important;height:calc(77.8 * var(--u)) !important;border-radius:calc(2.8 * var(--u)) !important;z-index:1 !important;background:
+    radial-gradient(ellipse 62% 26% at 16% 5%, rgba(255,228,175,.10), rgba(0,0,0,0) 72%),
+    linear-gradient(178deg, rgba(15,38,30,.86) 0%, rgba(8,22,17,.62) 42%, rgba(6,17,13,.72) 100%) !important;border:calc(.1 * var(--u)) solid rgba(230,198,140,.09) !important;box-shadow:0 0 calc(5 * var(--u)) rgba(0,0,0,.28) !important}
+.mpx.mpx-detail /* status bar */
+
+
+
+
+/* title */
+.mp-tt{position:absolute !important;top:calc(17.4 * var(--u)) !important;left:0 !important;right:0 !important;margin:0 !important;text-align:center !important;font-family:'Amiri',serif !important;font-weight:700 !important;font-size:calc(3.5 * var(--u)) !important;line-height:1 !important;background:linear-gradient(180deg,#fbf0cd 0%,#ead0a0 55%,#c9a463 100%) !important;-webkit-background-clip:text !important;background-clip:text !important;-webkit-text-fill-color:transparent !important;filter:drop-shadow(0 calc(.2 * var(--u)) calc(1 * var(--u)) rgba(214,168,92,.25)) !important;z-index:2 !important}
+.mpx.mpx-detail /* card */
+.mp-cd{position:absolute !important;left:calc(8.5 * var(--u)) !important;top:calc(25.2 * var(--u)) !important;width:calc(40.4 * var(--u)) !important;height:calc(50.5 * var(--u)) !important;z-index:2 !important;border-radius:calc(2.6 * var(--u)) !important;border:calc(.1 * var(--u)) solid rgba(226,192,132,.5) !important;background:linear-gradient(180deg,rgba(12,34,26,.9) 0%,rgba(6,20,15,.93) 100%) !important;box-shadow:0 0 calc(3 * var(--u)) rgba(0,0,0,.55), inset 0 0 calc(4 * var(--u)) rgba(196,156,90,.05) !important}
+.mpx.mpx-detail .mp-cd::before{content:'' !important;position:absolute !important;inset:calc(1.05 * var(--u)) !important;border-radius:calc(2 * var(--u)) !important;border:calc(.1 * var(--u)) solid rgba(226,192,132,.2) !important}
+.mpx.mpx-detail .mp-cd .mp-gl{position:absolute !important;inset:0 !important;border-radius:inherit !important;pointer-events:none !important;background:radial-gradient(ellipse 62% 36% at 50% 32%, rgba(230,190,115,.18), rgba(0,0,0,0) 72%) !important}
+.mpx.mpx-detail .mp-dk{position:absolute !important;left:calc(3.6 * var(--u)) !important;right:calc(3.6 * var(--u)) !important;top:calc(8.86 * var(--u)) !important;text-align:center !important;font-family:'Amiri',serif !important;font-weight:700 !important;font-size:calc(3.9 * var(--u)) !important;line-height:1.25 !important;background:linear-gradient(180deg,#fffdf2 0%,#f9ecc9 55%,#efd7a4 100%) !important;-webkit-background-clip:text !important;background-clip:text !important;-webkit-text-fill-color:transparent !important;filter:drop-shadow(0 calc(.1 * var(--u)) calc(.8 * var(--u)) rgba(0,0,0,.55)) !important}
+.mpx.mpx-detail .mp-ds{position:absolute !important;left:calc(3.6 * var(--u)) !important;right:calc(3.6 * var(--u)) !important;top:calc(15.3 * var(--u)) !important;text-align:center !important;font-size:calc(1.45 * var(--u)) !important;color:#cbae80 !important}
+.mpx.mpx-detail /* progress ring */
+.mp-rg{position:absolute !important;left:calc(12.8 * var(--u)) !important;top:calc(22.3 * var(--u)) !important;width:calc(15 * var(--u)) !important;height:calc(15 * var(--u)) !important}
+.mpx.mpx-detail .mp-rg svg{display:block !important;width:100% !important;height:100% !important}
+.mpx.mpx-detail .mp-rn{position:absolute !important;left:0 !important;right:0 !important;top:calc(5.9 * var(--u)) !important;text-align:center !important;direction:ltr !important;font-size:calc(2.2 * var(--u)) !important;font-weight:600 !important;color:#f8e8c2 !important;letter-spacing:.01em !important}
+.mpx.mpx-detail .mp-rc{position:absolute !important;left:0 !important;right:0 !important;top:calc(9.1 * var(--u)) !important;text-align:center !important;font-size:calc(1.4 * var(--u)) !important;color:#d3b98d !important}
+.mpx.mpx-detail /* linear progress */
+.mp-tr{position:absolute !important;left:calc(4.6 * var(--u)) !important;right:calc(4.6 * var(--u)) !important;top:calc(42.6 * var(--u)) !important;height:calc(.3 * var(--u)) !important;border-radius:calc(1 * var(--u)) !important;direction:ltr !important;background:rgba(226,192,132,.2) !important}
+.mpx.mpx-detail .mp-tr i{display:block !important;height:100% !important;width:47% !important;border-radius:calc(1 * var(--u)) !important;background:linear-gradient(90deg,#fdf3d6 0%,#e8c795 55%,#c8a466 100%) !important;box-shadow:0 0 calc(.9 * var(--u)) rgba(240,205,140,.6) !important}
+.mpx.mpx-detail .mp-tl{position:absolute !important;top:calc(44.2 * var(--u)) !important;font-size:calc(1.3 * var(--u)) !important;color:#cbae80 !important}
+.mpx.mpx-detail .mp-tl.l{left:calc(4.6 * var(--u)) !important}
+.mpx.mpx-detail .mp-tl.r{right:calc(4.6 * var(--u)) !important}
+.mpx.mpx-detail /* buttons */
+.mp-bt{position:absolute !important;top:calc(81.2 * var(--u)) !important;z-index:2 !important;height:calc(4.4 * var(--u)) !important;border-radius:calc(2.2 * var(--u)) !important;display:flex !important;align-items:center !important;justify-content:center !important;font-size:calc(1.66 * var(--u)) !important;font-weight:700 !important;text-decoration:none !important}
+.mpx.mpx-detail .mp-bt.primary{left:calc(10.5 * var(--u)) !important;width:calc(16.8 * var(--u)) !important;color:#2a230f !important;background:linear-gradient(180deg,#fae6b6 0%,#eccb95 55%,#dcb676 100%) !important;box-shadow:0 0 calc(2 * var(--u)) rgba(226,186,110,.38) !important}
+.mpx.mpx-detail .mp-bt.ghost{left:calc(30.1 * var(--u)) !important;width:calc(17.2 * var(--u)) !important;color:#f0ddb0 !important;border:calc(.1 * var(--u)) solid rgba(226,192,132,.55) !important;background:linear-gradient(180deg,rgba(12,34,26,.55),rgba(6,20,15,.65)) !important}
+/* ===== تكييف مع التطبيق ===== */
+.mpx-on #view-home,.mpx-on #view-section{padding:0 !important;background:#040a08 !important}
+.mpx-on #view-home .ms-hero,.mpx-on #view-home .msl-top,.mpx-on #view-home .msl-list{display:none !important}
+.mpx-on #view-section > .card,.mpx-on #view-section > .iconbtn{display:none !important}
+.mpx .mpx-hit{position:absolute !important;inset:0 !important;z-index:4 !important;background:transparent !important;border:0 !important}
+.mpx.mpx-list .dhikr{white-space:normal !important;display:-webkit-box !important;-webkit-line-clamp:2 !important;-webkit-box-orient:vertical !important;overflow:hidden !important}
+.mpx.mpx-detail .dhikr{display:-webkit-box !important;-webkit-line-clamp:6 !important;-webkit-box-orient:vertical !important;overflow:hidden !important}
+.mpx .card{cursor:pointer !important}
+
+/* ===== ضبط النصوص على نصوص التطبيق الحقيقية ===== */
+.mpx .dhikr{border:0 !important;padding:0 !important;box-shadow:none !important;text-decoration:none !important}
+.mpx .dsub{border:0 !important;padding:0 !important;background:none !important}
+.mpx.mpx-list .card{overflow:hidden !important}
+.mpx.mpx-list .body{left:calc(6.2 * var(--u)) !important;right:calc(10.2 * var(--u)) !important}
+.mpx.mpx-list .dhikr{font-size:calc(2.15 * var(--u)) !important;line-height:1.35 !important}
+.mpx.mpx-list .dsub{font-size:calc(1.15 * var(--u)) !important;margin-top:calc(.35 * var(--u)) !important;white-space:nowrap !important;overflow:hidden !important;text-overflow:ellipsis !important}
+.mpx.mpx-detail .dhikr{font-size:calc(2.9 * var(--u)) !important;line-height:1.35 !important}
+.mpx.mpx-detail .dsub{font-size:calc(1.35 * var(--u)) !important}
+
+.mpx .mp-dk,.mpx .mp-tt{font-family:'Scheherazade New','Amiri',serif !important;font-weight:400 !important}
+.mpx.mpx-list .mp-tt{font-size:calc(4.6 * var(--u)) !important}
+.mpx.mpx-detail .mp-tt{font-size:calc(3.8 * var(--u)) !important}
+.mpx.mpx-list .mp-dk{font-size:calc(2.5 * var(--u)) !important;line-height:1.45 !important;display:-webkit-box !important;-webkit-line-clamp:2 !important;-webkit-box-orient:vertical !important;overflow:hidden !important;white-space:normal !important}
+.mpx.mpx-detail .mp-dk{font-size:calc(3.35 * var(--u)) !important;line-height:1.4 !important;display:-webkit-box !important;-webkit-line-clamp:6 !important;-webkit-box-orient:vertical !important;overflow:hidden !important}
+.mpx .mp-ds{display:block !important;width:100% !important;border:0 !important;padding:0 !important;background:none !important}
+.mpx.mpx-list .mp-ds{font-size:calc(1.15 * var(--u)) !important;margin-top:calc(.35 * var(--u)) !important;white-space:nowrap !important;overflow:hidden !important;text-overflow:ellipsis !important}
+.mpx.mpx-detail .mp-ds{font-size:calc(1.35 * var(--u)) !important}
+.mpx.mpx-list .mp-bd{left:calc(6.2 * var(--u)) !important;right:calc(10.2 * var(--u)) !important}
+.mpx.mpx-list .mp-cd{overflow:hidden !important}
+
+/* ===== إصلاح وضوح نص الذكر في القائمة (بدون تدرّج يقصّ النص) ===== */
+.mpx.mpx-list .mp-dk,.mpx.mpx-list .dhikr{background:none !important;-webkit-background-clip:border-box !important;background-clip:border-box !important;-webkit-text-fill-color:#f8ecd0 !important;color:#f8ecd0 !important;filter:none !important;text-shadow:0 1px 6px rgba(0,0,0,.6) !important}
+
+/* ===== ضبط هندسة كارت القائمة على مقاس الموك-أب ===== */
+.mpx.mpx-list .mp-tt{font-size:calc(4.35 * var(--u)) !important}
+.mpx.mpx-list .mp-bd{position:absolute !important;left:calc(9.15 * var(--u)) !important;right:calc(9.6 * var(--u)) !important;top:calc(2.2 * var(--u)) !important;height:calc(6.4 * var(--u)) !important;width:auto !important;overflow:hidden !important;display:block !important}
+.mpx.mpx-list .mp-dk{position:static !important;left:auto !important;right:auto !important;top:auto !important;width:100% !important;font-size:calc(2.35 * var(--u)) !important;line-height:1.25 !important;display:-webkit-box !important;-webkit-line-clamp:2 !important;-webkit-box-orient:vertical !important;overflow:hidden !important;white-space:normal !important;text-align:right !important;margin:0 !important}
+.mpx.mpx-list .mp-ds{position:static !important;left:auto !important;right:auto !important;top:auto !important;width:100% !important;font-size:calc(1.5 * var(--u)) !important;line-height:1.3 !important;margin-top:calc(.55 * var(--u)) !important;white-space:nowrap !important;overflow:hidden !important;text-overflow:ellipsis !important;color:#ede8c0 !important;display:block !important}
+
+/* ===== إلغاء حشو main العلوي (30px) عشان الشاشة تبدأ من أول البكسل ===== */
+.mpx{margin-top:-30px !important}
+
+/* ===== ضبط نهائي لارتفاع نص الكارت (سطرين + سطر الوصف) ===== */
+.mpx.mpx-list .mp-bd{top:calc(3.1 * var(--u)) !important;height:calc(7.9 * var(--u)) !important}
+.mpx.mpx-list .mp-dk{line-height:1.2 !important}
+.mpx.mpx-list .mp-ds{margin-top:calc(.25 * var(--u)) !important}
