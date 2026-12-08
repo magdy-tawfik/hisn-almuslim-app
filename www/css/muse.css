@@ -693,3 +693,24 @@ html[data-skin="muse"] #view-ms-wird{padding-top:96px !important}
 
 .nums{display:inline-flex !important;align-items:baseline !important;gap:5px !important;direction:ltr !important;unicode-bidi:isolate !important}
 .nums b{font-weight:400 !important;opacity:.55 !important;font-size:.9em !important}
+
+/* ===== شريط علوي رفيع فوق الزخرفة ===== */
+#ms-topbar{position:fixed;top:0;left:0;right:0;height:56px;z-index:70;pointer-events:none;
+  background:linear-gradient(180deg,rgba(4,10,8,.95) 0%,rgba(4,10,8,.74) 62%,rgba(4,10,8,0) 100%);
+  border-bottom:1px solid rgba(214,178,96,.10)}
+html[data-skin="muse"] .view{padding-top:56px !important}
+html[data-skin="muse"] .msl-hero{padding-top:38px !important}
+html[data-skin="muse"] .msd-head{position:fixed !important;top:0 !important;left:0 !important;right:0 !important;height:56px !important;
+  z-index:71 !important;padding:0 12px !important;display:flex !important;align-items:center !important;justify-content:space-between !important;background:transparent !important}
+html[data-skin="muse"] .msd-head h2{font-size:21px !important}
+html[data-skin="muse"] #view-section{padding-top:0 !important}
+html[data-skin="muse"] #view-section .msd-card{margin-top:62px !important}
+html[data-skin="muse"] #view-ms-wird .msl-top{position:fixed !important;top:0 !important;left:0 !important;right:0 !important;height:56px !important;
+  z-index:71 !important;padding:0 12px !important;display:flex !important;align-items:center !important;margin:0 !important}
+html[data-skin="muse"] #view-ms-wird .msl-top .msl-ic{width:36px !important;height:36px !important}
+
+/* ===== شريط علوي أقوى فوق الزخرفة ===== */
+#ms-topbar{height:62px !important;border-bottom:0 !important;
+  background:linear-gradient(180deg,rgba(4,10,8,.985) 0%,rgba(4,10,8,.95) 62%,rgba(4,10,8,.72) 84%,rgba(4,10,8,0) 100%) !important}
+html[data-skin="muse"] .msd-head{height:62px !important}
+html[data-skin="muse"] #view-section .msd-card{margin-top:68px !important}

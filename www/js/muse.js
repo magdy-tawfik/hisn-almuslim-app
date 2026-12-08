@@ -101,7 +101,7 @@
         '<button onclick="statsOpen()"><span>إحصائياتي</span><b style="color:rgba(201,162,74,.85);font-weight:400">›</b></button>' +
         '<button onclick="wirdOpen()"><span>وردي اليومي</span><b style="color:rgba(201,162,74,.85);font-weight:400">›</b></button>' +
       '</div>' +
-      '<div class="ms-set-card"><div class="ms-row"><span>عن التطبيق<small>حصن المسلم — أذكار وقرآن · يعمل بدون إنترنت</small></span><b style="color:#f3dfa9;font-size:13px;font-weight:600">٣٫٩</b></div>' +
+      '<div class="ms-set-card"><div class="ms-row"><span>عن التطبيق<small>حصن المسلم — أذكار وقرآن · يعمل بدون إنترنت</small></span><b style="color:#f3dfa9;font-size:13px;font-weight:600">٤٫٠</b></div>' +
       '<div class="ms-row"><span>الهوية<small>زمردي وأرابيسك ذهبي</small></span><b style="color:rgba(214,196,150,.8);font-size:12.5px;font-weight:400">ميوز</b></div></div>';
   }
   function notifOn(){ try { var o = ls('notif:v1') || ls('notifs:v1'); if (o && typeof o.enabled === 'boolean') return o.enabled; } catch(e){} var b = document.getElementById('notif-master'); if (b) return !!b.checked; return true; }
@@ -205,12 +205,8 @@
     dots:'<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg>'
   };
   function nums(a,b){ return '<span class="nums"><span>' + a + '</span><b>/</b><span>' + b + '</span></span>'; }
-  function topBar(){
-    return '<div class="msl-top">' +
-      '<button class="msl-ic" aria-label="المفضلة" onclick="showView(\'favorites\')">' + ICO.heart + '</button>' +
-      '<button class="msl-ic" aria-label="وردي" onclick="msWirdOpen()">' + ICO.ring + '</button>' +
-    '</div>';
-  }
+  function topBar(){ return ""; }
+
   var oldHome = homeHTML;
   homeHTML = function(){ return topBar() + oldHome(); };
 
@@ -295,6 +291,26 @@
   window.msGoto = function(i){ idxMap[curSection()] = i; renderSectionMuse(); };
   window.msMenu = function(){ var m = document.getElementById('msd-menu'); if (m) m.classList.toggle('on'); };
   window.renderSection = renderSectionMuse;
+  /* شريط علوي رفيع فوق الزخرفة + عناصر الدرج */
+  function ensureTopbar(){
+    if (document.getElementById('ms-topbar')) return;
+    var d = document.createElement('div'); d.id = 'ms-topbar'; document.body.appendChild(d);
+  }
+  function ensureDrawerExtras(){
+    var dr = document.getElementById('hd-drawer'); if (!dr) return;
+    if (document.getElementById('ms-dr-extra')) return;
+    var body = dr.querySelector('.hd-body'); if (!body) return;
+    var sec = document.createElement('div'); sec.className = 'hd-sec'; sec.id = 'ms-dr-extra';
+    sec.innerHTML = '<h4>المفضلة والورد</h4><div class="hd-row">' +
+      '<button onclick="showView(\'favorites\')">★ المفضلة</button>' +
+      '<button onclick="msWirdOpen()">◔ وردي</button></div>';
+    body.insertBefore(sec, body.firstChild);
+  }
+  window.msDrawerExtras = ensureDrawerExtras;
+  document.addEventListener('click', function(e){ if (e.target.closest && e.target.closest('#menu-btn')) setTimeout(ensureDrawerExtras, 30); }, true);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ ensureTopbar(); setTimeout(ensureDrawerExtras, 800); });
+  else { ensureTopbar(); setTimeout(ensureDrawerExtras, 800); }
+
   var _show = window.showView;
   window.showView = function(v){
     var r = _show.apply(this, arguments);
