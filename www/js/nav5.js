@@ -6,7 +6,7 @@
     ['adhkar', 'الأذكار', "showView('hisn')", '<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><circle cx="5" cy="7" r="1.7"/><circle cx="5" cy="12" r="1.7"/><circle cx="5" cy="17" r="1.7"/><rect x="9" y="5.6" width="12" height="2.8" rx="1.4"/><rect x="9" y="10.6" width="12" height="2.8" rx="1.4"/><rect x="9" y="15.6" width="12" height="2.8" rx="1.4"/></svg>' ],
     ['settings', 'الإعدادات', 'msSettingsOpen()', '<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M12 8.4a3.6 3.6 0 1 0 0 7.2 3.6 3.6 0 0 0 0-7.2z"/><path d="M20.3 13.5a8.6 8.6 0 0 0 0-3l1.5-1.1-1.9-3.3-1.7.7a8.4 8.4 0 0 0-2.6-1.5L15.2 3.4h-3.8l-.4 1.9a8.4 8.4 0 0 0-2.6 1.5l-1.7-.7-1.9 3.3 1.5 1.1a8.6 8.6 0 0 0 0 3l-1.5 1.1 1.9 3.3 1.7-.7a8.4 8.4 0 0 0 2.6 1.5l.4 1.9h3.8l.4-1.9a8.4 8.4 0 0 0 2.6-1.5l1.7.7 1.9-3.3-1.5-1.1z" fill-rule="evenodd"/></svg>' ]
   ];
-  var MAP = { home:'home', hisn:'adhkar', section:'adhkar', favorites:'', 'ms-wird':'', 'ms-settings':'settings', prayer:'settings', calendar:'adhkar', stats:'adhkar', wird:'adhkar', quran:'adhkar', reader:'adhkar' };
+  var MAP = { home:'home', hisn:'adhkar', section:'adhkar', favorites:'', 'ms-wird':'', 'ms-settings':'settings', prayer:'settings', calendar:'adhkar', stats:'adhkar', wird:'adhkar',  };
   function build(){
     var nav = document.querySelector('nav'); if (!nav) return;
     nav.classList.add('nav5');
@@ -26,15 +26,12 @@
     window.showView = function(v){ var r = o.apply(this, arguments); mark(v); return r; };
     try { (0, eval)('showView = window.showView'); } catch(e){}
   }
-  var mp = window.mushafOpenPage;
-  function init(){ build(); hook(); if (typeof window.mushafOpenPage === 'function'){ var m = window.mushafOpenPage; window.mushafOpenPage = function(){ var r = m.apply(this, arguments); setTimeout(function(){ mark('quran'); }, 0); return r; }; }
-    window.addEventListener('resize', function(){ var a = document.querySelector('.view.active'); mark(a ? a.id.replace('view-','') : 'home'); }); }
+  function init(){ build(); hook();     window.addEventListener('resize', function(){ var a = document.querySelector('.view.active'); mark(a ? a.id.replace('view-','') : 'home'); }); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 
   /* ---------- شاشة الترحيب ---------- */
   var SL = [
     ['أذكار الصباح والمساء', 'حصنك اليومي من الكتاب والسنة، بالعدّ والتذكير.', I('<path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4Z"/><path d="M18 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8Z"/>')],
-    ['مصحف كامل', 'ستمائة وأربع صفحات بخط المصحف، وتفسير، وتلاوة.', I('<path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5Z"/><path d="M12 6v13"/>')],
     ['مواقيت الصلاة والقبلة', 'مواقيت دقيقة لمدينتك، وتنبيه قبل كل صلاة.', I('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>')]
   ];
   function onboard(){

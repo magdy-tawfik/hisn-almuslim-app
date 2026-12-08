@@ -18,7 +18,7 @@
       '<div class="kh-dhikr"><div class="kh-lbl">ذكر اليوم</div><div class="kh-ar">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ</div><button class="kh-btn" onclick="openSection(\'morning\')">ابدأ أذكار الصباح</button></div>' +
       '<div class="kh-art" onclick="showView(\'quran\')"><span class="kh-img"><svg viewBox="0 0 72 72" width="72" height="72"><defs><linearGradient id="khg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb020"/><stop offset="1" stop-color="#ff8a00"/></linearGradient></defs><rect width="72" height="72" fill="url(#khg)"/><circle cx="52" cy="18" r="6" fill="#fff" opacity=".8"/><path d="M36 22c6 4 9 8 9 13H27c0-5 3-9 9-13zM22 56V42h28v14zM18 56V30h4v26zM50 56V30h4v26z" fill="#fff" opacity=".92"/></svg></span><div><b>تابع قراءتك</b><small>المصحف الورقي، يكمل من آخر صفحة</small></div></div>' +
       '<div class="kh-sec">اختصارات</div>' +
-      [['وردي اليومي','sun',"wirdOpen()"],['عداد التسبيح','bead',"tasbihOpen()"],['إحصائياتي','chart',"statsOpen()"]].map(function(t){ return '<button class="kh-li" onclick="' + t[2] + '"><span class="kh-ic sm">' + ic(t[1]) + '</span><span>' + t[0] + '</span><i>‹</i></button>'; }).join('');
+      [['عداد التسبيح','bead',"tasbihOpen()"],['إحصائياتي','chart',"statsOpen()"]].map(function(t){ return '<button class="kh-li" onclick="' + t[2] + '"><span class="kh-ic sm">' + ic(t[1]) + '</span><span>' + t[0] + '</span><i>‹</i></button>'; }).join('');
     var ds = h.querySelector('.date-strip'); ds.parentNode.insertBefore(d, ds.nextSibling);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();

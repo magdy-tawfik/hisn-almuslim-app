@@ -1,10 +1,10 @@
 /* الرئيسية المقفولة: القرآن، المصحف الورقي، الأذكار، المواقيت والقبلة. الباقي في درج جانبي. */
 (function(){
-  var KEEP = ["showView('quran')", "location.href='mushaf.html'", "showView('hisn')", "showView('prayer')", "location.href='qibla.html'"];
+  var KEEP = ["showView('hisn')", "showView('prayer')", "location.href='qibla.html'"];
   var GROUPS = [
-    ['الأذكار والعبادة', ["openSection('morning')", "openSection('evening')", "openSection('salawat')", 'afterPrayerOpen()', 'situOpen()', 'dailyVerseOpen()', 'openFriday()', 'wirdOpen()', 'tasbihOpen()', 'comfortOpen()', 'fiqhOpen()', 'umrahOpen()', 'wordsOpen()']],
+    ['الأذكار والعبادة', ["openSection('morning')", "openSection('evening')", "openSection('salawat')", 'afterPrayerOpen()', 'situOpen()', 'openFriday()', 'tasbihOpen()', 'comfortOpen()', 'fiqhOpen()', 'umrahOpen()', 'wordsOpen()']],
     ['الأدعية', ['qduaOpen()', 'openDuas()', 'mawaqifOpen()', "ruqyahOpen('menu')"]],
-    ['تعلّم وتابع', ['asmaOpen()', 'siraOpen()', 'hifzOpen()', "showView('dalail')", "showView('calendar')", 'statsOpen()']]
+    ['تعلّم وتابع', ['asmaOpen()', 'siraOpen()', "showView('dalail')", "showView('calendar')", 'statsOpen()']]
   ];
   var dr, bd;
   function open(){ dr.classList.add('open'); bd.classList.add('open'); document.body.classList.add('dr-lock'); }
@@ -13,12 +13,7 @@
     var home = document.getElementById('view-home'); if (!home || document.getElementById('hd-drawer')) return;
     var all = [].slice.call(home.querySelectorAll('button.tile'));
     var by = {}; all.forEach(function(b){ by[b.getAttribute('onclick')] = b; });
-    // بلاطة القرآن الكريم تفتح المصحف الورقي (أو آخر صفحة)؛ بلاطة المصحف القديمة تُحذف
-    var qb = by["showView('quran')"], mb = by["location.href='mushaf.html'"];
-    if (mb){ mb.remove(); delete by["location.href='mushaf.html'"]; }
-    if (qb){ qb.setAttribute('onclick', 'quranHome()'); by['quranHome()'] = qb; delete by["showView('quran')"];
-      var t = qb.querySelector('.tile-sub'); if (t) t.textContent = 'المصحف الورقي — ٦٠٤ صفحة، ويكمل من آخر صفحة'; }
-    var keep = ['quranHome()', "showView('hisn')", "showView('prayer')", "location.href='qibla.html'"];
+    var keep = ["showView('hisn')", "showView('prayer')", "location.href='qibla.html'"];
     // شبكة صغيرة للمواقيت والقبلة
     var grid = document.createElement('div'); grid.className = 'tile-grid hd-two';
     var anchor = by["showView('hisn')"];
@@ -27,8 +22,8 @@
     // الدرج
     bd = document.createElement('div'); bd.id = 'hd-backdrop'; bd.onclick = close;
     dr = document.createElement('aside'); dr.id = 'hd-drawer'; dr.setAttribute('aria-label', 'القائمة');
-    var h = '<div class="hd-head"><b>كل الأقسام</b><button class="hd-x" aria-label="إغلاق">✕</button></div><div class="hd-body"><button class="hd-search" onclick="openGlobalSearch()">🔍 بحث في الآيات والأذكار</button>';
-    dr.innerHTML = h + '<button class="hd-search" onclick="location.href=\'hadith.html\'">📖 الحديث — الأربعون النووية والقدسية والكتب الستة</button>'+pinBtn()+'</div>';
+    var h = '<div class="hd-head"><b>كل الأقسام</b><button class="hd-x" aria-label="إغلاق">✕</button></div><div class="hd-body">';
+    dr.innerHTML = h + '<button class="hd-search" onclick="location.href=\'hadith.html\'">📖 الحديث — الأربعون النووية والقدسية والكتب الستة</button></div>';
     var body = dr.querySelector('.hd-body'), used = {};
     GROUPS.forEach(function(g){
       var sec = document.createElement('div'); sec.className = 'hd-sec'; sec.innerHTML = '<h4>' + g[0] + '</h4>';
@@ -38,7 +33,6 @@
     var rest = all.filter(function(b){ var k = b.getAttribute('onclick'); return !used[k] && keep.indexOf(k) < 0 && k !== 'openGlobalSearch()'; });
     var gs = by['openGlobalSearch()']; if (gs) gs.style.display = 'none';
     if (rest.length){ var s2 = document.createElement('div'); s2.className = 'hd-sec'; s2.innerHTML = '<h4>أقسام أخرى</h4>'; rest.forEach(function(b){ s2.appendChild(b); }); body.appendChild(s2); }
-    var idx = document.createElement('div'); idx.className = 'hd-sec'; idx.innerHTML = '<h4>القرآن</h4><div class="hd-row"><button onclick="showView(\'quran\')">فهرس السور (٢٦٦٦ ← النص)</button></div>'.replace(' (٢٦٦٦ ← النص)', ''); body.insertBefore(idx, body.children[1]);
     var tools = document.createElement('div'); tools.className = 'hd-sec'; tools.innerHTML = '<h4>المظهر</h4><div class="hd-row"><button data-b="night-btn">🌙 وضع الليل الهادئ</button><button data-b="theme-btn">◐ فاتح / داكن</button></div>';
     body.appendChild(tools);
     document.body.appendChild(bd); document.body.appendChild(dr);
