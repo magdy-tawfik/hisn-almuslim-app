@@ -468,3 +468,10 @@ html[data-skin="muse"] #d1-tabs>*{font-size:13px !important;padding:9px 16px !im
 html[data-skin="muse"] .frappe-chart .bar,
 html[data-skin="muse"] .frappe-chart rect.bar{fill:#e3c078 !important}
 html[data-skin="muse"] .donut-start{color:#e3c078 !important}
+
+/* ---------- ضبط المسافات: عناوين تحت الزخرفة + آخر عنصر فوق الناف بار ---------- */
+html[data-skin="muse"] .ms-hero{padding-top:28px !important}
+html[data-skin="muse"] .page-title{margin-top:24px !important}
+html[data-skin="muse"] main{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 112px) !important}
+html[data-skin="muse"] #view-ms-settings{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 112px) !important}
+html[data-skin="muse"] .ms-links{margin-bottom:8px !important}
