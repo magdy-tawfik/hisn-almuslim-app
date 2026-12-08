@@ -2,12 +2,11 @@
 (function(){
   var I = function(p){ return '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + p + '</svg>'; };
   var TABS = [
-    ['home', 'الرئيسية', "showView('home')", I('<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/>')],
-    ['adhkar', 'الأذكار', "showView('hisn')", I('<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M8 8h7M8 12h7"/>')],
-    ['fav', 'المفضلة', "showView('favorites')", I('<path d="M12 20s-7-4.4-7-9.3A4 4 0 0 1 12 8a4 4 0 0 1 7 2.7C19 15.6 12 20 12 20z"/>')],
-    ['settings', 'الإعدادات', 'msSettingsOpen()', I('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/>')]
+    ['home', 'الرئيسية', "showView('home')", '<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M12 3 2.6 11.1c-.3.3-.1.9.3.9h1.6V20a1 1 0 0 0 1 1h4.1v-5.4h4.8V21h4.1a1 1 0 0 0 1-1v-8h1.6c.4 0 .6-.6.3-.9L12 3z"/></svg>' ],
+    ['adhkar', 'الأذكار', "showView('hisn')", '<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><circle cx="5" cy="7" r="1.7"/><circle cx="5" cy="12" r="1.7"/><circle cx="5" cy="17" r="1.7"/><rect x="9" y="5.6" width="12" height="2.8" rx="1.4"/><rect x="9" y="10.6" width="12" height="2.8" rx="1.4"/><rect x="9" y="15.6" width="12" height="2.8" rx="1.4"/></svg>' ],
+    ['settings', 'الإعدادات', 'msSettingsOpen()', '<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M12 8.4a3.6 3.6 0 1 0 0 7.2 3.6 3.6 0 0 0 0-7.2z"/><path d="M20.3 13.5a8.6 8.6 0 0 0 0-3l1.5-1.1-1.9-3.3-1.7.7a8.4 8.4 0 0 0-2.6-1.5L15.2 3.4h-3.8l-.4 1.9a8.4 8.4 0 0 0-2.6 1.5l-1.7-.7-1.9 3.3 1.5 1.1a8.6 8.6 0 0 0 0 3l-1.5 1.1 1.9 3.3 1.7-.7a8.4 8.4 0 0 0 2.6 1.5l.4 1.9h3.8l.4-1.9a8.4 8.4 0 0 0 2.6-1.5l1.7.7 1.9-3.3-1.5-1.1z" fill-rule="evenodd"/></svg>' ]
   ];
-  var MAP = { home:'home', hisn:'adhkar', section:'adhkar', favorites:'fav', 'ms-settings':'settings', prayer:'settings', calendar:'adhkar', stats:'adhkar', wird:'adhkar', quran:'adhkar', reader:'adhkar' };
+  var MAP = { home:'home', hisn:'adhkar', section:'adhkar', favorites:'', 'ms-wird':'', 'ms-settings':'settings', prayer:'settings', calendar:'adhkar', stats:'adhkar', wird:'adhkar', quran:'adhkar', reader:'adhkar' };
   function build(){
     var nav = document.querySelector('nav'); if (!nav) return;
     nav.classList.add('nav5');

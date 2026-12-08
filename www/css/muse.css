@@ -475,3 +475,206 @@ html[data-skin="muse"] .page-title{margin-top:24px !important}
 html[data-skin="muse"] main{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 112px) !important}
 html[data-skin="muse"] #view-ms-settings{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 112px) !important}
 html[data-skin="muse"] .ms-links{margin-bottom:8px !important}
+
+/* ====== الرئيسية: قائمة أذكار مطابقة للموك-أب ====== */
+html[data-skin="muse"] #ms-home{padding:0 !important}
+html[data-skin="muse"] .msl-hero{text-align:center;padding:34px 0 0}
+html[data-skin="muse"] .msl-hero h1{
+  margin:0;font-family:"Scheherazade New","Amiri",serif;font-size:46px;line-height:1.05;font-weight:700;
+  background:var(--ms-gold-text);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 10px rgba(201,162,74,.25));
+}
+html[data-skin="muse"] .msl-hero p{margin:6px 0 0;font-size:18px;color:rgba(214,196,150,.78);font-family:"Scheherazade New","Amiri",serif}
+html[data-skin="muse"] .msl-list{
+  display:flex;flex-direction:column;align-items:center;gap:15px;
+  padding:22px 0 130px;margin:0;
+}
+html[data-skin="muse"] .msl-card{
+  position:relative;width:60%;max-width:340px;min-height:97px;box-sizing:border-box;
+  border:1px solid rgba(201,162,74,.5);border-radius:16px;padding:12px 10px 18px;
+  background:linear-gradient(135deg,rgba(24,64,48,.62) 0%,rgba(10,34,25,.72) 55%,rgba(8,28,21,.8) 100%);
+  box-shadow:0 10px 26px rgba(0,0,0,.35),inset 0 1px 0 rgba(249,236,196,.08),0 0 18px rgba(201,162,74,.10);
+  text-align:right;overflow:hidden;font:inherit;color:inherit;
+}
+html[data-skin="muse"] .msl-card::before{
+  content:"";position:absolute;inset:4px;border:1px solid rgba(201,162,74,.22);border-radius:12px;pointer-events:none;
+}
+html[data-skin="muse"] .msl-card::after{
+  content:"";position:absolute;top:-30px;left:-20px;width:120px;height:120px;border-radius:50%;
+  background:radial-gradient(circle,rgba(240,215,154,.16),transparent 70%);pointer-events:none;
+}
+html[data-skin="muse"] .msl-med{
+  position:absolute;left:8px;top:10px;bottom:18px;width:46px;display:flex;align-items:center;justify-content:center;
+}
+html[data-skin="muse"] .msl-med::before{
+  content:"";position:absolute;left:50%;top:-12px;bottom:-10px;width:1px;
+  background:linear-gradient(180deg,rgba(201,162,74,.05),rgba(201,162,74,.55),rgba(201,162,74,.05));
+}
+html[data-skin="muse"] .msl-med svg{position:relative;z-index:1}
+html[data-skin="muse"] .msl-body{display:block;margin:0 78px 0 54px}
+html[data-skin="muse"] .msl-ar{
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  font-family:"Scheherazade New","Amiri",serif;font-size:20px;line-height:1.6;color:#f3dfa9;font-weight:700;
+}
+html[data-skin="muse"] .msl-times{
+  display:block;margin-top:2px;font-family:"Scheherazade New","Amiri",serif;font-size:13px;color:rgba(214,196,150,.72);
+}
+html[data-skin="muse"] .msl-ring{
+  position:absolute;right:9px;top:11px;width:70px;height:70px;border-radius:50%;
+  border:1.4px solid rgba(201,162,74,.8);display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 50% 45%,rgba(240,215,154,.10),transparent 70%);
+  box-shadow:0 0 14px rgba(201,162,74,.18),inset 0 0 12px rgba(0,0,0,.35);
+}
+html[data-skin="muse"] .msl-ring b{font-family:"Readex Pro",sans-serif;font-size:20px;line-height:1;color:#f9ecc4}
+html[data-skin="muse"] .msl-ring i{font-style:normal;font-size:9.5px;color:rgba(240,215,154,.9);margin-top:2px}
+html[data-skin="muse"] .msl-ring em{font-style:normal;font-size:9.5px;color:rgba(214,196,150,.85);margin-top:1px}
+html[data-skin="muse"] .msl-prog{
+  position:absolute;left:10px;right:10px;bottom:9px;height:3px;border-radius:2px;background:rgba(201,162,74,.18);overflow:hidden;
+}
+html[data-skin="muse"] .msl-prog i{display:block;height:100%;border-radius:2px;background:linear-gradient(90deg,#a8813a,#f9ecc4)}
+html[data-skin="muse"] .msl-card.done{border-color:rgba(201,162,74,.72)}
+
+/* ====== ضبط مقاسات الرئيسية على الموك-أب ====== */
+html[data-skin="muse"] .msl-list{margin:0 -16px !important;padding:22px 0 130px !important}
+html[data-skin="muse"] .msl-card{width:60% !important;max-width:247px !important;min-height:97px !important;padding:11px 10px 17px !important}
+html[data-skin="muse"] .msl-body{margin:0 66px 0 46px !important}
+html[data-skin="muse"] .msl-ar{font-size:17px !important;line-height:1.5 !important}
+html[data-skin="muse"] .msl-times{font-size:12px !important;margin-top:1px !important}
+html[data-skin="muse"] .msl-ring{width:70px !important;height:70px !important;right:9px !important;top:10px !important}
+html[data-skin="muse"] .msl-med{left:6px !important;top:8px !important;bottom:14px !important;width:44px !important}
+html[data-skin="muse"] .msl-med svg{width:40px !important;height:40px !important}
+html[data-skin="muse"] nav.nav5{height:78px !important;border-radius:26px !important;bottom:10px !important;left:10px !important;right:10px !important;padding:6px 8px !important}
+html[data-skin="muse"] nav.nav5 button span{font-size:12px !important}
+
+/* ضبط دقيق ٢ */
+html[data-skin="muse"] .msl-body{margin:0 84px 0 48px !important}
+html[data-skin="muse"] .msl-ring{width:66px !important;height:66px !important;right:9px !important;top:11px !important}
+html[data-skin="muse"] .msl-ring b{font-size:18px !important}
+html[data-skin="muse"] .msl-ring i,html[data-skin="muse"] .msl-ring em{font-size:9px !important}
+html[data-skin="muse"] .msl-med svg{width:38px !important;height:38px !important}
+html[data-skin="muse"] .msl-card{padding:12px 10px 18px !important}
+html[data-skin="muse"] .msl-ar{font-size:17.5px !important;line-height:1.62 !important}
+html[data-skin="muse"] nav.nav5{bottom:34px !important;height:74px !important}
+html[data-skin="muse"] .msl-list{padding-bottom:150px !important}
+
+/* ضبط دقيق ٣ */
+html[data-skin="muse"] .msl-body{margin:0 84px 0 58px !important}
+html[data-skin="muse"] .msl-ar{font-size:16.5px !important;line-height:1.7 !important}
+html[data-skin="muse"] .msl-card{
+  border-color:rgba(214,176,92,.62) !important;
+  box-shadow:0 12px 28px rgba(0,0,0,.42),inset 0 1px 0 rgba(249,236,196,.10),0 0 22px rgba(201,162,74,.16) !important;
+}
+html[data-skin="muse"] .msl-card::before{inset:5px !important;border-color:rgba(214,176,92,.28) !important}
+html[data-skin="muse"] .msl-med{left:10px !important;width:40px !important}
+html[data-skin="muse"] .msl-med svg{width:36px !important;height:36px !important}
+
+/* ضبط دقيق ٤: تعميق الكارت وتصغير العنوان */
+html[data-skin="muse"] .msl-card{
+  background:linear-gradient(140deg,rgba(18,52,39,.55) 0%,rgba(9,30,22,.72) 45%,rgba(6,22,17,.82) 100%) !important;
+}
+html[data-skin="muse"] .msl-hero h1{font-size:42px !important}
+html[data-skin="muse"] .msl-hero{padding-top:36px !important}
+
+/* ===== شريط أيقونات الرئيسية ===== */
+.msl-top{display:flex;gap:8px;padding:4px 0 0;direction:ltr;justify-content:flex-start}
+.msl-ic{width:38px;height:38px;border-radius:50%;border:1px solid rgba(214,178,96,.38);background:rgba(255,255,255,.05);color:#ecd9a6;display:grid;place-items:center;padding:0}
+html[data-skin="muse"] .msl-top{margin:0 0 0 !important;position:relative;z-index:5}
+html[data-skin="muse"] .ms-hero{padding-top:2px !important}
+
+/* ===== شاشة الذكر (موك-أب 02) ===== */
+html.ms-focus nav.nav5{display:none !important}
+html[data-skin="muse"] #view-section > .card,
+html[data-skin="muse"] #view-section > .iconbtn{display:none !important}
+html[data-skin="muse"] #view-section{padding-bottom:24px !important}
+.msd-head{display:flex;align-items:center;justify-content:space-between;padding:2px 6px 0}
+.msd-head h2{font-size:24px;margin:0;color:#f4e3b4;font-weight:700;letter-spacing:.2px}
+.msd-hb{display:flex;gap:2px}
+.msd-ic{width:38px;height:38px;border-radius:50%;border:0;background:transparent;color:#e3cb93;display:grid;place-items:center;padding:0}
+.msd-card{margin:16px 40px 0;padding:26px 18px 14px;border-radius:26px;position:relative;
+  background:radial-gradient(120% 85% at 18% 100%, rgba(146,182,120,.20), rgba(146,182,120,0) 62%),
+             linear-gradient(158deg, rgba(24,46,36,.94), rgba(10,22,18,.97));
+  border:1.3px solid rgba(214,178,96,.62);
+  box-shadow:0 22px 46px rgba(0,0,0,.42), 0 0 0 1px rgba(214,178,96,.10) inset}
+.msd-card::before{content:"";position:absolute;inset:7px;border-radius:20px;border:1px solid rgba(214,178,96,.34);pointer-events:none}
+.msd-text{font-size:22px;line-height:1.95;text-align:center;color:#f6e7bd;font-weight:500;text-shadow:0 1px 0 rgba(0,0,0,.35)}
+.msd-note{text-align:center;color:rgba(226,204,158,.72);font-size:12.5px;margin-top:8px}
+.msd-ring{position:relative;width:118px;height:118px;margin:22px auto 6px;display:grid;place-items:center}
+.msd-svg{position:absolute;inset:0;width:100%;height:100%}
+.msd-in{position:relative;text-align:center;line-height:1.2}
+.msd-in b{display:block;font-size:19px;color:#f8eecb;font-weight:600;letter-spacing:.5px}
+.msd-in i{display:block;font-style:normal;font-size:11.5px;color:rgba(226,204,158,.78);margin-top:5px}
+.msd-prog{display:flex;align-items:center;gap:12px;margin:26px 2px 4px;direction:ltr}
+.msd-prog i{flex:1;height:3px;border-radius:99px;background:rgba(255,255,255,.10);display:block;overflow:hidden}
+.msd-prog em{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#f6e6b4,#c8a35c)}
+.msd-prog span{font-size:12px;color:rgba(226,204,158,.85);min-width:16px;text-align:center}
+.msd-actions{display:flex;gap:22px;margin:20px 30px 0;direction:ltr}
+.msd-primary,.msd-ghost{flex:1;height:50px;border-radius:999px;font-size:16.5px;font-weight:700;border:1.2px solid rgba(214,178,96,.7)}
+.msd-primary{background:linear-gradient(180deg,#f7e6b6,#dcb96c);color:#2a1e0c;border-color:transparent;box-shadow:0 10px 24px rgba(0,0,0,.32)}
+.msd-ghost{background:rgba(255,255,255,.03);color:#efd9a3}
+.msd-menu{display:none;margin:10px 30px 0;background:rgba(16,30,24,.96);border:1px solid rgba(214,178,96,.35);border-radius:16px;overflow:hidden}
+.msd-menu.on{display:block}
+.msd-menu button{display:block;width:100%;text-align:right;padding:14px 16px;background:transparent;border:0;border-bottom:1px solid rgba(214,178,96,.14);color:#ecd9a6;font-size:14.5px}
+.msd-menu button:last-child{border-bottom:0}
+
+/* ===== ضبط نهائي: مقارنة الموك-أب ===== */
+html[data-skin="muse"] .msl-hero{padding-top:8px !important}
+html[data-skin="muse"] .msl-hero h1{font-size:34px !important}
+html[data-skin="muse"] .msl-hero p{font-size:12.5px !important;margin-top:4px !important}
+html[data-skin="muse"] .msl-top{padding:8px 0 0 !important;margin:0 !important;gap:8px !important}
+html[data-skin="muse"] .msl-ic{width:34px !important;height:34px !important;border-radius:50% !important;padding:0 !important;display:grid !important;place-items:center !important;
+  background:rgba(8,20,15,.72) !important;border:1px solid rgba(214,178,96,.45) !important;color:#f2dfae !important}
+html[data-skin="muse"] .msl-ic svg{width:17px !important;height:17px !important}
+html[data-skin="muse"] nav.nav5{height:62px !important;bottom:22px !important;border-radius:22px !important;padding:5px 6px !important}
+html[data-skin="muse"] nav.nav5 button{padding:4px 2px !important;gap:2px !important}
+html[data-skin="muse"] nav.nav5 button svg{width:19px !important;height:19px !important}
+html[data-skin="muse"] nav.nav5 button span{font-size:10px !important;margin-top:1px !important}
+html[data-skin="muse"] .msl-list{padding-bottom:118px !important}
+
+/* شاشة الذكر */
+html[data-skin="muse"] #view-section{padding-top:52px !important}
+html[data-skin="muse"] .msd-head{padding:0 4px !important}
+html[data-skin="muse"] .msd-head h2{color:#f4e3b4 !important;font-size:25px !important;font-weight:700 !important;
+  font-family:"Scheherazade New","Amiri",serif !important;text-shadow:0 2px 10px rgba(0,0,0,.55) !important}
+html[data-skin="muse"] .msd-ic{width:36px !important;height:36px !important;border-radius:50% !important;padding:0 !important;
+  background:rgba(8,20,15,.62) !important;border:1px solid rgba(214,178,96,.32) !important;color:#f0dcaa !important}
+html[data-skin="muse"] .msd-card{margin:20px 42px 0 !important;padding:30px 18px 16px !important;min-height:296px !important;
+  background:radial-gradient(115% 82% at 16% 100%, rgba(150,190,120,.22), rgba(150,190,120,0) 62%),
+             linear-gradient(158deg, rgba(26,50,40,.95), rgba(9,20,16,.97)) !important}
+html[data-skin="muse"] .msd-text{font-size:23px !important;line-height:1.9 !important}
+html[data-skin="muse"] .msd-ring{width:132px !important;height:132px !important;margin:24px auto 2px !important}
+html[data-skin="muse"] .msd-in b{font-size:20px !important}
+html[data-skin="muse"] .msd-prog{display:block !important;margin:22px 6px 0 !important}
+html[data-skin="muse"] .msd-prog i{display:block !important;height:3px !important;border-radius:99px !important;background:rgba(255,255,255,.10) !important;overflow:hidden !important}
+html[data-skin="muse"] .msd-prog em{display:block !important;height:100% !important;border-radius:99px !important;background:linear-gradient(90deg,#f6e6b4,#c8a35c) !important}
+.msd-nums{display:flex !important;justify-content:space-between !important;direction:ltr !important;margin:7px 6px 0 !important;
+  font-size:11.5px !important;color:rgba(226,204,158,.85) !important}
+html[data-skin="muse"] .msd-actions{margin:22px 46px 0 !important;gap:18px !important}
+html[data-skin="muse"] .msd-primary,html[data-skin="muse"] .msd-ghost{height:46px !important;font-size:16px !important}
+
+/* ===== ضبط ٢ ===== */
+html[data-skin="muse"] .nav-pill{background:transparent !important;box-shadow:none !important;border:0 !important}
+html[data-skin="muse"] nav.nav5 button{color:rgba(214,196,150,.55) !important}
+html[data-skin="muse"] nav.nav5 button.on{color:#f6e4b0 !important}
+html[data-skin="muse"] nav.nav5{height:58px !important;bottom:34px !important}
+html[data-skin="muse"] .msl-hero h1{text-shadow:0 2px 14px rgba(0,0,0,.45) !important}
+html[data-skin="muse"] #view-section{padding-top:84px !important}
+html[data-skin="muse"] .msd-card{min-height:338px !important;padding:40px 18px 18px !important;
+  background:radial-gradient(120% 90% at 14% 100%, rgba(158,196,128,.26), rgba(158,196,128,0) 64%),
+             linear-gradient(158deg, rgba(28,54,42,.94), rgba(9,20,16,.97)) !important}
+html[data-skin="muse"] .msd-ring{margin:28px auto 2px !important}
+html[data-skin="muse"] .msd-prog{margin:24px 6px 0 !important}
+html[data-skin="muse"] .msd-svg circle{stroke-width:2.8 !important}
+
+/* ===== ضبط ٣ ===== */
+html[data-skin="muse"] .msd-card{min-height:352px !important;
+  box-shadow:0 26px 54px rgba(0,0,0,.46), 0 0 26px rgba(214,178,96,.10), 0 0 0 1px rgba(214,178,96,.10) inset !important;
+  background:radial-gradient(125% 95% at 12% 102%, rgba(170,206,138,.30), rgba(170,206,138,0) 66%),
+             linear-gradient(158deg, rgba(30,58,45,.94), rgba(9,20,16,.97)) !important}
+html[data-skin="muse"] .msd-actions{margin:22px 50px 0 !important;gap:20px !important}
+html[data-skin="muse"] .msd-primary,html[data-skin="muse"] .msd-ghost{height:48px !important}
+
+html[data-skin="muse"] #view-ms-wird .ms-ring b{font-size:64px !important}
+html[data-skin="muse"] #view-ms-wird .ms-ring{width:248px !important;height:248px !important}
+
+html[data-skin="muse"] .msl-ring i,html[data-skin="muse"] .msl-ring bdi{direction:ltr !important;unicode-bidi:isolate !important;display:inline-block !important}
+html[data-skin="muse"] #view-ms-wird .ms-ring-fg{stroke:#e0bd77 !important}

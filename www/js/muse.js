@@ -26,40 +26,48 @@
     } catch(e){ return { k: k, done: 0, total: 0 }; }
   }
 
-  /* ---------------- الرئيسية ---------------- */
-  var C = 2 * Math.PI * 104;
+  /* ---------------- الرئيسية: قائمة أذكار (مطابقة موك-أب ميوز) ---------------- */
+  var STAR = '<svg viewBox="0 0 64 64" width="46" height="46" fill="none" stroke="url(#mslGold)" stroke-width="1.4" stroke-linejoin="round">' +
+    '<defs><linearGradient id="mslGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f9ecc4"/><stop offset=".55" stop-color="#e3c078"/><stop offset="1" stop-color="#a8813a"/></linearGradient></defs>' +
+    '<path d="M32 3 39 14 51 11 50 24 62 32 50 40 51 53 39 50 32 61 25 50 13 53 14 40 2 32 14 24 13 11 25 14Z"/>' +
+    '<path d="M32 17 37 24 45 27 40 34 41 42 32 38 23 42 24 34 19 27 27 24Z"/>' +
+    '<circle cx="32" cy="30" r="3.4"/></svg>';
+  function itemsState(){
+    var k = curSection(), out = { k: k, items: [], done: 0, total: 0 };
+    try {
+      var items = SECTIONS[k].items();
+      var pr = (typeof progress !== 'undefined' && progress && progress[k]) || {};
+      out.items = items.map(function(it, i){
+        var need = it.r || 1, rem = (pr[i] == null) ? need : pr[i];
+        var done = Math.max(0, Math.min(need, need - rem));
+        return { t: it.t, need: need, done: done };
+      });
+      out.done = out.items.reduce(function(a, x){ return a + (x.done >= x.need ? 1 : 0); }, 0);
+      out.total = out.items.length;
+    } catch(e){}
+    return out;
+  }
+  function cardHTML(it, i, k){
+    var pct = it.need ? Math.round(it.done / it.need * 100) : 0;
+    var full = it.done >= it.need;
+    return '<button class="msl-card' + (full ? ' done' : '') + '" onclick="openSection(\'' + k + '\')">' +
+      '<span class="msl-med">' + STAR + '</span>' +
+      '<span class="msl-body">' +
+        '<span class="msl-ar">' + it.t + '</span>' +
+      '</span>' +
+      '<span class="msl-ring">' +
+        '<b>' + ar(it.need) + '</b>' +
+        '<i><bdi dir="ltr">' + ar(it.done) + ' / ' + ar(it.need) + '</bdi></i>' +
+        '<em>' + (full ? 'مكتمل' : '٪' + ar(pct)) + '</em>' +
+      '</span>' +
+      '<span class="msl-prog"><i style="width:' + Math.max(3, Math.min(100, pct)) + '%"></i></span>' +
+    '</button>';
+  }
   function homeHTML(){
-    var st = sectionState();
-    var title = st.k === 'evening' ? 'أذكار المساء' : 'أذكار الصباح';
-    var sub = st.k === 'evening' ? 'ورد المساء' : 'ورد الصباح';
-    var p = st.total ? Math.round(st.done / st.total * 100) : 0;
-    var off = C - (C * p / 100);
-    var taps = tapsToday(), stk = streakDays();
-    return '' +
-      '<div class="ms-hero"><h1>' + title + '</h1><p>' + sub + ' · ' + ar(st.done) + ' من ' + ar(st.total) + '</p></div>' +
-      '<div class="ms-ring-wrap"><div class="ms-ring">' +
-        '<svg viewBox="0 0 240 240" aria-hidden="true">' +
-          '<defs><linearGradient id="msGold" x1="0" y1="0" x2="1" y2="1">' +
-            '<stop offset="0" stop-color="#f9ecc4"/><stop offset=".5" stop-color="#e3c078"/><stop offset="1" stop-color="#b98f3c"/>' +
-          '</linearGradient></defs>' +
-          '<circle class="ms-ring-bg" cx="120" cy="120" r="104"/>' +
-          '<circle class="ms-ring-fg" cx="120" cy="120" r="104" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) + '"/>' +
-        '</svg>' +
-        '<div class="ms-ring-in"></div>' +
-        '<b>' + ar(st.done) + '</b><span>من ' + ar(st.total) + ' ذكرًا</span>' +
-      '</div></div>' +
-      '<div class="ms-stats">' +
-        '<div class="ms-stat"><span>تشييكات اليوم</span><b>' + ar(taps) + '</b></div>' +
-        '<div class="ms-stat"><span>أيام التتابع</span><b>' + ar(stk) + '</b></div>' +
-      '</div>' +
-      '<button class="ms-cta" onclick="openSection(\'' + st.k + '\')">تابع الورد</button>' +
-      '<div class="ms-sec">أذكار سريعة</div>' +
-      '<div class="ms-quick">' +
-        '<button onclick="openSection(\'evening\')"><span><b>أذكار المساء</b><small>بعد العصر</small></span>' +
-          '<i><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></i></button>' +
-        '<button onclick="showView(\'favorites\')"><span><b>المفضلة</b><small>أذكارك المحفوظة</small></span>' +
-          '<i><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-9.3A4 4 0 0 1 12 8a4 4 0 0 1 7 2.7C19 15.6 12 20 12 20z"/></svg></i></button>' +
-      '</div>';
+    var st = itemsState();
+    var name = st.k === 'evening' ? 'الأذكار المسائية' : 'الأذكار الصباحية';
+    return '<div class="msl-hero"><h1>الأذكار</h1><p>' + name + ' — ' + ar(st.total) + ' أذكار</p></div>' +
+      '<div class="msl-list">' + st.items.map(function(it, i){ return cardHTML(it, i, st.k); }).join('') + '</div>';
   }
   function buildHome(){
     var v = document.getElementById('view-home'); if (!v) return;
@@ -93,7 +101,7 @@
         '<button onclick="statsOpen()"><span>إحصائياتي</span><b style="color:rgba(201,162,74,.85);font-weight:400">›</b></button>' +
         '<button onclick="wirdOpen()"><span>وردي اليومي</span><b style="color:rgba(201,162,74,.85);font-weight:400">›</b></button>' +
       '</div>' +
-      '<div class="ms-set-card"><div class="ms-row"><span>عن التطبيق<small>حصن المسلم — أذكار وقرآن · يعمل بدون إنترنت</small></span><b style="color:#f3dfa9;font-size:13px;font-weight:600">٣٫٨</b></div>' +
+      '<div class="ms-set-card"><div class="ms-row"><span>عن التطبيق<small>حصن المسلم — أذكار وقرآن · يعمل بدون إنترنت</small></span><b style="color:#f3dfa9;font-size:13px;font-weight:600">٣٫٩</b></div>' +
       '<div class="ms-row"><span>الهوية<small>زمردي وأرابيسك ذهبي</small></span><b style="color:rgba(214,196,150,.8);font-size:12.5px;font-weight:400">ميوز</b></div></div>';
   }
   function notifOn(){ try { var o = ls('notif:v1') || ls('notifs:v1'); if (o && typeof o.enabled === 'boolean') return o.enabled; } catch(e){} var b = document.getElementById('notif-master'); if (b) return !!b.checked; return true; }
@@ -185,4 +193,112 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(start, 120); });
   else setTimeout(start, 120);
   window.addEventListener('load', function(){ setTimeout(start, 250); });
+
+
+  /* ============ شريط علوي في الرئيسية + شاشة «وردي» + شاشة الذكر ============ */
+  var AR = function(n){ return String(n).replace(/\d/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; }); };
+  var ICO = {
+    heart:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-7.5-9.7A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 3.2c0 5.1-7.5 9.7-7.5 9.7z"/></svg>',
+    ring:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="8.2" stroke-opacity=".35"/><path d="M12 3.8a8.2 8.2 0 0 1 8.2 8.2"/></svg>',
+    back:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>',
+    phone:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13a8 8 0 0 1 16 0"/><rect x="2.5" y="13" width="4.5" height="7" rx="1.6"/><rect x="17" y="13" width="4.5" height="7" rx="1.6"/></svg>',
+    dots:'<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg>'
+  };
+  function topBar(){
+    return '<div class="msl-top">' +
+      '<button class="msl-ic" aria-label="المفضلة" onclick="showView(\'favorites\')">' + ICO.heart + '</button>' +
+      '<button class="msl-ic" aria-label="وردي" onclick="msWirdOpen()">' + ICO.ring + '</button>' +
+    '</div>';
+  }
+  var oldHome = homeHTML;
+  homeHTML = function(){ return topBar() + oldHome(); };
+
+  /* ---- شاشة «وردي» (العدّاد الكبير + الإحصائيات) ---- */
+  var CW = 2 * Math.PI * 104;
+  function wirdHTML(){
+    var st = sectionState();
+    var p = st.total ? Math.round(st.done / st.total * 100) : 0;
+    var off = CW - (CW * p / 100);
+    return '<div class="msl-top"><button class="msl-ic" onclick="showView(\'home\')">' + ICO.back + '</button></div>' +
+      '<div class="ms-hero"><h1>وردي</h1><p>' + (st.k === 'evening' ? 'ورد المساء' : 'ورد الصباح') + ' · ' + AR(st.done) + ' من ' + AR(st.total) + '</p></div>' +
+      '<div class="ms-ring-wrap"><div class="ms-ring">' +
+        '<svg viewBox="0 0 240 240" aria-hidden="true"><defs><linearGradient id="msGold2" x1="0" y1="0" x2="1" y2="1">' +
+        '<stop offset="0" stop-color="#f9ecc4"/><stop offset=".5" stop-color="#e3c078"/><stop offset="1" stop-color="#b98f3c"/></linearGradient></defs>' +
+        '<circle class="ms-ring-bg" cx="120" cy="120" r="104"/>' +
+        '<circle class="ms-ring-fg" cx="120" cy="120" r="104" stroke="#e0bd77" stroke-dasharray="' + CW.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) + '"/></svg>' +
+        '<div class="ms-ring-in"></div><b>' + AR(st.done) + '</b><span>من ' + AR(st.total) + ' ذكرًا</span></div></div>' +
+      '<div class="ms-stats"><div class="ms-stat"><span>تشييكات اليوم</span><b>' + AR(tapsToday()) + '</b></div>' +
+      '<div class="ms-stat"><span>أيام التتابع</span><b>' + AR(streakDays()) + '</b></div></div>' +
+      '<button class="ms-cta" onclick="openSection(\'' + st.k + '\')">تابع الورد</button>';
+  }
+  window.msWirdOpen = function(){
+    var main = document.querySelector('main'), v = document.getElementById('view-ms-wird');
+    if (!v){ v = document.createElement('section'); v.className = 'view'; v.id = 'view-ms-wird'; main.appendChild(v); }
+    v.innerHTML = wirdHTML();
+    showView('ms-wird');
+  };
+
+  /* ---- شاشة الذكر: كارت واحد كبير زي الموك-أب ---- */
+  var idxMap = {};
+  function secItems(){ return sectionInfo(curSection()).items(); }
+  function curIdx(){
+    var n = secItems().length, i = idxMap[curSection()] || 0;
+    if (i > n - 1) i = n - 1; if (i < 0) i = 0;
+    idxMap[curSection()] = i; return i;
+  }
+  function ringSVG(){
+    return '<svg viewBox="0 0 150 150" class="msd-svg" aria-hidden="true"><defs><linearGradient id="msdGold" x1="0" y1="0" x2="1" y2="1">' +
+      '<stop offset="0" stop-color="#f9ecc4"/><stop offset=".5" stop-color="#e3c078"/><stop offset="1" stop-color="#b98f3c"/>' +
+      '</linearGradient></defs>' +
+      '<circle cx="75" cy="75" r="71" fill="none" stroke="url(#msdGold)" stroke-width="2.2" stroke-opacity=".85"/></svg>';
+  }
+  function renderSectionMuse(){
+    if (!curSection()) return;
+    var info = sectionInfo(curSection()), its = info.items(), i = curIdx(), it = its[i];
+    var need = it.r || 1, rem = remaining(curSection(), i, need), done = need - rem;
+    var pct = need ? Math.round(done / need * 100) : 0, full = rem === 0;
+    var list = document.getElementById('sec-list'); if (!list) return;
+    list.innerHTML =
+      '<div class="msd-head">' +
+        '<button class="msd-ic" aria-label="رجوع" onclick="goBack()">' + ICO.back + '</button>' +
+        '<h2>' + info.title + '</h2>' +
+        '<div class="msd-hb">' +
+          '<button class="msd-ic" aria-label="صوت" onclick="toggleMisharyAudio()">' + ICO.phone + '</button>' +
+          '<button class="msd-ic" aria-label="المزيد" onclick="msMenu()">' + ICO.dots + '</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="msd-card' + (full ? ' done' : '') + '" onclick="msTap()">' +
+        '<div class="msd-text">' + it.t + '</div>' +
+        '<div class="msd-note">' + (it.note ? it.note : AR(need) + ' مرة') + '</div>' +
+        '<div class="msd-ring">' + ringSVG() +
+          '<div class="msd-in"><b><bdi dir="ltr">' + AR(done) + ' / ' + AR(need) + '</bdi></b><i>' + (full ? 'تم الذكر' : 'تم الذكر') + '</i></div>' +
+        '</div>' +
+        '<div class="msd-prog"><i><em style="width:' + pct + '%"></em></i></div>' +
+        '<div class="msd-nums"><span class="p-done">' + AR(done) + '</span><span class="p-need">' + AR(need) + '</span></div>' +
+      '</div>' +
+      '<div class="msd-actions">' +
+        '<button class="msd-primary" onclick="msNext()">التالي</button>' +
+        '<button class="msd-ghost" onclick="msReset()">إعادة</button>' +
+      '</div>' +
+      '<div class="msd-menu" id="msd-menu">' +
+        '<button onclick="shareDhikr(' + i + ');msMenu()">بطاقة مشاركة</button>' +
+        '<button onclick="resetSection();msMenu()">إعادة كل الأذكار</button>' +
+      '</div>';
+    var card = document.querySelector('#view-section > .card'); if (card) card.style.display = 'none';
+    var back = document.querySelector('#view-section > .iconbtn'); if (back) back.style.display = 'none';
+    R.classList.add('ms-focus');
+  }
+  window.msTap = function(){ tapDhikr(curIdx()); };
+  window.msNext = function(){ var n = secItems().length; idxMap[curSection()] = Math.min(n - 1, curIdx() + 1); renderSectionMuse(); };
+  window.msReset = function(){ resetDhikr(curIdx()); };
+  window.msGoto = function(i){ idxMap[curSection()] = i; renderSectionMuse(); };
+  window.msMenu = function(){ var m = document.getElementById('msd-menu'); if (m) m.classList.toggle('on'); };
+  window.renderSection = renderSectionMuse;
+  var _show = window.showView;
+  window.showView = function(v){
+    var r = _show.apply(this, arguments);
+    if (v !== 'section') R.classList.remove('ms-focus');
+    return r;
+  };
+  try { (0, eval)('renderSection = window.renderSection; showView = window.showView;'); } catch(e){}
 })();
