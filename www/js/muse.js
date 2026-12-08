@@ -57,7 +57,7 @@
       '</span>' +
       '<span class="msl-ring">' +
         '<b>' + ar(it.need) + '</b>' +
-        '<i><bdi dir="ltr">' + ar(it.done) + ' / ' + ar(it.need) + '</bdi></i>' +
+        '<i>' + nums(ar(it.done), ar(it.need)) + '</i>' +
         '<em>' + (full ? 'مكتمل' : '٪' + ar(pct)) + '</em>' +
       '</span>' +
       '<span class="msl-prog"><i style="width:' + Math.max(3, Math.min(100, pct)) + '%"></i></span>' +
@@ -204,6 +204,7 @@
     phone:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13a8 8 0 0 1 16 0"/><rect x="2.5" y="13" width="4.5" height="7" rx="1.6"/><rect x="17" y="13" width="4.5" height="7" rx="1.6"/></svg>',
     dots:'<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg>'
   };
+  function nums(a,b){ return '<span class="nums"><span>' + a + '</span><b>/</b><span>' + b + '</span></span>'; }
   function topBar(){
     return '<div class="msl-top">' +
       '<button class="msl-ic" aria-label="المفضلة" onclick="showView(\'favorites\')">' + ICO.heart + '</button>' +
@@ -271,7 +272,7 @@
         '<div class="msd-text">' + it.t + '</div>' +
         '<div class="msd-note">' + (it.note ? it.note : AR(need) + ' مرة') + '</div>' +
         '<div class="msd-ring">' + ringSVG() +
-          '<div class="msd-in"><b><bdi dir="ltr">' + AR(done) + ' / ' + AR(need) + '</bdi></b><i>' + (full ? 'تم الذكر' : 'تم الذكر') + '</i></div>' +
+          '<div class="msd-in"><b>' + nums(AR(done), AR(need)) + '</b><i>' + (full ? 'تم الذكر' : 'تم الذكر') + '</i></div>' +
         '</div>' +
         '<div class="msd-prog"><i><em style="width:' + pct + '%"></em></i></div>' +
         '<div class="msd-nums"><span class="p-done">' + AR(done) + '</span><span class="p-need">' + AR(need) + '</span></div>' +

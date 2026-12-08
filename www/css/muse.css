@@ -678,3 +678,18 @@ html[data-skin="muse"] #view-ms-wird .ms-ring{width:248px !important;height:248p
 
 html[data-skin="muse"] .msl-ring i,html[data-skin="muse"] .msl-ring bdi{direction:ltr !important;unicode-bidi:isolate !important;display:inline-block !important}
 html[data-skin="muse"] #view-ms-wird .ms-ring-fg{stroke:#e0bd77 !important}
+
+/* ===== ضبط ٤ (ملاحظات مجدي) ===== */
+html[data-skin="muse"] nav.nav5{left:16px !important;right:16px !important;bottom:26px !important;height:58px !important;border-radius:22px !important}
+html[data-skin="muse"] .msl-list{margin:0 !important;padding-bottom:168px !important}
+html[data-skin="muse"] .msl-card{width:247px !important;max-width:247px !important;margin-left:auto !important;margin-right:auto !important}
+html[data-skin="muse"] .msl-top{padding:90px 0 0 !important}
+html[data-skin="muse"] .msl-hero{padding-top:0 !important}
+html[data-skin="muse"] #view-section{padding-top:120px !important}
+html[data-skin="muse"] #view-home{padding-top:0 !important}
+html[data-skin="muse"] #view-ms-wird{padding-top:96px !important}
+
+.ltrnum{display:inline-block !important;direction:ltr !important;unicode-bidi:isolate !important;white-space:nowrap !important}
+
+.nums{display:inline-flex !important;align-items:baseline !important;gap:5px !important;direction:ltr !important;unicode-bidi:isolate !important}
+.nums b{font-weight:400 !important;opacity:.55 !important;font-size:.9em !important}
