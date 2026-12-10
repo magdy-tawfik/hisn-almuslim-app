@@ -103,6 +103,7 @@
   /* ---------------- التركيب ---------------- */
   window.renderSection = renderDetail;
   window.msHomeRefresh = buildHome;
+  window.mpxBuildHome = buildHome;
   var _show = window.showView;
   window.showView = function (v) {
     var r = _show.apply(this, arguments);

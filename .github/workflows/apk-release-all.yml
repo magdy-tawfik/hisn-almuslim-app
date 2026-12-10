@@ -58,10 +58,10 @@ jobs:
         with:
           tag_name: apk-release-all
           target_commitish: ${{ github.sha }}
-          name: حصن المسلم — نسخة 3.6 (release/all)
+          name: حصن المسلم — نسخة 4.3 (release/all)
           prerelease: true
           body: |
-            نسخة من فرع release/all (versionName 3.6، versionCode 27)، مبنية على GitHub Actions بوضع release مضغوط (R8).
+            نسخة من فرع release/all (versionName 4.3، versionCode 36)، مبنية على GitHub Actions بوضع release مضغوط (R8).
             موقّعة بمفتاح ثابت داخل الريبو. ولا تُرفع على Google Play.
             - app-debug.apk وhisn-almuslim.apk: نفس الملف (الأول للإبقاء على اللينك القديم).
             - hisn-almuslim-unminified.apk: نفس النسخة من غير ضغط، احتياطي لو الضغط عمل مشكلة.

@@ -362,3 +362,11 @@ Dexie 4.4.7 (Apache-2.0)، ملف js/dexie.min.js، يُستخدم لتخزين 
   منها أي كود، والتنفيذ هنا بـRemoteViews لا بـGlance.
 - **نص الآيات** في `www/data/daily-verses.json` مأخوذ من نص القرآن داخل التطبيق نفسه (Tanzil، انظر القسم ١)،
   وتولّده `tools/gen_daily_verses.py` — لا نص جديد ولا تعديل على النص القرآني.
+
+## الجولة التعريفية داخل التطبيق — driver.js
+
+- المكوّن: **driver.js** (جولة/تلميحات على الواجهة) — https://github.com/kamranahmedse/driver.js
+- الرخصة: **MIT**.
+- الملفات المضمّنة كما هي من حزمة `driver.js@1.14.0`:
+  `www/vendor/driver/driver.js.iife.js`، `www/vendor/driver/driver.css`، ونص الرخصة في `www/vendor/driver/LICENSE`.
+- النص العربي والتنسيق (زمردي/ذهبي، اتجاه من اليمين لليسار) من كتابتنا في `www/js/tour.js` و`www/css/tour.css` — المكوّن ما بيظهرش فيه اسم المكتبة ولا أي نسبة للمستخدم.

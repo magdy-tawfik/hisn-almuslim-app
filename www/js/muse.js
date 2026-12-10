@@ -74,6 +74,8 @@
     var el = document.getElementById('ms-home');
     if (!el){ el = document.createElement('div'); el.id = 'ms-home'; v.insertBefore(el, v.firstChild); }
     el.style.setProperty('display', 'block', 'important');
+    /* لو طبقة «ميوز بالبكسل» موجودة، هي اللي بتبني المحتوى — عشان شكل الرئيسية يفضل ثابت بعد أي تنقل */
+    if (typeof window.mpxBuildHome === 'function'){ window.mpxBuildHome(); return; }
     el.innerHTML = homeHTML();
   }
   window.msHomeRefresh = buildHome;
@@ -99,8 +101,9 @@
         '<button onclick="hdOpen()"><span>كل الأقسام</span><b style="color:rgba(201,162,74,.85);font-weight:400">›</b></button>' +
         '<button onclick="showView(\'prayer\')"><span>مواقيت الصلاة والتنبيهات</span><b style="color:rgba(201,162,74,.85);font-weight:400">›</b></button>' +
         '<button onclick="statsOpen()"><span>إحصائياتي</span><b style="color:rgba(201,162,74,.85);font-weight:400">›</b></button>' +
+        '<button onclick="msTourStart(true)"><span>جولة تعريفية</span><b style="color:rgba(201,162,74,.85);font-weight:400">›</b></button>' +
       '</div>' +
-      '<div class="ms-set-card"><div class="ms-row"><span>عن التطبيق<small>حصن المسلم — أذكار · يعمل بدون إنترنت</small></span><b style="color:#f3dfa9;font-size:13px;font-weight:600">٤٫٢</b></div>' +
+      '<div class="ms-set-card"><div class="ms-row"><span>عن التطبيق<small>حصن المسلم — أذكار · يعمل بدون إنترنت</small></span><b style="color:#f3dfa9;font-size:13px;font-weight:600">٤٫٣</b></div>' +
       '<div class="ms-row"><span>الهوية<small>زمردي وأرابيسك ذهبي</small></span><b style="color:rgba(214,196,150,.8);font-size:12.5px;font-weight:400">ميوز</b></div></div>';
   }
   function notifOn(){ try { var o = ls('notif:v1') || ls('notifs:v1'); if (o && typeof o.enabled === 'boolean') return o.enabled; } catch(e){} var b = document.getElementById('notif-master'); if (b) return !!b.checked; return true; }
