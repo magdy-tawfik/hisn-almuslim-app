@@ -74,6 +74,8 @@
     var el = document.getElementById('ms-home');
     if (!el){ el = document.createElement('div'); el.id = 'ms-home'; v.insertBefore(el, v.firstChild); }
     el.style.setProperty('display', 'block', 'important');
+    /* لو طبقة «ميوز بالبكسل» موجودة، هي اللي بتبني المحتوى — عشان شكل الرئيسية يفضل ثابت بعد أي تنقل */
+    if (typeof window.mpxBuildHome === 'function'){ window.mpxBuildHome(); return; }
     el.innerHTML = homeHTML();
   }
   window.msHomeRefresh = buildHome;
